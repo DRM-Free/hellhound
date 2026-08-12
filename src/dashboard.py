@@ -13,11 +13,12 @@ import argparse
 import json
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List
 
 from schema import ScoredJob
-from status import record_stage, setup_logging, stamp
+from status import LOGS_DIR, record_stage, setup_logging, stamp
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = REPO_ROOT / "output"
@@ -27,7 +28,8 @@ LEADS_PATH = OUTPUT_DIR / "prioritized_leads.md"
 NEEDS_INPUT_PATH = REPO_ROOT / "needs_input.json"
 VERSION_PATH = REPO_ROOT / "VERSION"
 CHANGELOG_PATH = REPO_ROOT / "CHANGELOG.md"
-DASHBOARD_PATH = OUTPUT_DIR / "dashboard.md"
+DASHBOARD_PATH = LOGS_DIR / "dashboard.md"
+DASHBOARD_HISTORY_DIR = LOGS_DIR / "dashboard"
 
 TIER_LABELS = {"high": "High priority", "medium": "Worth considering", "low": "Lower priority"}
 STAGE_ORDER = ["fetcher", "curator", "organizer", "dashboard"]
@@ -216,10 +218,36 @@ def write_dashboard(markdown: str, path: Path = DASHBOARD_PATH) -> None:
     path.write_text(markdown, encoding="utf-8")
 
 
+def snapshot_path(when: datetime | None = None, history_dir: Path = DASHBOARD_HISTORY_DIR) -> Path:
+    """Return the dated snapshot path for a dashboard dev log."""
+    when = when or datetime.now()
+    return history_dir / f"{when.strftime('%Y-%m-%d_%H%M%S')}.md"
+
+
+def write_dashboard_snapshot(markdown: str, when: datetime | None = None) -> Path:
+    """Archive a dashboard snapshot under logs/dashboard/ as a dev log."""
+    path = snapshot_path(when)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(markdown, encoding="utf-8")
+    return path
+
+
 def parse_args(argv: List[str]) -> argparse.Namespace:
     """Parse command-line arguments for the dashboard stage."""
-    parser = argparse.ArgumentParser(description="Render pipeline health into a Markdown dashboard.")
-    parser.add_argument("--output", type=Path, default=DASHBOARD_PATH, help="Dashboard artifact path.")
+    parser = argparse.ArgumentParser(
+        description="Render pipeline health into a Markdown dashboard dev log."
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=DASHBOARD_PATH,
+        help="Current dashboard artifact path (default: logs/dashboard.md).",
+    )
+    parser.add_argument(
+        "--no-snapshot",
+        action="store_true",
+        help="Skip archiving a dated snapshot under logs/dashboard/.",
+    )
     parser.add_argument(
         "--done",
         type=int,
@@ -250,6 +278,7 @@ def main(argv: List[str] | None = None) -> int:
         stamp(),
     )
     write_dashboard(markdown, args.output)
+    snapshot = None if args.no_snapshot else write_dashboard_snapshot(markdown)
     record_stage(
         "dashboard",
         {
@@ -259,9 +288,11 @@ def main(argv: List[str] | None = None) -> int:
             "finished": stamp(),
             "duration_seconds": round(time.monotonic() - started, 1),
             "artifact": str(args.output),
+            "snapshot": str(snapshot) if snapshot else None,
         },
     )
-    print(f"Wrote dashboard to {args.output}")
+    snapshot_note = f" + snapshot {snapshot}" if snapshot else ""
+    print(f"Wrote dashboard to {args.output}{snapshot_note}")
     return 0
 
 

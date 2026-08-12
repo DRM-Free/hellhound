@@ -15,6 +15,8 @@ from dashboard import (
     mark_needs_input_done,
     overall_status,
     render_dashboard,
+    snapshot_path,
+    write_dashboard_snapshot,
 )
 from status import load_state, record_stage
 
@@ -95,6 +97,16 @@ class DashboardTestCase(unittest.TestCase):
         payload = load_needs_input(self.needs_path)
         self.assertTrue(payload["items"][0]["done"])
         self.assertFalse(mark_needs_input_done(99, self.needs_path))
+
+    def test_snapshot_path_and_write(self) -> None:
+        from datetime import datetime
+
+        when = datetime(2026, 8, 12, 16, 21, 20)
+        expected = self.root / "dashboard" / "2026-08-12_162120.md"
+        self.assertEqual(snapshot_path(when, history_dir=self.root / "dashboard"), expected)
+        written = write_dashboard_snapshot("# test", when=when)
+        self.assertTrue(written.exists())
+        self.assertIn("2026-08-12_162120.md", written.name)
 
 
 if __name__ == "__main__":

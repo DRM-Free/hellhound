@@ -12,25 +12,42 @@ This file is the working contract between the agent and the user. When the codeb
   1. `src/fetcher.py` — pulls raw listings from public RSS/API endpoints of approved platforms.
   2. `src/curator.py` — analyzes, scores, and filters raw listings against user preferences.
   3. `src/organizer.py` — renders curated results into human-readable Markdown leads.
-  4. `src/dashboard.py` — renders pipeline health/status into `output/dashboard.md`.
+  4. `src/dashboard.py` — renders pipeline health/status into a Markdown dashboard dev log.
 - Data flows between stages only through JSON artifacts written to `output/`:
   - `output/raw_jobs.json` (fetcher -> curator)
   - `output/scored_jobs.json` (curator -> organizer)
   - `output/prioritized_leads.md` (organizer, terminal lead artifact)
-  - `output/dashboard.md` (dashboard, terminal status artifact)
   - `output/pipeline_state.json` (stage heartbeats, written via `src/status.py`)
+  - `logs/dashboard.md` (dashboard, terminal status artifact) + dated snapshots under `logs/dashboard/`
 - All user preferences are read exclusively from `config/user_prefs.json`. Never hardcode preference data (roles, skills, locations, keywords, anti-goals) in code, prompts, or this file.
 - `config/user_prefs.json` is private and gitignored; never stage, commit, log, or print its contents. A sanitized template lives at `config/user_prefs.example.json` (tracked).
 - Modules are self-contained and importable. Stage modules must not import each other; shared schema types live in `src/schema.py` and shared status/logging helpers live in `src/status.py`.
 
 ## Dashboard & Project Status
 
-The dashboard (`output/dashboard.md`) is the primary way the user follows the project. Keep its inputs truthful and up to date.
+The dashboard is the primary way the user follows the project. There are two
+views: an interactive TUI and a persisted Markdown dev log. Keep both truthful
+and up to date.
 
-- Every stage records a heartbeat through `src/status.record_stage()`. Never fake, omit, or rewrite another stage's heartbeat, and never record a status that was not actually achieved.
-- `needs_input.json` is the human-task queue; the dashboard surfaces it as a "Needs Input" panel. Add an actionable item (with `done: false`) whenever a decision requires the user. Mark items `done: true` (via `python3 src/dashboard.py --done <id>`) only once the user has resolved them. Never delete items.
-- `VERSION` and `CHANGELOG.md` are updated with every user-facing change (see Commit & Version Conventions).
-- Logs accumulate in `logs/<stage>.log` (gitignored). Long-running stages are quiet by default: console level is WARNING unless `--verbose` is passed.
+- Interactive view: `python3 scripts/tools/dashboard_tui.py` — a curses UI
+  showing needs-input, stage heartbeats, platform health, and top leads.
+  Keys: `j/k` move, `n` mark a needs-input item done, `t` cycle panels,
+  `r` refresh, `q` quit.
+- The Markdown dev log is generated each run by `src/dashboard.py` into
+  `logs/dashboard.md` with dated snapshots under `logs/dashboard/`, so status
+  history accumulates across runs (daily systemd timer produces these too).
+- Every stage records a heartbeat through `src/status.record_stage()`. Never
+  fake, omit, or rewrite another stage's heartbeat, and never record a status
+  that was not actually achieved.
+- `needs_input.json` is the human-task queue; both dashboard views surface it
+  as a "Needs Input" panel. Add an actionable item (with `done: false`)
+  whenever a decision requires the user. Mark items `done: true` (via the TUI
+  `n` key or `python3 src/dashboard.py --done <id>`) only once the user has
+  resolved them. Never delete items.
+- `VERSION` and `CHANGELOG.md` are updated with every user-facing change (see
+  Commit & Version Conventions).
+- Logs accumulate in `logs/<stage>.log` (gitignored). Long-running stages are
+  quiet by default: console level is WARNING unless `--verbose` is passed.
 
 ## Coding Rules
 
@@ -67,6 +84,7 @@ The dashboard (`output/dashboard.md`) is the primary way the user follows the pr
 
 - Run the full pipeline on Arch Linux via: `./src/run_pipeline.sh` (fetcher -> curator -> organizer -> dashboard).
 - Individual stages: `python3 src/fetcher.py`, `python3 src/curator.py`, `python3 src/organizer.py`, `python3 src/dashboard.py`. Pass `--verbose` for detailed logging; use `--no-llm` to skip LLM enrichment.
+- Interactive status: `python3 scripts/tools/dashboard_tui.py`.
 - `src/curator.py` talks to a locally running Ollama instance (default `http://localhost:11434`). If Ollama is unavailable, the curator degrades to deterministic rule-based scoring and never fails the pipeline.
 - Tests: `python3 -m unittest discover -s tests -v`. Run them before every commit.
 - Optional automation: systemd user units `systemd/curate-jobs.service` + `systemd/curate-jobs.timer` run the pipeline daily. Enable with `systemctl --user enable --now curate-jobs.timer`; logs go to `logs/` and the dashboard reflects each run.

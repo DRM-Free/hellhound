@@ -4,7 +4,7 @@
 #
 # Stages: fetcher -> curator -> organizer -> dashboard
 # Artifacts: output/raw_jobs.json -> output/scored_jobs.json
-#            -> output/prioritized_leads.md + output/dashboard.md
+#            -> output/prioritized_leads.md (+ logs/dashboard.md dev log)
 #
 # Usage:
 #   ./src/run_pipeline.sh                # full pipeline with LLM enrichment (if Ollama runs)
@@ -56,7 +56,8 @@ python3 src/curator.py $NO_LLM_FLAG $VERBOSE_FLAG
 echo "[pipeline] Stage 3/4: organize into prioritized leads"
 python3 src/organizer.py $VERBOSE_FLAG
 
-echo "[pipeline] Stage 4/4: render dashboard"
+echo "[pipeline] Stage 4/4: render dashboard dev log"
 python3 src/dashboard.py $VERBOSE_FLAG
 
-echo "[pipeline] Done. Leads: $OUTPUT_DIR/prioritized_leads.md | Status: $OUTPUT_DIR/dashboard.md"
+echo "[pipeline] Done. Leads: $OUTPUT_DIR/prioritized_leads.md | Dev log: $LOGS_DIR/dashboard.md"
+echo "[pipeline] Interactive view: python3 scripts/tools/dashboard_tui.py"
