@@ -29,6 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from schema import RawJob, ScoredJob
 from status import record_stage, setup_logging, stamp
 from llm import available as _llm_available, chat as _llm_chat, settings as _llm_settings
+from decisionlog import LEDGER_PATH, append as log_decision, input_sha, run_id, stamp as dl_stamp
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = REPO_ROOT / "config" / "user_prefs.json"
@@ -251,13 +252,17 @@ def curate(
     prefs: Dict[str, Any],
     use_llm: bool = True,
     logger: Optional[logging.Logger] = None,
+    ledger_path: Optional[Path] = None,
 ) -> Tuple[List[ScoredJob], Dict[str, Any]]:
     """Score, filter, and enrich raw jobs.
 
     Returns (curated, filter_stats). Filter stats describe the LLM relevance
-    filter when it ran (Stage B): judged/dropped counts.
+    filter when it ran (Stage B): judged/dropped counts. LLM decisions
+    (filter verdicts and score enrichment) are appended to the decision
+    ledger for later model comparison.
     """
     logger = logger or logging.getLogger("curator")
+    ledger = ledger_path or LEDGER_PATH
     model = llm_available() if use_llm else None
     profile: Optional[Dict[str, Any]] = None
     filter_stats: Dict[str, Any] = {"judged": 0, "dropped": 0}
@@ -298,6 +303,21 @@ def curate(
             filter_stats["judged"],
             filter_stats["flagged"],
         )
+        rid = run_id()
+        for candidate in candidates:
+            log_decision(
+                {
+                    "kind": "filter",
+                    "run_id": rid,
+                    "ts": dl_stamp(),
+                    "model": model,
+                    "uid": candidate.raw.uid,
+                    "input_sha": input_sha(candidate),
+                    "verdict": verdicts.get(candidate.raw.uid, "KEEP"),
+                    "reason": reasons.get(candidate.raw.uid, ""),
+                },
+                ledger,
+            )
 
     for scored in curated:
         if not scored.keep:
@@ -308,6 +328,19 @@ def curate(
                 analysis, llm_score = result
                 scored.llm_analysis = analysis
                 scored.score = round((scored.score * 0.7) + (llm_score * 0.3), 1)
+                log_decision(
+                    {
+                        "kind": "enrichment",
+                        "run_id": run_id(),
+                        "ts": dl_stamp(),
+                        "model": model,
+                        "uid": scored.raw.uid,
+                        "input_sha": input_sha(scored),
+                        "llm_score": llm_score,
+                        "analysis": analysis,
+                    },
+                    ledger,
+                )
         scored.tier = assign_tier(scored.score, prefs)
     return curated, filter_stats
 

@@ -67,8 +67,13 @@ def get_summary(
     cache: Optional[Dict[str, Dict[str, Any]]] = None,
     model: Optional[str] = None,
     cache_path: Path = CACHE_PATH,
+    ledger_path: Optional[Path] = None,
 ) -> Optional[Dict[str, Any]]:
-    """Return a summary for an offer, generating and caching it if needed."""
+    """Return a summary for an offer, generating and caching it if needed.
+
+    When ledger_path is set, a "summary" decision is appended to the decision
+    ledger (only on generation, not on cache hits) for model comparison.
+    """
     cache = cache if cache is not None else load_cache(cache_path)
     uid = job.raw.uid
     if uid in cache:
@@ -91,4 +96,20 @@ def get_summary(
     if summary is not None:
         cache[uid] = summary
         save_cache(cache, cache_path)
+        if ledger_path is not None and model:
+            from decisionlog import append as log_decision
+            from decisionlog import input_sha, run_id, stamp
+
+            log_decision(
+                {
+                    "kind": "summary",
+                    "run_id": run_id(),
+                    "ts": stamp(),
+                    "model": model,
+                    "uid": uid,
+                    "input_sha": input_sha(job),
+                    "summary": summary,
+                },
+                ledger_path,
+            )
     return summary
