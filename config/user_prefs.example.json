@@ -9,7 +9,13 @@
       "Remote": 0.8,
       "Worldwide": 0.7
     },
-    "strictly_excluded": ["US Only", "USA Only"]
+    "strictly_excluded": ["US Only", "USA Only"],
+    "description_exclusions": ["remote from spain", "based in spain"]
+  },
+  "relevance": {
+    "excluded_domains": ["devops", "security", "sales", "design"],
+    "seniority_markers": ["senior", "principal", "director", "lead"],
+    "seniority_penalty": 12
   },
   "scoring": {
     "role_weight": 30,

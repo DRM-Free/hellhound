@@ -1,6 +1,6 @@
 # Feature #5 — Seniority-aware scoring
 
-**Status:** proposed
+**Status:** implemented
 **Priority:** high
 **Area:** curator, process
 
@@ -25,3 +25,13 @@ so Senior/Lead/Staff/Director offers surface alongside level-appropriate ones.
   and/or `config/user_prefs.json` and use it in both the deterministic score
   and the LLM prompt.
 - Avoid a hard filter (false negatives); penalize and rank lower instead.
+
+## Progress
+
+- **Implemented (2026-08-12):** `config/user_prefs.json` `relevance` block
+  (seniority_markers, seniority_penalty). `src/curator.py:_seniority_penalty`
+  subtracts up to 2× the per-marker penalty from the score (rank-lower, never
+  hard-drop). Domain mismatches (devops, security, design, sales, support,
+  finance, ...) are hard-excluded via `relevance.excluded_domains`, and
+  `relevance` also drives the location description exclusions
+  ("remote from Spain").

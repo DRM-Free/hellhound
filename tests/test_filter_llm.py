@@ -1,0 +1,165 @@
+"""Unit tests for the LLM relevance filter (Stage B) and location description rules."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+import filter_llm
+from curator import _domain_excluded, _location_verdict, _seniority_penalty, deterministic_score
+from schema import RawJob, ScoredJob
+
+PREFS = {
+    "target_roles": ["Machine Learning Engineer", "Data Scientist"],
+    "skills": ["Machine Learning", "PyTorch", "Python"],
+    "locations": {
+        "allowed": ["Austria", "Remote EMEA", "Remote", "Worldwide"],
+        "location_weights": {"Austria": 1.0, "Remote EMEA": 0.9, "Remote": 0.8, "Worldwide": 0.7},
+        "strictly_excluded": ["US Only"],
+        "description_exclusions": ["remote from spain", "based in spain"],
+    },
+    "scoring": {"role_weight": 30, "skill_weight": 40, "location_weight": 30},
+    "thresholds": {"high": 70, "medium": 45},
+    "relevance": {
+        "excluded_domains": ["devops", "security", "design", "designer", "financial analyst", "support", "sales"],
+        "seniority_markers": ["senior", "staff", "principal", "director", "head", "manager", "lead", "vp", "architect", "sr."],
+        "seniority_penalty": 12,
+    },
+}
+
+
+def make_job(external_id: str, description: str = "pytorch machine learning", location: str = "Remote") -> ScoredJob:
+    return ScoredJob(
+        raw=RawJob(
+            source="test",
+            external_id=external_id,
+            title="ML Engineer",
+            company="Acme",
+            location=location,
+            url=f"https://example.com/{external_id}",
+            description=description,
+        ),
+        score=50.0,
+        tier="medium",
+    )
+
+
+class LocationDescriptionTestCase(unittest.TestCase):
+    def test_description_remote_from_spain_excluded(self) -> None:
+        job = make_job("1", description="Build ML models. This role will be remote from Spain.")
+        verdict, weight = _location_verdict(job.raw, PREFS)
+        self.assertEqual(verdict, "excluded")
+        scored = deterministic_score(job.raw, PREFS)
+        self.assertEqual(scored.location_verdict, "excluded")
+        self.assertEqual(scored.score, 0.0)
+
+    def test_plain_remote_not_excluded(self) -> None:
+        job = make_job("2", description="Build ML models. Fully remote anywhere.")
+        verdict, _ = _location_verdict(job.raw, PREFS)
+        self.assertEqual(verdict, "match")
+
+
+class RelevanceRulesTestCase(unittest.TestCase):
+    def _job(self, title: str) -> RawJob:
+        return RawJob(source="t", external_id="x", title=title, company="", location="Remote", url="")
+
+    def test_domain_excluded(self) -> None:
+        self.assertTrue(_domain_excluded(self._job("DevOps Engineer"), PREFS))
+        self.assertTrue(_domain_excluded(self._job("Senior Security Engineer"), PREFS))
+        self.assertTrue(_domain_excluded(self._job("Financial Analyst"), PREFS))
+        self.assertFalse(_domain_excluded(self._job("Machine Learning Engineer"), PREFS))
+
+    def test_seniority_penalty(self) -> None:
+        self.assertEqual(_seniority_penalty(self._job("ML Engineer"), PREFS), 0)
+        self.assertEqual(_seniority_penalty(self._job("Senior Principal ML Engineer"), PREFS), 24)  # capped
+
+
+class FilterLlmTestCase(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.feedback = self.root / "feedback.json"
+        self.feedback.write_text(
+            json.dumps(
+                [
+                    {"uid": "a", "rating": "no", "reason": "I am not a devops", "title": "DevOps"},
+                    {"uid": "b", "rating": "no", "reason": "not senior, 3 yoe", "title": "Senior SWE"},
+                    {"uid": "c", "rating": "yes", "reason": "great fit", "title": "ML Engineer"},
+                ]
+            ),
+            encoding="utf-8",
+        )
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def test_rejection_context_uses_all_feedback(self) -> None:
+        ctx = filter_llm.rejection_context(self.feedback)
+        self.assertEqual(len(ctx), 3)
+        reasons = [c["reason"] for c in ctx]
+        self.assertIn("I am not a devops", reasons)
+        self.assertIn("great fit", reasons)  # positive evidence included too
+
+    def test_build_messages_injects_context(self) -> None:
+        ctx = filter_llm.rejection_context(self.feedback)
+        messages = filter_llm.build_messages([make_job("1")], PREFS, {"skills": ["python"]}, ctx)
+        self.assertEqual(len(messages), 2)
+        self.assertIn("Offer Filter", messages[0]["content"])
+        self.assertIn("prior_feedback", messages[1]["content"])
+        self.assertIn("test:1", messages[1]["content"])
+
+    def test_parse_verdicts_defaults_missing_to_keep(self) -> None:
+        batch = [make_job("1"), make_job("2")]
+        text = '{"verdicts": {"test:1": "DROP"}, "reasons": {"test:1": "country anchored"}}'
+        verdicts, reasons = filter_llm.parse_verdicts(text, batch)
+        self.assertEqual(verdicts["test:1"], "DROP")
+        self.assertEqual(verdicts["test:2"], "KEEP")
+        self.assertEqual(reasons["test:1"], "country anchored")
+        self.assertEqual(filter_llm.parse_verdicts("garbage", batch)[0]["test:1"], "KEEP")
+
+    def test_filter_offers_and_annotate(self) -> None:
+        real_chat = filter_llm.chat
+
+        def fake_chat(messages, model=None, cfg=None, temperature=0.0):
+            return '{"verdicts": {"test:1": "DROP", "test:2": "KEEP"}, "reasons": {"test:1": "devops"}}'
+
+        filter_llm.chat = fake_chat
+        jobs = [make_job("1"), make_job("2")]
+        try:
+            verdicts, reasons = filter_llm.filter_offers(
+                jobs, PREFS, profile={"skills": ["python"]}, model="m",
+                feedback_path=self.feedback, output_path=self.root / "llm_filter.json",
+            )
+            self.assertEqual(verdicts["test:1"], "DROP")
+            self.assertEqual(filter_llm.annotate(verdicts, reasons, jobs), 1)
+            self.assertTrue(jobs[0].llm_drop)  # advisory: keep unchanged
+            self.assertTrue(jobs[0].keep)
+            self.assertEqual(jobs[0].llm_drop_reason, "devops")
+            self.assertFalse(jobs[1].llm_drop)
+            report = json.loads((self.root / "llm_filter.json").read_text())
+            self.assertIn("verdicts", report)
+        finally:
+            filter_llm.chat = real_chat
+
+    def test_filter_offers_llm_unavailable_keeps_all(self) -> None:
+        real_chat = filter_llm.chat
+        filter_llm.chat = lambda *a, **k: None
+        jobs = [make_job("1")]
+        try:
+            verdicts, _ = filter_llm.filter_offers(
+                jobs, PREFS, model=None, feedback_path=self.feedback,
+                output_path=self.root / "llm_filter.json",
+            )
+            self.assertEqual(verdicts["test:1"], "KEEP")
+        finally:
+            filter_llm.chat = real_chat
+
+
+if __name__ == "__main__":
+    unittest.main()

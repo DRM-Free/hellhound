@@ -189,7 +189,9 @@ def _stage_detail(stage: str, entry: Dict[str, Any]) -> str:
         return f"{entry.get('total_jobs', 0)} raw jobs"
     if stage == "curator":
         cv = "cv+" if entry.get("cv_profile") else ""
-        return f"{entry.get('kept', 0)} kept of {entry.get('jobs_in', 0)} (llm: {entry.get('llm', 'off')}) {cv}"
+        flt = entry.get("llm_filter") or {}
+        flt_note = f" llm-flag:{flt.get('flagged', 0)}" if flt.get("judged") else ""
+        return f"{entry.get('kept', 0)} kept of {entry.get('jobs_in', 0)} (llm: {entry.get('llm', 'off')}) {cv}{flt_note}"
     if stage == "organizer":
         return f"{entry.get('leads', 0)} leads"
     return ""

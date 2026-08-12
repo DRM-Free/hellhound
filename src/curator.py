@@ -79,6 +79,12 @@ def _location_verdict(job: RawJob, prefs: Dict[str, Any]) -> Tuple[str, float]:
     excluded = prefs.get("locations", {}).get("strictly_excluded", [])
     if any(term.lower() in location for term in excluded):
         return ("excluded", 0.0)
+    # Country-anchored remote phrased in the description (e.g. "remote from
+    # Spain") cannot be expressed as a location field; match phrases in the
+    # full text so the offer is dropped before review.
+    description_excluded = prefs.get("locations", {}).get("description_exclusions", [])
+    if any(term.lower() in _text(job).lower() for term in description_excluded):
+        return ("excluded", 0.0)
     weights = prefs.get("locations", {}).get("location_weights", {})
     for term, weight in weights.items():
         if term.lower() in location:
@@ -102,6 +108,31 @@ def _role_hit(job: RawJob, prefs: Dict[str, Any]) -> bool:
     return any(role in title for role in roles)
 
 
+def _domain_excluded(job: RawJob, prefs: Dict[str, Any]) -> bool:
+    """Return True if the title clearly belongs to an excluded discipline.
+
+    Disciplines like devops, security, design, sales, support, or finance
+    are deterministic mismatches for this candidate; a few ML keywords in the
+    description do not make them relevant.
+    """
+    title = job.title.lower()
+    domains = prefs.get("relevance", {}).get("excluded_domains", [])
+    return any(re.search(rf"\b{re.escape(term)}\b", title) for term in domains)
+
+
+def _seniority_penalty(job: RawJob, prefs: Dict[str, Any]) -> float:
+    """Return a score penalty when the title targets a higher seniority level.
+
+    Seniority is a penalty, not an exclusion: a "Senior AI Engineer" the
+    candidate would still consider should stay visible, just ranked lower.
+    """
+    title = job.title.lower()
+    markers = prefs.get("relevance", {}).get("seniority_markers", [])
+    per_marker = prefs.get("relevance", {}).get("seniority_penalty", 12)
+    hits = sum(1 for term in markers if re.search(rf"\b{re.escape(term)}\b", title))
+    return min(per_marker * hits, per_marker * 2)
+
+
 def deterministic_score(job: RawJob, prefs: Dict[str, Any]) -> ScoredJob:
     """Score a raw job using only deterministic rules."""
     weights = prefs.get("scoring", {})
@@ -119,8 +150,9 @@ def deterministic_score(job: RawJob, prefs: Dict[str, Any]) -> ScoredJob:
     location_component = loc_w * location_weight
 
     flags = _anti_goal_flags(job, prefs)
+    seniority = _seniority_penalty(job, prefs)
 
-    score = role_component + skill_component + location_component
+    score = role_component + skill_component + location_component - seniority
     score = round(max(0.0, min(100.0, score)), 1)
 
     return ScoredJob(
@@ -219,11 +251,16 @@ def curate(
     prefs: Dict[str, Any],
     use_llm: bool = True,
     logger: Optional[logging.Logger] = None,
-) -> List[ScoredJob]:
-    """Score and filter the raw jobs; LLM enrichment is best-effort."""
+) -> Tuple[List[ScoredJob], Dict[str, Any]]:
+    """Score, filter, and enrich raw jobs.
+
+    Returns (curated, filter_stats). Filter stats describe the LLM relevance
+    filter when it ran (Stage B): judged/dropped counts.
+    """
     logger = logger or logging.getLogger("curator")
     model = llm_available() if use_llm else None
     profile: Optional[Dict[str, Any]] = None
+    filter_stats: Dict[str, Any] = {"judged": 0, "dropped": 0}
     if use_llm and model:
         logger.info("LLM available; model: %s", model)
         from cv import load_profile
@@ -241,17 +278,38 @@ def curate(
     curated: List[ScoredJob] = []
     for job in jobs:
         scored = deterministic_score(job, prefs)
+        if scored.location_verdict == "excluded" or _domain_excluded(job, prefs):
+            scored.keep = False
+        scored.tier = assign_tier(scored.score, prefs)
+        curated.append(scored)
+
+    if use_llm and model:
+        from filter_llm import annotate as filter_annotate
+        from filter_llm import filter_offers
+
+        candidates = [scored for scored in curated if scored.keep]
+        verdicts, reasons = filter_offers(candidates, prefs, profile, model=model)
+        filter_stats = {
+            "judged": len(candidates),
+            "flagged": filter_annotate(verdicts, reasons, candidates),
+        }
+        logger.info(
+            "LLM filter: judged %d, flagged %d likely-irrelevant",
+            filter_stats["judged"],
+            filter_stats["flagged"],
+        )
+
+    for scored in curated:
+        if not scored.keep:
+            continue
         if use_llm and model:
-            result = llm_analysis(job, prefs, model, profile)
+            result = llm_analysis(scored.raw, prefs, model, profile)
             if result:
                 analysis, llm_score = result
                 scored.llm_analysis = analysis
                 scored.score = round((scored.score * 0.7) + (llm_score * 0.3), 1)
-        if scored.location_verdict == "excluded":
-            scored.keep = False
         scored.tier = assign_tier(scored.score, prefs)
-        curated.append(scored)
-    return curated
+    return curated, filter_stats
 
 
 def write_scored_jobs(jobs: List[ScoredJob], path: Path = SCORED_JOBS_PATH) -> None:
@@ -282,7 +340,7 @@ def main(argv: List[str] | None = None) -> int:
     if not jobs:
         print(f"No raw jobs found at {args.input}; run the fetcher first.")
         return 0
-    curated = curate(jobs, prefs, use_llm=not args.no_llm, logger=logger)
+    curated, filter_stats = curate(jobs, prefs, use_llm=not args.no_llm, logger=logger)
     kept = [job for job in curated if job.keep]
     write_scored_jobs(curated, args.output)
     model = llm_available() if not args.no_llm else None
@@ -299,6 +357,7 @@ def main(argv: List[str] | None = None) -> int:
             "kept": len(kept),
             "excluded": len(curated) - len(kept),
             "llm": model or "off",
+            "llm_filter": filter_stats,
             "cv_profile": profile_path.exists(),
         },
     )

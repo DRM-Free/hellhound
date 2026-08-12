@@ -32,6 +32,8 @@
   .quickview .acts { color:#c6ccd4; margin-top:4px; font-size:13px; }
   .quickview .req { margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
   .quickview .req span { background:#2c3a2c; color:#7ee787; border-radius:6px; padding:2px 8px; font-size:12px; }
+  .flagged { background:#3a2126; border:1px solid var(--no); border-radius:8px; padding:8px 12px; margin-top:10px; color:#ffa8a8; font-size:13px; }
+  #toggleFlag { margin-left:auto; background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 10px; cursor:pointer; font-size:12px; }
   details { margin-top:12px; }
   summary { cursor:pointer; color:var(--muted); font-size:13px; }
   .desc { white-space:pre-wrap; font-size:14px; line-height:1.5; color:#c6ccd4; margin-top:8px; max-height:280px; overflow:auto; }
@@ -55,6 +57,7 @@
     <div class="bar"><div id="barfill"></div></div>
   </div>
   <div class="counts" id="counts"></div>
+  <button id="toggleFlag" title="Toggle hiding offers the LLM flagged as likely irrelevant">hide flagged: on</button>
 </header>
 <main>
   <div id="empty" hidden>No offers to review yet — run the pipeline first (<code>./src/run_pipeline.sh</code>).</div>
@@ -68,6 +71,7 @@
     <h2 id="title"></h2>
     <p class="company" id="company"></p>
     <div id="quickview" class="quickview"><span class="hint">Summarizing with local LLM…</span></div>
+    <div id="flagged" class="flagged" hidden></div>
     <div class="skills" id="skills"></div>
     <details id="descwrap"><summary>Description</summary><div class="desc" id="desc"></div></details>
     <p><a class="apply" id="apply" target="_blank" rel="noopener">Open original listing →</a></p>
@@ -83,7 +87,7 @@
   <div id="toast"></div>
 </main>
 <script>
-  const state = { offers: [], idx: 0, total: 0, reviewed: 0, stats: {}, ratings: {} };
+  const state = { offers: [], idx: 0, total: 0, reviewed: 0, stats: {}, ratings: {}, hideFlagged: true, summaryToken: 0 };
 
   async function api(path, opts) {
     const res = await fetch(path, opts);
@@ -121,13 +125,26 @@
   async function load() {
     try {
       const data = await api("/api/offers");
-      state.offers = data.offers;
+      state.all = data.offers;
       state.total = data.total;
       state.reviewed = data.reviewed;
       state.stats = data.stats;
-      render();
+      applyFilter();
     } catch (e) { console.error(e); }
   }
+
+  function applyFilter() {
+    state.offers = state.hideFlagged ? state.all.filter(o => !o.llm_drop) : state.all.slice();
+    state.idx = Math.min(state.idx, Math.max(state.offers.length - 1, 0));
+    el("toggleFlag").textContent = "hide flagged: " + (state.hideFlagged ? "on" : "off");
+    render();
+  }
+
+  el("toggleFlag").addEventListener("click", () => {
+    state.hideFlagged = !state.hideFlagged;
+    state.idx = 0;
+    applyFilter();
+  });
 
   function render() {
     const pct = state.total ? Math.round(state.reviewed / state.total * 100) : 0;
@@ -157,6 +174,12 @@
     el("apply").href = offer.url || "#";
     el("quickview").innerHTML = `<span class="hint">Summarizing with local LLM…</span>`;
     summarize(offer, token);
+    if (offer.llm_drop) {
+      el("flagged").hidden = false;
+      el("flagged").textContent = "⚠ likely irrelevant — " + (offer.llm_drop_reason || "LLM flagged");
+    } else {
+      el("flagged").hidden = true;
+    }
     const skills = el("skills");
     skills.innerHTML = "";
     (offer.matched_skills || []).forEach(s => {

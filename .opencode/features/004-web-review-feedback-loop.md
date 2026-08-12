@@ -51,12 +51,19 @@ curation rules can be tuned from real human signal instead of guessed weights.
   optional comment; ratings stored by `src/feedback.py` to
   `data/feedback_fallback.json` (atomic writes, upsert by uid), which also
   lights up the issue_tui.py Feedback panel.
-- **Done (2026-08-12):** first label batch (17 ratings) analyzed and documented
+- **Done (2026-08-12):** first label batch (22 ratings) analyzed and documented
   in `docs/feedback-analysis.md`; evidence-based improvements filed as
   features #5–#8 and bugs #1–#2.
-- **Remaining:** rule tuning from labels (suggest/config changes, evaluate
-  precision/recall), and later the small local LM for offer filtering and
-  query-keyword expansion.
+- **Done (2026-08-12):** feedback-informed relevance filtering:
+  deterministic rules (domain exclusion, seniority penalty, description
+  location exclusions) plus an LLM filter (`src/filter_llm.py`,
+  `prompts/offer_filter.md`) that flags likely-irrelevant offers using the
+  candidate's prior feedback. The LLM verdict is **advisory** (a warning badge
+  + default-hidden view in the review UI) because a 7b model dropped 4 offers
+  the user marked "maybe" when given hard-drop power.
+- **Remaining:** rule tuning from labels (evaluate precision/recall, adjust
+  weights), and later the small local LM for offer filtering and query-keyword
+  expansion.
 
 ## Notes / config simplification
 

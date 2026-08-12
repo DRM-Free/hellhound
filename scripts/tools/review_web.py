@@ -80,6 +80,8 @@ class ReviewHandler(BaseHTTPRequestHandler):
             "description": raw.description,
             "rating": rating,
             "reason": reason,
+            "llm_drop": job.llm_drop,
+            "llm_drop_reason": job.llm_drop_reason,
         }
 
     def do_GET(self) -> None:  # noqa: N802 - http.server API
