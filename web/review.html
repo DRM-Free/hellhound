@@ -95,7 +95,7 @@
   <div id="toast"></div>
 </main>
 <script>
-  const state = { offers: [], idx: 0, total: 0, reviewed: 0, stats: {}, ratings: {}, level: localStorage.getItem("reviewLevel") || "moderate", summaryToken: 0 };
+  const state = { offers: [], idx: 0, total: 0, ratings: {}, level: localStorage.getItem("reviewLevel") || "moderate", summaryToken: 0 };
 
   async function api(path, opts) {
     const res = await fetch(path, opts);
@@ -135,8 +135,6 @@
       const data = await api("/api/offers");
       state.all = data.offers;
       state.total = data.total;
-      state.reviewed = data.reviewed;
-      state.stats = data.stats;
       applyFilter();
     } catch (e) { console.error(e); }
   }
@@ -162,12 +160,19 @@
   });
 
   function render() {
-    const pct = state.total ? Math.round(state.reviewed / state.total * 100) : 0;
+    // Progress reflects the current filtered view, not the whole pool.
+    const visible = state.offers.length;
+    const rated = state.offers.filter(o => o.rating).length;
+    const yes = state.offers.filter(o => o.rating === "yes").length;
+    const maybe = state.offers.filter(o => o.rating === "maybe").length;
+    const no = state.offers.filter(o => o.rating === "no").length;
+    const pct = visible ? Math.round(rated / visible * 100) : 0;
     el("barfill").style.width = pct + "%";
-    el("counts").innerHTML = `reviewed <b>${state.reviewed}</b>/${state.total} · ` +
-      `<span class="r-yes">yes <b>${state.stats.yes||0}</b></span> · ` +
-      `<span class="r-maybe">maybe <b>${state.stats.maybe||0}</b></span> · ` +
-      `<span class="r-no">no <b>${state.stats.no||0}</b></span>`;
+    const overall = state.total !== visible ? ` <span class="hint">(pool ${state.total})</span>` : "";
+    el("counts").innerHTML = `reviewed <b>${rated}</b>/${visible}${overall} · ` +
+      `<span class="r-yes">yes <b>${yes}</b></span> · ` +
+      `<span class="r-maybe">maybe <b>${maybe}</b></span> · ` +
+      `<span class="r-no">no <b>${no}</b></span>`;
     if (!state.offers.length) {
       el("empty").hidden = false; el("card").hidden = true; el("hint").hidden = true;
       return;
@@ -254,8 +259,6 @@
         body: JSON.stringify({ uid: offer.uid, rating, reason }),
       });
       offer.rating = rating;
-      state.reviewed = data.reviewed;
-      state.stats = data.stats;
       showToast(`${offer.title.slice(0, 40)}… → ${rating}`);
       state.idx = nextUnrated(state.idx);
       render();

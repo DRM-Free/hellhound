@@ -83,3 +83,7 @@ Relevance fix (bug #3): exclude generalist full-stack roles (product engineer, f
 ## [0.14.0] 2026-08-12
 
 Pivot to agent-based relevance filtering: the LLM judges each offer's stack and seniority (KEEP/MAYBE/DROP verdict stored per offer); the review site replaces the hide-flagged toggle with a filter level selector (no filter / moderate / strict). Deterministic domain hard-exclusion removed; location exclusions and focus/seniority scoring stay.
+
+## [0.14.1] 2026-08-12
+
+Review progress header now reflects the current filter level: reviewed/total and yes/maybe/no counts are computed over the visible set (with the full pool size shown in parentheses), so changing No filter/Moderate/Strict updates the progress. HTML served with Cache-Control: no-store.
