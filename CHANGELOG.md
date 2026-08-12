@@ -75,3 +75,7 @@ Track mission focus preferences in config/user_prefs.json and use them for ranki
 ## [0.13.0] 2026-08-12
 
 Offer summaries now include an estimated experience level, and summaries are pre-generated in the background (scripts/tools/prewarm_summaries.py, resumable/idempotent) into data/offer_summaries.json so the review UI reads them from cache instead of generating on display.
+
+## [0.13.1] 2026-08-12
+
+Relevance fix (bug #3): exclude generalist full-stack roles (product engineer, fullstack, full stack, frontend) and scan the description for seniority phrases (mid-level to senior, senior level) plus explicit N+ years requirements when applying the seniority penalty.

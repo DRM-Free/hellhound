@@ -122,16 +122,28 @@ def _domain_excluded(job: RawJob, prefs: Dict[str, Any]) -> bool:
 
 
 def _seniority_penalty(job: RawJob, prefs: Dict[str, Any]) -> float:
-    """Return a score penalty when the title targets a higher seniority level.
+    """Return a score penalty when the role targets a higher seniority level.
 
-    Seniority is a penalty, not an exclusion: a "Senior AI Engineer" the
-    candidate would still consider should stay visible, just ranked lower.
+    Penalty, not exclusion: a role the candidate would still consider stays
+    visible, just ranked lower. Signals: seniority markers in the title (the
+    strong signal), targeted seniority phrases in the description (a title can
+    say "Product Engineer" while the body asks for "mid-level to senior"), and
+    explicit "N+ years" requirements for a candidate with ~3 years.
     """
-    title = job.title.lower()
     markers = prefs.get("relevance", {}).get("seniority_markers", [])
+    phrases = prefs.get("relevance", {}).get("seniority_phrases", [])
     per_marker = prefs.get("relevance", {}).get("seniority_penalty", 12)
-    hits = sum(1 for term in markers if re.search(rf"\b{re.escape(term)}\b", title))
-    return min(per_marker * hits, per_marker * 2)
+
+    title = job.title.lower()
+    text = _text(job).lower()
+    hits = sum(1 for term in markers if _has_term(title, term))
+    if phrases and any(_has_term(text, phrase) for phrase in phrases):
+        hits += 1
+    years = [int(n) for n in re.findall(r"(\d{1,2})\s*\+?\s*(?:years|yrs)", text)]
+    if years and max(years) >= 5:
+        hits += 1
+
+    return min(per_marker * hits, per_marker * 3)
 
 
 _VISION_TERMS = ["computer vision", "vision", "sensor", "image", "object detection", "segmentation"]

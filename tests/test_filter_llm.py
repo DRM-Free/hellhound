@@ -27,8 +27,9 @@ PREFS = {
     "scoring": {"role_weight": 30, "skill_weight": 40, "location_weight": 30},
     "thresholds": {"high": 70, "medium": 45},
     "relevance": {
-        "excluded_domains": ["devops", "security", "design", "designer", "financial analyst", "support", "sales"],
+        "excluded_domains": ["devops", "security", "design", "designer", "financial analyst", "support", "sales", "product engineer", "fullstack", "frontend"],
         "seniority_markers": ["senior", "staff", "principal", "director", "head", "manager", "lead", "vp", "architect", "sr."],
+        "seniority_phrases": ["mid-level to senior", "mid to senior", "senior level", "senior-level"],
         "seniority_penalty": 12,
     },
 }
@@ -73,11 +74,37 @@ class RelevanceRulesTestCase(unittest.TestCase):
         self.assertTrue(_domain_excluded(self._job("DevOps Engineer"), PREFS))
         self.assertTrue(_domain_excluded(self._job("Senior Security Engineer"), PREFS))
         self.assertTrue(_domain_excluded(self._job("Financial Analyst"), PREFS))
+        self.assertTrue(_domain_excluded(self._job("Product Engineer"), PREFS))
+        self.assertTrue(_domain_excluded(self._job("Fullstack Engineer"), PREFS))
         self.assertFalse(_domain_excluded(self._job("Machine Learning Engineer"), PREFS))
 
     def test_seniority_penalty(self) -> None:
         self.assertEqual(_seniority_penalty(self._job("ML Engineer"), PREFS), 0)
-        self.assertEqual(_seniority_penalty(self._job("Senior Principal ML Engineer"), PREFS), 24)  # capped
+        self.assertEqual(_seniority_penalty(self._job("Senior Principal ML Engineer"), PREFS), 24)  # capped at 2 in title
+
+    def test_seniority_from_description_phrases_and_years(self) -> None:
+        job = RawJob(source="t", external_id="y", title="Product Engineer", company="",
+                     location="Remote", url="",
+                     description="We need someone at a mid-level to senior level. 6+ years experience.")
+        self.assertGreater(_seniority_penalty(job, PREFS), 12)
+
+    def test_superplane_product_engineer_excluded(self) -> None:
+        job = RawJob(
+            source="weworkremotely",
+            external_id="superplane-product-engineer-1",
+            title="Product Engineer",
+            company="SuperPlane",
+            location="Remote",
+            url="",
+            description=(
+                "We are hiring a product engineer to own meaningful projects end to end. "
+                "Everyone is a well-rounded builder who moves across the stack... building an "
+                "API endpoint one day, polishing a React surface the next. "
+                "We're looking for someone at a mid-level to senior level."
+            ),
+        )
+        self.assertTrue(_domain_excluded(job, PREFS))
+        self.assertGreater(_seniority_penalty(job, PREFS), 0)
 
 
 class FocusScoringTestCase(unittest.TestCase):

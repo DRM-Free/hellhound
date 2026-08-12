@@ -13,8 +13,9 @@
     "description_exclusions": ["remote from spain", "based in spain"]
   },
   "relevance": {
-    "excluded_domains": ["devops", "security", "sales", "design"],
+    "excluded_domains": ["devops", "security", "sales", "design", "product engineer", "fullstack"],
     "seniority_markers": ["senior", "principal", "director", "lead"],
+    "seniority_phrases": ["mid-level to senior", "senior level"],
     "seniority_penalty": 12
   },
   "focus": {
