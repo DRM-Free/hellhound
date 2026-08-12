@@ -112,13 +112,13 @@ class CuratorPromptTestCase(unittest.TestCase):
         scored = deterministic_score(self.job, PREFS)
         self.assertEqual(scored.tier, "high")
 
-    def test_llm_settings_defaults_match_willhaben_stack(self) -> None:
+    def test_llm_settings_defaults_match_local_model(self) -> None:
         import os
 
         for var in ("LLM_API_BASE_URL", "LLM_API_KEY", "LLM_MODEL", "LLM_TIMEOUT"):
             os.environ.pop(var, None)
         settings = llm_settings()
-        self.assertEqual(settings["model"], "qwen2.5-coder-14b")
+        self.assertEqual(settings["model"], "qwen2.5-coder:7b-64k")
         self.assertTrue(settings["api_base_url"].endswith("/v1"))
         self.assertEqual(settings["api_key"], "any-string")
         self.assertEqual(settings["timeout"], 60)

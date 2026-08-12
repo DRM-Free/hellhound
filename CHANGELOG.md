@@ -31,3 +31,7 @@ Slim config/user_prefs.json to one clear place per concern (roles, skills, locat
 ## [0.6.0] 2026-08-12
 
 Curator now uses the willhaben-plus LLM stack: OpenAI-compatible chat/completions configured via LLM_API_BASE_URL / LLM_API_KEY / LLM_MODEL (default qwen2.5-coder-14b), works with Ollama or llama.cpp.
+
+## [0.6.1] 2026-08-12
+
+Point default LLM_MODEL at the locally installed qwen2.5-coder:7b-64k (no re-pull needed); qwen2.5-coder-14b was never in the Ollama store.

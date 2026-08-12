@@ -7,7 +7,7 @@ the pipeline.
 
 The LLM endpoint is OpenAI-compatible and configured with the same env vars
 as willhaben-plus: LLM_API_BASE_URL, LLM_API_KEY, LLM_MODEL (default
-qwen2.5-coder-14b).
+qwen2.5-coder:7b-64k, the model already present in the local Ollama store).
 
 Preferences are loaded from config/user_prefs.json at runtime and are never
 hardcoded in this module or in LLM prompts.
@@ -139,13 +139,15 @@ def llm_settings() -> Dict[str, Any]:
     """Return the LLM connection settings (same env contract as willhaben-plus).
 
     LLM_API_BASE_URL defaults to the local Ollama OpenAI-compatible endpoint;
-    LLM_API_KEY is ignored by local servers; LLM_MODEL defaults to the
-    qwen2.5-coder-14b model used by willhaben-plus.
+    LLM_API_KEY is ignored by local servers. LLM_MODEL defaults to
+    qwen2.5-coder:7b-64k — the qwen2.5-coder model already present in the
+    local Ollama store (willhaben-plus's stack uses the same). Override with
+    LLM_MODEL if you want a different installed model.
     """
     return {
         "api_base_url": os.getenv("LLM_API_BASE_URL", "http://localhost:11434/v1"),
         "api_key": os.getenv("LLM_API_KEY", "any-string"),
-        "model": os.getenv("LLM_MODEL", "qwen2.5-coder-14b"),
+        "model": os.getenv("LLM_MODEL", "qwen2.5-coder:7b-64k"),
         "timeout": int(os.getenv("LLM_TIMEOUT", "60")),
     }
 

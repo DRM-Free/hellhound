@@ -44,7 +44,7 @@ LLM_BASE_URL="${LLM_API_BASE_URL:-http://localhost:11434/v1}"
 mkdir -p "$OUTPUT_DIR" "$LOGS_DIR"
 
 if curl -fsS --max-time 3 "$LLM_BASE_URL/models" >/dev/null 2>&1; then
-  echo "[pipeline] LLM reachable at $LLM_BASE_URL (model: ${LLM_MODEL:-qwen2.5-coder-14b})."
+  echo "[pipeline] LLM reachable at $LLM_BASE_URL (model: ${LLM_MODEL:-qwen2.5-coder:7b-64k})."
 else
   echo "[pipeline] LLM not reachable; curator will use rule-based scoring." >&2
 fi

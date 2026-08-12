@@ -102,10 +102,11 @@ and up to date.
   (same stack and model as willhaben-plus): `LLM_API_BASE_URL`
   (default `http://localhost:11434/v1`, Ollama or llama.cpp),
   `LLM_API_KEY` (default `any-string`), `LLM_MODEL` (default
-  `qwen2.5-coder-14b`). If the LLM is unavailable, the curator degrades to
-  deterministic rule-based scoring and never fails the pipeline. When it runs,
-  the curator loads `output/cv_profile.json` (via `src/cv.py`) and injects it
-  into the LLM prompt for better targeting.
+  `qwen2.5-coder:7b-64k`, the qwen2.5-coder model already in the local Ollama
+  store). If the LLM is unavailable, the curator degrades to deterministic
+  rule-based scoring and never fails the pipeline. When it runs, the curator
+  loads `output/cv_profile.json` (via `src/cv.py`) and injects it into the
+  LLM prompt for better targeting.
 - CV profile regeneration (standalone): `python3 src/cv.py`.
 - Tests: `python3 -m unittest discover -s tests -v`. Run them before every commit.
 - Optional automation: systemd user units `systemd/curate-jobs.service` + `systemd/curate-jobs.timer` run the pipeline daily. Enable with `systemctl --user enable --now curate-jobs.timer`; logs go to `logs/` and the dashboard reflects each run.
