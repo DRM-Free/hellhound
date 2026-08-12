@@ -67,3 +67,7 @@ Feedback-driven relevance filtering: deterministic rules (domain exclusion, seni
 ## [0.11.0] 2026-08-12
 
 Record every LLM decision with model provenance in an append-only ledger (data/llm_decisions.jsonl): filter verdicts, score enrichment, and offer summaries with model, timestamp, and an input hash per offer. Add scripts/tools/compare_models.py to compare models on historical tasks and list disagreements.
+
+## [0.12.0] 2026-08-12
+
+Track mission focus preferences in config/user_prefs.json and use them for ranking: vision/sensor-first (title-scoped boost), preferred impact domains (medical, agriculture, preventive maintenance, robotics, engineering), deferred pure-LLM/cloud/finance/advertising, VLM exempt from the LLM penalty. Focus preferences are also injected into the LLM enrichment and filter prompts.

@@ -35,3 +35,9 @@ strategy has three phases:
 ## Notes
 
 - Tracked in `docs/platform-strategy.md`; this feature covers fetching only.
+- **Sourcing gap:** the current three feeds (WWR, Remotive, Landing.Jobs)
+  undersupply dedicated vision/sensor/medical/agriculture roles. The mission
+  focus ranking (`config/user_prefs.json` `focus`) surfaces the few that
+  exist, but to be "presented with more multidisciplinary, real-world-impact
+  offers" the pool itself must grow — Wellfound (MedTech/HealthTech/AI
+  startups) and targeted sources are the lever, not ranking tweaks.
