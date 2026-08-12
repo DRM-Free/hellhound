@@ -51,3 +51,7 @@ Show stored review comments alongside decisions: /api/offers now returns each of
 ## [0.7.3] 2026-08-12
 
 Extract the company from We Work Remotely listing titles ("Company: Role" format) so the review card shows company and role cleanly instead of a misleading embedded prefix.
+
+## [0.8.0] 2026-08-12
+
+Fetch We Work Remotely general + tech category feeds (deduped union) and keep offers at most 30 days old: pool grows from 166 to 278 offers (WWR 253, Remotive 17, Landing.Jobs 8). Adds a shared src/llm.py client and an excluded-offers LLM audit tool (scripts/tools/review_excluded.py + prompts/excluded_offers_review.md).
