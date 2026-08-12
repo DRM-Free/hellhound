@@ -17,6 +17,19 @@
     "seniority_markers": ["senior", "principal", "director", "lead"],
     "seniority_penalty": 12
   },
+  "focus": {
+    "vision_first": true,
+    "vision_terms": ["computer vision", "machine vision", "camera", "sensor", "image", "segmentation"],
+    "llm_terms": ["large language model", "genai", "llm"],
+    "vlm_terms": ["vision language model", "vlm", "multimodal"],
+    "preferred_domains": ["computer vision", "camera", "sensor", "medical", "agriculture", "engineering"],
+    "deferred_domains": ["large language model", "genai", "cloud infrastructure", "fintech", "backend"],
+    "preferred_boost": 12,
+    "deferred_penalty": 12,
+    "vision_boost": 22,
+    "llm_penalty": 22,
+    "max_focus": 50
+  },
   "scoring": {
     "role_weight": 30,
     "skill_weight": 40,

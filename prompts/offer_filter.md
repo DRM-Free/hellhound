@@ -10,6 +10,10 @@ judgments informed by the candidate's profile and prior review feedback.
 
 - candidate_summary: who the candidate is (experience level, skills, targets).
 - target_roles, skills, allowed locations (from config/user_prefs.json).
+- candidate_focus: the candidate's mission priorities — multidisciplinary,
+  real-world-impact domains (vision, sensors, medical, agriculture,
+  engineering) first; pure-LLM/cloud/finance/advertising deferred. Vision and
+  vision-language (VLM) roles are valued.
 - cv_profile: the candidate's actual derived profile.
 - prior_feedback: the candidate's own accept/reject decisions with reasons.
 

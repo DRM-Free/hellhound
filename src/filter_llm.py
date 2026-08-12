@@ -93,6 +93,7 @@ def build_messages(
             "candidate_target_roles": prefs.get("target_roles", []),
             "candidate_skills": prefs.get("skills", []),
             "candidate_locations": prefs.get("locations", {}).get("allowed", []),
+            "candidate_focus": prefs.get("focus", {}),
             "cv_profile": profile,
             "prior_feedback": context,
             "offers": [_offer_dict(job) for job in batch],

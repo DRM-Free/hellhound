@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import filter_llm
-from curator import _domain_excluded, _location_verdict, _seniority_penalty, deterministic_score
+from curator import _domain_excluded, _focus_score, _location_verdict, _seniority_penalty, deterministic_score
 from schema import RawJob, ScoredJob
 
 PREFS = {
@@ -78,6 +78,59 @@ class RelevanceRulesTestCase(unittest.TestCase):
     def test_seniority_penalty(self) -> None:
         self.assertEqual(_seniority_penalty(self._job("ML Engineer"), PREFS), 0)
         self.assertEqual(_seniority_penalty(self._job("Senior Principal ML Engineer"), PREFS), 24)  # capped
+
+
+class FocusScoringTestCase(unittest.TestCase):
+    FOCUS_PREFS = {
+        "focus": {
+            "vision_first": True,
+            "preferred_domains": ["computer vision", "medical", "agriculture", "sensor"],
+            "deferred_domains": ["large language model", "genai", "fintech", "cloud infrastructure"],
+            "preferred_boost": 8,
+            "deferred_penalty": 8,
+            "vision_boost": 12,
+            "llm_penalty": 12,
+        }
+    }
+
+    def _job(self, description: str, title: str = "ML Engineer") -> RawJob:
+        return RawJob(source="t", external_id="x", title=title, company="",
+                      location="Remote", url="", description=description)
+
+    def test_vision_offer_boosted(self) -> None:
+        score = _focus_score(
+            self._job("Medical imaging and preventive maintenance.", title="Computer Vision Engineer"),
+            self.FOCUS_PREFS,
+        )
+        self.assertGreaterEqual(score, 8 + 8 + 12)  # preferred(2) + vision_boost
+
+    def test_pure_llm_penalized(self) -> None:
+        score = _focus_score(self._job("Build large language model agents."), self.FOCUS_PREFS)
+        self.assertLess(score, 0)
+
+    def test_vision_language_model_not_penalized_like_llm(self) -> None:
+        vlm = _focus_score(self._job("Work on vision language models for agriculture robots."), self.FOCUS_PREFS)
+        llm = _focus_score(self._job("Work on large language model agents."), self.FOCUS_PREFS)
+        self.assertGreater(vlm, llm)
+        self.assertGreaterEqual(vlm, 0)  # VLM is a valid compromise, not penalized
+
+    def test_finance_cloud_deferred(self) -> None:
+        self.assertLess(_focus_score(self._job("Build cloud pipelines for fintech advertising."), self.FOCUS_PREFS), 0)
+
+    def test_focus_affects_deterministic_score(self) -> None:
+        from curator import deterministic_score
+        prefs = {
+            "target_roles": ["ML Engineer", "Computer Vision Engineer"],
+            "skills": ["Computer Vision", "Python"],
+            "locations": {"allowed": ["Remote"], "location_weights": {"Remote": 0.8}, "strictly_excluded": [], "description_exclusions": []},
+            "scoring": {"role_weight": 30, "skill_weight": 40, "location_weight": 30},
+            "thresholds": {"high": 70, "medium": 45},
+            "relevance": {"excluded_domains": [], "seniority_markers": [], "seniority_penalty": 12},
+            **self.FOCUS_PREFS,
+        }
+        vision = deterministic_score(RawJob(source="t", external_id="a", title="Computer Vision Engineer", company="", location="Remote", url="", description="computer vision sensors"), prefs)
+        llm = deterministic_score(RawJob(source="t", external_id="b", title="ML Engineer", company="", location="Remote", url="", description="large language model agents"), prefs)
+        self.assertGreater(vision.score, llm.score)
 
 
 class FilterLlmTestCase(unittest.TestCase):

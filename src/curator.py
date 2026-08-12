@@ -134,6 +134,57 @@ def _seniority_penalty(job: RawJob, prefs: Dict[str, Any]) -> float:
     return min(per_marker * hits, per_marker * 2)
 
 
+_VISION_TERMS = ["computer vision", "vision", "sensor", "image", "object detection", "segmentation"]
+_LLM_TERMS = ["large language model", "generative ai", "genai", "llm"]
+_VLM_TERMS = ["vision language model", "vlm", "multimodal"]
+
+
+def _has_term(text: str, term: str) -> bool:
+    """Word-boundary term match, so 'vision' does not match 'provision'."""
+    return re.search(rf"\b{re.escape(term)}\b", text) is not None
+
+
+def _focus_score(job: RawJob, prefs: Dict[str, Any]) -> float:
+    """Ranking bonus/penalty from the candidate's mission focus preferences.
+
+    Rewards multidisciplinary, real-world-impact domains (vision, sensors,
+    medical, agriculture, engineering) and penalizes deferred ones (pure LLM,
+    cloud pipelines, finance, advertising). Vision-first ordering: vision/
+    sensor offers get an extra boost; pure-LLM offers are penalized unless
+    they are vision-language/multimodal. Term lists and weights come from
+    config; the result is capped at `focus.max_focus`.
+    """
+    focus = prefs.get("focus", {})
+    text = _text(job).lower()
+    title = job.title.lower()
+
+    preferred = focus.get("preferred_domains", [])
+    deferred = focus.get("deferred_domains", [])
+    vision_terms = focus.get("vision_terms", _VISION_TERMS)
+    llm_terms = focus.get("llm_terms", _LLM_TERMS)
+    vlm_terms = focus.get("vlm_terms", _VLM_TERMS)
+
+    score = 0.0
+    for term in preferred:
+        if _has_term(text, term):
+            score += focus.get("preferred_boost", 12)
+    for term in deferred:
+        if _has_term(text, term):
+            score -= focus.get("deferred_penalty", 12)
+    if focus.get("vision_first"):
+        # Strong vision/LLM signals are judged on the title, where they are
+        # unambiguous — descriptions routinely list many subfields in passing.
+        if any(_has_term(title, term) for term in vision_terms):
+            score += focus.get("vision_boost", 22)
+        if any(_has_term(title, term) for term in llm_terms) and not any(
+            _has_term(title, term) for term in vlm_terms
+        ):
+            score -= focus.get("llm_penalty", 22)
+
+    cap = focus.get("max_focus", 50)
+    return max(-cap, min(cap, score))
+
+
 def deterministic_score(job: RawJob, prefs: Dict[str, Any]) -> ScoredJob:
     """Score a raw job using only deterministic rules."""
     weights = prefs.get("scoring", {})
@@ -152,8 +203,9 @@ def deterministic_score(job: RawJob, prefs: Dict[str, Any]) -> ScoredJob:
 
     flags = _anti_goal_flags(job, prefs)
     seniority = _seniority_penalty(job, prefs)
+    focus = _focus_score(job, prefs)
 
-    score = role_component + skill_component + location_component - seniority
+    score = role_component + skill_component + location_component + focus - seniority
     score = round(max(0.0, min(100.0, score)), 1)
 
     return ScoredJob(
@@ -193,6 +245,10 @@ def build_prompt(
         f"Candidate skills: {json.dumps(prefs.get('skills', []))}. ",
         f"Allowed locations: {json.dumps(prefs.get('locations', {}).get('allowed', []))}. ",
     ]
+    if prefs.get("focus"):
+        lines.append(
+            f"Candidate mission focus: {json.dumps(prefs['focus'], ensure_ascii=False)}. "
+        )
     if profile:
         lines.append(
             f"Candidate CV-derived profile: {json.dumps(profile, ensure_ascii=False)}. "
