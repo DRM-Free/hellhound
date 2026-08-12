@@ -1,5 +1,6 @@
 # Private user configuration — never commit
 config/user_prefs.json
+config/cv.pdf
 
 # Transient pipeline artifacts
 output/
