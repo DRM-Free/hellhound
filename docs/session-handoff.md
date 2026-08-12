@@ -4,25 +4,23 @@ Dated entries recording running state, what works, dead-ends, and next steps.
 Append a new entry when ending a session with work left in progress, and commit
 it with that work (see AGENTS.md "Execution Patterns").
 
-## 2026-08-12 — Offer summaries: experience level + background prewarm
+## 2026-08-12 — Bug #3 fixed: generalist full-stack roles excluded
 
-**Running state:** Offer summaries now include an estimated experience level,
-and are pre-generated in the background (`scripts/tools/prewarm_summaries.py`)
-into `data/offer_summaries.json`, so the review UI reads them from cache
-instead of generating on display.
+**Running state:** Relevance filter now excludes generalist full-stack roles
+and reads seniority from descriptions.
 
 **What works:**
-- `prompts/offer_summary.md` + `src/summaries.py` produce
-  `{field, required_skills, activities, experience}`; UI shows an `exp:` chip.
-- Prewarmer is resumable/idempotent (skips cached uids), writes the decision
-  ledger for summary generations, and runs headless via nohup.
-- Cache was cleared once to regenerate all summaries with the experience
-  field; prewarm kicked off in the background.
-- 75 unit tests pass.
+- `relevance.excluded_domains` gains product engineer, fullstack, full stack,
+  frontend; `_seniority_penalty` scans description seniority phrases
+  (`seniority_phrases`: mid-level to senior, senior level) and explicit
+  "N+ years" requirements.
+- Verified: `Product Engineer @ SuperPlane` now `keep=False`; 11
+  full-stack/frontend offers excluded (pool 193 → 183).
+- 77 unit tests pass.
 
 **Notes:**
-- The review server's on-demand `/api/summarize` remains as a fallback for
-  offers added between prewarms.
+- The LLM filter had also missed this offer (advisory KEEP) — recorded in the
+  decision ledger; the deterministic rules now carry it.
 
 **Open items (also in `.opencode/needs_input.json`):**
 - `review-leads-and-tune-prefs`, `enable-systemd-timer`,
