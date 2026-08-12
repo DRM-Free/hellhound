@@ -1,0 +1,9 @@
+[Unit]
+Description=Job Curator - daily pipeline run
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target

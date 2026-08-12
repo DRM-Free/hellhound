@@ -1,0 +1,7 @@
+[Unit]
+Description=Job Curator - run the curation pipeline once
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/workspace/job_curator
+ExecStart=%h/workspace/job_curator/src/run_pipeline.sh

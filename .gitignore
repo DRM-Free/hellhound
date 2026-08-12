@@ -1,0 +1,10 @@
+# Private user configuration — never commit
+config/user_prefs.json
+
+# Transient pipeline artifacts
+output/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]

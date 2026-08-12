@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "created": "2026-08-12",
+      "title": "Review first prioritized leads and tune preferences",
+      "detail": "After the first real pipeline run, check output/prioritized_leads.md for false positives. If too many irrelevant jobs rank high, adjust config/user_prefs.json thresholds, skill_keywords, or role_keywords. Mark this done when the ranking looks sensible.",
+      "done": false
+    },
+    {
+      "id": 2,
+      "created": "2026-08-12",
+      "title": "Decide whether to enable the daily systemd timer",
+      "detail": "systemd/curate-jobs.timer runs the pipeline daily. Enable it with: systemctl --user enable --now curate-jobs.timer. If you prefer manual runs, mark this done after deleting or ignoring the timer.",
+      "done": false
+    }
+  ]
+}
