@@ -29,7 +29,6 @@ sys.path.insert(0, str(SRC_DIR))
 from feedback import (  # noqa: E402
     load_feedback,
     load_offers,
-    offers_with_ratings,
     stats,
     upsert_rating,
 )
@@ -62,7 +61,9 @@ class ReviewHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _offer_payload(self, job: ScoredJob, rating: str | None) -> Dict[str, Any]:
+    def _offer_payload(
+        self, job: ScoredJob, rating: str | None, reason: str = ""
+    ) -> Dict[str, Any]:
         raw = job.raw
         return {
             "uid": raw.uid,
@@ -76,23 +77,30 @@ class ReviewHandler(BaseHTTPRequestHandler):
             "matched_skills": job.matched_skills,
             "description": raw.description,
             "rating": rating,
+            "reason": reason,
         }
 
     def do_GET(self) -> None:  # noqa: N802 - http.server API
         if self.path in ("/", "/index.html"):
             self._send_html()
             return
-        if self.path in ("/api/offers", "/api/offers"):
+        if self.path == "/api/offers":
             feedback = load_feedback(FEEDBACK_PATH)
-            ratings = offers_with_ratings(feedback)
-            offers = [
-                self._offer_payload(job, ratings.get(job.raw.uid))
-                for job in load_offers(SCORED_PATH)
-            ]
+            by_uid = {entry.get("uid"): entry for entry in feedback if entry.get("uid")}
+            offers = []
+            for job in load_offers(SCORED_PATH):
+                entry = by_uid.get(job.raw.uid)
+                offers.append(
+                    self._offer_payload(
+                        job,
+                        entry.get("rating") if entry else None,
+                        entry.get("reason", "") if entry else "",
+                    )
+                )
             self._send_json(
                 {
                     "total": len(offers),
-                    "reviewed": len(ratings),
+                    "reviewed": len(by_uid),
                     "stats": stats(feedback),
                     "offers": offers,
                 }

@@ -164,6 +164,7 @@ class ReviewWebTestCase(unittest.TestCase):
         self.assertEqual(data["reviewed"], 1)
         rated = next(o for o in data["offers"] if o["uid"] == "test:1")
         self.assertEqual(rated["rating"], "yes")
+        self.assertEqual(rated["reason"], "strong match")
 
     def test_rate_unknown_offer_rejected(self) -> None:
         req = urllib.request.Request(

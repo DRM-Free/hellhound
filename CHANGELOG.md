@@ -43,3 +43,7 @@ Web review tool for human-in-the-loop labels (feature #4): scripts/tools/review_
 ## [0.7.1] 2026-08-12
 
 Strip HTML from listing descriptions at ingestion (fetcher) so the review UI, LLM prompts, and any consumer see readable text; review UI also sanitizes defensively.
+
+## [0.7.2] 2026-08-12
+
+Show stored review comments alongside decisions: /api/offers now returns each offer's reason; the UI highlights the decision and displays the comment (prefilled for editing).

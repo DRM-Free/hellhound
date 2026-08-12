@@ -84,6 +84,10 @@
     return res.json();
   }
 
+  function esc(s) {
+    return (s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
   function unHtml(s) {
     if (!s || !s.includes("<")) return s;
     const doc = new DOMParser().parseFromString(s, "text/html");
@@ -147,11 +151,13 @@
     (offer.matched_skills || []).forEach(s => {
       const c = document.createElement("span"); c.className = "skill"; c.textContent = s; skills.appendChild(c);
     });
-    el("reason").value = "";
+    el("reason").value = offer.reason || "";
     document.querySelectorAll(".actions button").forEach(b => {
       b.classList.toggle("current", b.dataset.rating === offer.rating);
     });
-    const hint = offer.rating ? `re-rating: currently <b>${offer.rating}</b>` : "not rated yet";
+    const hint = offer.rating
+      ? `decision: <b>${offer.rating}</b>${offer.reason ? " · comment: <i>" + esc(offer.reason.slice(0, 60)) + (offer.reason.length > 60 ? "…" : "") + "</i>" : ""}`
+      : "not rated yet";
     el("hint").innerHTML = `Keys: <b>y</b> yes · <b>m</b> maybe · <b>n</b> no · <b>c</b> comment · <b>j/k</b> skip — ${hint}`;
   }
 
