@@ -59,8 +59,8 @@ and up to date.
   comment. Labels are stored by `src/feedback.py` to `data/feedback_fallback.json`
   (atomic, upsert by uid) — the same file the TUI Feedback panel reads. The
   collected labels will tune curation rules later; never commit `data/`.
-- `VERSION` and `CHANGELOG.md` are updated with every user-facing change (see
-  Commit & Version Conventions).
+- `VERSION` and `CHANGELOG.md` are updated only when a version is shipped (see
+  Commit & Version Conventions); the dashboard shows the build commit too.
 - Logs accumulate in `logs/<stage>.log` (gitignored). Long-running stages are
   quiet by default: console level is WARNING unless `--verbose` is passed.
 
@@ -92,8 +92,14 @@ and up to date.
 ## Commit & Version Conventions
 
 - Use thematic commits grouped by concern, with conventional-commit prefixes: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `perf:`, `security:`, `data:`. One concern per commit; never mix unrelated changes in a single commit.
-- Every commit that contains user-facing changes bumps the patch version via `bash scripts/bump-version.sh patch "<changelog message>"` and stages `VERSION` + `CHANGELOG.md` in the same commit. This keeps each version traceable to a specific change. `docs:` and `test:`-only commits may skip the bump.
-- Reference tracked work by id (e.g., `.opencode/needs_input.json` item ids or `.opencode/features/` numbers) in the message body when relevant.
+- Version bumps follow **Semantic Versioning and happen only when shipping a meaningful user-facing change — never on every commit**:
+  - `fix:` (and user-facing `perf:`/`security:`) → patch (0.x.z)
+  - `feat:` → minor (0.x.y)
+  - breaking changes (`feat!:` / `BREAKING CHANGE:`) → major (x.y.z)
+  - `docs:`, `test:`, `refactor:`, and `chore:` commits skip the bump unless they change user-facing behavior.
+  Bump via `bash scripts/bump-version.sh patch|minor|major "<changelog message>"` and stage `VERSION` + `CHANGELOG.md` in the same commit. Each version stays traceable to the commit that shipped it.
+- Reference tracked work by id (e.g., `.opencode/needs_input.json` item ids or `.opencode/features/` numbers) in the message body when relevant. Keep the `.opencode/` trackers (bugs, features, needs-input) consistent with every change.
+- Build provenance replaces manual counters: the fetcher heartbeat records the git short commit + branch, the dashboard shows it (`Version: v0.x.y (commit a1b2c3d@main)`), and the review site exposes it via `GET /api/version` plus an HTML comment (`<!-- build: ... -->`).
 - Before committing: run `git status`, `git diff`, and `git log --oneline -10`; stage only intended files; verify no secrets or private config are staged. Never create throwaway messages like "temp" or "fix previous edit" — a "fix previous edit" is a sign to verify before committing next time.
 - Commit at session boundaries: a final thematic commit plus a dated handoff note so the next session starts from a clean, known state.
 - Never commit `output/` or `logs/` artifacts; they are transient and gitignored.
