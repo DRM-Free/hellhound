@@ -63,3 +63,7 @@ Agent-done chime (opencode plugin playing a gentle two-note sound on session.idl
 ## [0.10.0] 2026-08-12
 
 Feedback-driven relevance filtering: deterministic rules (domain exclusion, seniority penalty, description location exclusions for 'remote from Spain') plus an advisory LLM filter that flags likely-irrelevant offers using all prior feedback, shown as a warning badge with a default-hidden review toggle so nothing relevant is silently dropped.
+
+## [0.11.0] 2026-08-12
+
+Record every LLM decision with model provenance in an append-only ledger (data/llm_decisions.jsonl): filter verdicts, score enrichment, and offer summaries with model, timestamp, and an input hash per offer. Add scripts/tools/compare_models.py to compare models on historical tasks and list disagreements.

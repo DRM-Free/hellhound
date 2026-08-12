@@ -109,6 +109,11 @@ and up to date.
   the local LLM (instruction file `prompts/excluded_offers_review.md`) whether
   any offer excluded before review was actually relevant; report goes to
   `output/excluded_review.md`.
+- Model provenance: every LLM decision (filter verdict, score enrichment,
+  offer summary) is appended to `data/llm_decisions.jsonl` (gitignored) with
+  model, timestamp, and an `input_sha` per offer. Compare models on historical
+  tasks with `python3 scripts/tools/compare_models.py` (`--kind filter`,
+  `--uid <uid>`, `--disagree`). Never delete or rewrite ledger lines.
 - Interactive status: `python3 scripts/tools/issue_tui.py` (dev dashboard — bugs, features, needs-input, feedback).
 - Review offers: `python3 scripts/tools/review_web.py` (web UI at `http://127.0.0.1:8090/`; `--open` opens the browser). The card shows a cached local-LLM quick view (field, required skills, activities — `src/summaries.py`, `prompts/offer_summary.md`) plus a Skip button/key; summaries are cached in `data/offer_summaries.json`.
 - Relevance filtering: deterministic rules in `config/user_prefs.json` `relevance` (excluded_domains hard-drop, seniority_markers penalty, description_exclusions for country-anchored remote like "remote from Spain"). The LLM then flags likely-irrelevant offers using the candidate's prior feedback (`src/filter_llm.py`, `prompts/offer_filter.md`) — **advisory only**: the review UI shows a warning badge and hides flagged offers by default (toggle to reveal), so feedback-driven filtering never silently hides a relevant offer.
