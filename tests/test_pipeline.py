@@ -27,9 +27,7 @@ from schema import RawJob
 
 PREFS: Dict[str, Any] = {
     "target_roles": ["Machine Learning Engineer", "Signal Processing Engineer", "Medical Imaging Scientist"],
-    "role_keywords": ["machine learning", "signal processing", "medical imaging", "computer vision"],
-    "skills": ["Machine Learning", "Signal Processing", "Medical Imaging"],
-    "skill_keywords": ["pytorch", "tensorflow", "python", "mri", "eeg", "signal processing"],
+    "skills": ["Machine Learning", "Signal Processing", "Medical Imaging", "PyTorch", "Python"],
     "locations": {
         "allowed": ["Austria", "Remote EMEA", "Remote", "Worldwide", "EU", "Europe"],
         "location_weights": {
@@ -41,13 +39,7 @@ PREFS: Dict[str, Any] = {
         },
         "strictly_excluded": ["US Only", "USA Only", "United States only"],
     },
-    "anti_goals": {
-        "penalty_keywords": ["leetcode", "whiteboard", "take-home"],
-        "penalty_score": 20,
-        "exclude_keywords": ["US Only", "USA only"],
-    },
-    "keywords": ["machine learning"],
-    "scoring": {"role_weight": 30, "skill_weight": 40, "location_weight": 20, "anti_goal_weight": 10},
+    "scoring": {"role_weight": 30, "skill_weight": 40, "location_weight": 30},
     "thresholds": {"high": 70, "medium": 45},
 }
 
@@ -163,8 +155,8 @@ class CuratorTestCase(unittest.TestCase):
 
     def test_matched_skills(self) -> None:
         skills = _matched_skills(make_job(), PREFS)
-        self.assertIn("pytorch", skills)
-        self.assertIn("signal processing", skills)
+        self.assertIn("PyTorch", skills)
+        self.assertIn("Signal Processing", skills)
 
     def test_location_verdict_match(self) -> None:
         verdict, weight = _location_verdict(make_job(location="Austria"), PREFS)
@@ -175,9 +167,9 @@ class CuratorTestCase(unittest.TestCase):
         verdict, _ = _location_verdict(make_job(location="US Only"), PREFS)
         self.assertEqual(verdict, "excluded")
 
-    def test_anti_goal_flags(self) -> None:
+    def test_anti_goal_flags_empty_without_anti_goals(self) -> None:
         flags = _anti_goal_flags(make_job(description="leetcode screening and a take-home"), PREFS)
-        self.assertEqual(set(flags), {"leetcode", "take-home"})
+        self.assertEqual(flags, [])
 
     def test_deterministic_score_and_tier(self) -> None:
         good = deterministic_score(make_job(), PREFS)

@@ -1,8 +1,6 @@
 {
   "target_roles": ["Machine Learning Engineer", "Signal Processing Engineer"],
-  "role_keywords": ["machine learning", "signal processing"],
-  "skills": ["Machine Learning", "Signal Processing"],
-  "skill_keywords": ["pytorch", "python", "signal processing"],
+  "skills": ["Machine Learning", "Signal Processing", "PyTorch", "Python"],
   "locations": {
     "allowed": ["Austria", "Remote EMEA", "Remote", "Worldwide"],
     "location_weights": {
@@ -13,12 +11,13 @@
     },
     "strictly_excluded": ["US Only", "USA Only"]
   },
-  "anti_goals": {
-    "penalty_keywords": ["leetcode", "take-home"],
-    "penalty_score": 20,
-    "exclude_keywords": ["US Only"]
+  "scoring": {
+    "role_weight": 30,
+    "skill_weight": 40,
+    "location_weight": 30
   },
-  "keywords": ["machine learning"],
-  "scoring": {"role_weight": 30, "skill_weight": 40, "location_weight": 20, "anti_goal_weight": 10},
-  "thresholds": {"high": 70, "medium": 45}
+  "thresholds": {
+    "high": 70,
+    "medium": 45
+  }
 }

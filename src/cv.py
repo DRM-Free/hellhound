@@ -97,12 +97,10 @@ def _years_experience(text: str) -> str:
 def derive_profile(text: str, prefs: Dict[str, Any]) -> Dict[str, Any]:
     """Derive a lightweight targeting profile from extracted CV text."""
     lowered = text.lower()
-    skill_keywords = prefs.get("skill_keywords", [])
-    role_keywords = prefs.get("role_keywords", []) + [
-        role.lower() for role in prefs.get("target_roles", [])
-    ]
-    skills = sorted({skill for skill in skill_keywords if skill.lower() in lowered})
-    role_hits = sorted({role for role in role_keywords if role in lowered})
+    skills = sorted({skill for skill in prefs.get("skills", []) if skill.lower() in lowered})
+    role_hits = sorted(
+        {role for role in prefs.get("target_roles", []) if role.lower() in lowered}
+    )
 
     seniority = ""
     for term, label in SENIORITY_TERMS.items():

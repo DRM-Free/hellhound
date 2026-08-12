@@ -18,17 +18,13 @@ from schema import RawJob
 
 PREFS = {
     "target_roles": ["Machine Learning Engineer", "Signal Processing Engineer"],
-    "role_keywords": ["machine learning", "signal processing"],
-    "skills": ["Machine Learning", "Signal Processing"],
-    "skill_keywords": ["pytorch", "python", "signal processing", "mri", "dsp"],
+    "skills": ["Signal Processing", "PyTorch", "Python", "MRI"],
     "locations": {
         "allowed": ["Austria", "Remote"],
         "location_weights": {"Austria": 1.0, "Remote": 0.8},
         "strictly_excluded": ["US Only"],
     },
-    "anti_goals": {"penalty_keywords": ["leetcode"], "penalty_score": 20, "exclude_keywords": []},
-    "keywords": [],
-    "scoring": {"role_weight": 30, "skill_weight": 40, "location_weight": 20, "anti_goal_weight": 10},
+    "scoring": {"role_weight": 30, "skill_weight": 40, "location_weight": 30},
     "thresholds": {"high": 70, "medium": 45},
 }
 
@@ -64,9 +60,9 @@ class CvTestCase(unittest.TestCase):
             "Master in Electrical Engineering."
         )
         profile = derive_profile(text, PREFS)
-        self.assertIn("pytorch", profile["skills"])
-        self.assertIn("python", profile["skills"])
-        self.assertIn("signal processing", profile["role_hits"])
+        self.assertIn("PyTorch", profile["skills"])
+        self.assertIn("Python", profile["skills"])
+        self.assertIn("Signal Processing Engineer", profile["role_hits"])
         self.assertEqual(profile["seniority"], "senior")
         self.assertEqual(profile["years_experience"], "5+")
         self.assertIn("master", profile["degrees"])

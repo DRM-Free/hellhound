@@ -57,9 +57,9 @@ def _text(job: RawJob) -> str:
 
 
 def _matched_skills(job: RawJob, prefs: Dict[str, Any]) -> List[str]:
-    """Return the user skill keywords present in a job's text."""
+    """Return the user skills present in a job's text."""
     haystack = _text(job).lower()
-    skills = prefs.get("skill_keywords", [])
+    skills = prefs.get("skills", [])
     return [skill for skill in skills if skill.lower() in haystack]
 
 
@@ -86,11 +86,10 @@ def _anti_goal_flags(job: RawJob, prefs: Dict[str, Any]) -> List[str]:
 
 
 def _role_hit(job: RawJob, prefs: Dict[str, Any]) -> bool:
-    """Return True if a target role or role keyword appears in the title."""
+    """Return True if a target role phrase appears in the title."""
     title = job.title.lower()
     roles = [role.lower() for role in prefs.get("target_roles", [])]
-    keywords = [kw.lower() for kw in prefs.get("role_keywords", [])]
-    return any(role in title for role in roles) or any(kw in title for kw in keywords)
+    return any(role in title for role in roles)
 
 
 def deterministic_score(job: RawJob, prefs: Dict[str, Any]) -> ScoredJob:
@@ -98,8 +97,7 @@ def deterministic_score(job: RawJob, prefs: Dict[str, Any]) -> ScoredJob:
     weights = prefs.get("scoring", {})
     role_w = weights.get("role_weight", 30)
     skill_w = weights.get("skill_weight", 40)
-    loc_w = weights.get("location_weight", 20)
-    anti_w = weights.get("anti_goal_weight", 10)
+    loc_w = weights.get("location_weight", 30)
 
     role_component = role_w if _role_hit(job, prefs) else 0.0
 
@@ -111,10 +109,8 @@ def deterministic_score(job: RawJob, prefs: Dict[str, Any]) -> ScoredJob:
     location_component = loc_w * location_weight
 
     flags = _anti_goal_flags(job, prefs)
-    penalty = prefs.get("anti_goals", {}).get("penalty_score", 20) * len(flags)
-    anti_component = max(0.0, anti_w - min(penalty, anti_w * 2)) if flags else anti_w
 
-    score = role_component + skill_component + location_component + anti_component
+    score = role_component + skill_component + location_component
     score = round(max(0.0, min(100.0, score)), 1)
 
     return ScoredJob(
@@ -154,7 +150,6 @@ def build_prompt(
         f"Candidate target roles: {json.dumps(prefs.get('target_roles', []))}. ",
         f"Candidate skills: {json.dumps(prefs.get('skills', []))}. ",
         f"Allowed locations: {json.dumps(prefs.get('locations', {}).get('allowed', []))}. ",
-        f"Candidate anti-goals: {json.dumps(prefs.get('anti_goals', {}).get('penalty_keywords', []))}. ",
     ]
     if profile:
         lines.append(
