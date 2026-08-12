@@ -47,3 +47,7 @@ Strip HTML from listing descriptions at ingestion (fetcher) so the review UI, LL
 ## [0.7.2] 2026-08-12
 
 Show stored review comments alongside decisions: /api/offers now returns each offer's reason; the UI highlights the decision and displays the comment (prefilled for editing).
+
+## [0.7.3] 2026-08-12
+
+Extract the company from We Work Remotely listing titles ("Company: Role" format) so the review card shows company and role cleanly instead of a misleading embedded prefix.

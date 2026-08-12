@@ -86,22 +86,35 @@ def _https_get(url: str) -> str:
         return response.read().decode("utf-8", errors="replace")
 
 
+def _split_wwr_title(title: str) -> tuple[str, str]:
+    """Split a We Work Remotely title into (company, role).
+
+    WWR RSS titles use the "Company: Role Title" format; the company is not
+    otherwise provided in the feed.
+    """
+    if ":" in title:
+        left, _, right = title.partition(":")
+        if left.strip():
+            return left.strip(), right.strip()
+    return "", title.strip()
+
+
 def _fetch_weworkremotely(url: str) -> List[RawJob]:
     """Parse the We Work Remotely RSS feed into raw jobs."""
     body = _https_get(url)
     root = ET.fromstring(body)
     jobs: List[RawJob] = []
     for item in root.iter("item"):
-        title = item.findtext("title") or ""
         link = item.findtext("link") or ""
+        company, title = _split_wwr_title(item.findtext("title") or "")
         description = item.findtext("description") or ""
         pub_date = item.findtext("pubDate") or ""
         jobs.append(
             RawJob(
                 source="weworkremotely",
                 external_id=link,
-                title=title.strip(),
-                company="",
+                title=title,
+                company=company,
                 location="Remote",
                 url=link.strip(),
                 description=html_to_text(description.strip()),

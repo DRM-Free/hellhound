@@ -21,7 +21,7 @@ from curator import (
     deterministic_score,
     load_prefs,
 )
-from fetcher import _fetch_remotive, _fetch_weworkremotely, html_to_text
+from fetcher import _fetch_remotive, _fetch_weworkremotely, _split_wwr_title, html_to_text
 from organizer import render_markdown
 from schema import RawJob
 
@@ -79,6 +79,12 @@ class FetcherTestCase(unittest.TestCase):
     def test_html_to_text_passthrough_for_plain(self) -> None:
         self.assertEqual(html_to_text("plain text"), "plain text")
         self.assertEqual(html_to_text(""), "")
+
+    def test_split_wwr_title(self) -> None:
+        company, role = _split_wwr_title("Toptal: Data Scientist for Top Cosmetic firm")
+        self.assertEqual(company, "Toptal")
+        self.assertEqual(role, "Data Scientist for Top Cosmetic firm")
+        self.assertEqual(_split_wwr_title("No Company Here"), ("", "No Company Here"))
 
     def test_weworkremotely_rss(self) -> None:
         rss = """<?xml version="1.0"?>
