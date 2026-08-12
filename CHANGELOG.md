@@ -59,3 +59,7 @@ Fetch We Work Remotely general + tech category feeds (deduped union) and keep of
 ## [0.9.0] 2026-08-12
 
 Agent-done chime (opencode plugin playing a gentle two-note sound on session.idle) and LLM offer summaries in the review tool (field, required skills, activities; cached; plus a Skip button/key for fast triage).
+
+## [0.10.0] 2026-08-12
+
+Feedback-driven relevance filtering: deterministic rules (domain exclusion, seniority penalty, description location exclusions for 'remote from Spain') plus an advisory LLM filter that flags likely-irrelevant offers using all prior feedback, shown as a warning badge with a default-hidden review toggle so nothing relevant is silently dropped.
