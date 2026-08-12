@@ -18,5 +18,15 @@
     "created": "2026-08-12",
     "done": false,
     "notes": "systemd/curate-jobs.timer runs the pipeline daily. Enable it with: systemctl --user enable --now curate-jobs.timer. If you prefer manual runs, mark this done after deleting or ignoring the timer."
+  },
+  {
+    "id": "prioritize-feedback-improvements",
+    "title": "Prioritize feedback-driven improvements",
+    "priority": "high",
+    "blocking": [],
+    "actionable": true,
+    "created": "2026-08-12",
+    "done": false,
+    "notes": "First label batch analyzed (docs/feedback-analysis.md). Decide which improvements to implement first: seniority-aware scoring (feature #5), LLM offer summary (feature #6), application help (feature #7), culture filter (feature #8), dedup (bug #1), boilerplate false positives (bug #2)."
   }
 ]

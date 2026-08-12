@@ -124,7 +124,9 @@ and up to date.
 Keep this section honest and current.
 
 - No CI/CD, lint, or typecheck configuration yet (stdlib-only project by design).
-- No feedback-driven rule tuning yet; the review web tool (feature #4) collects
-  labels into `data/feedback_fallback.json`, but the tuning step is not built.
+- No automated feedback-driven rule tuning yet; the review web tool (feature #4)
+  collects labels into `data/feedback_fallback.json` and the first batch is
+  analyzed in `docs/feedback-analysis.md` (improvements filed as features
+  #5–#8, bugs #1–#2), but the tuning step is not built.
 - The dev dashboard (issue_tui.py) requires `rich` (a scripts/tools dependency,
   not part of `src/`); install it with `python3 -m pip install rich`.

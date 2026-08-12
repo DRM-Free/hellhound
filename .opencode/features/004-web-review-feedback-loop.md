@@ -51,6 +51,9 @@ curation rules can be tuned from real human signal instead of guessed weights.
   optional comment; ratings stored by `src/feedback.py` to
   `data/feedback_fallback.json` (atomic writes, upsert by uid), which also
   lights up the issue_tui.py Feedback panel.
+- **Done (2026-08-12):** first label batch (17 ratings) analyzed and documented
+  in `docs/feedback-analysis.md`; evidence-based improvements filed as
+  features #5–#8 and bugs #1–#2.
 - **Remaining:** rule tuning from labels (suggest/config changes, evaluate
   precision/recall), and later the small local LM for offer filtering and
   query-keyword expansion.
