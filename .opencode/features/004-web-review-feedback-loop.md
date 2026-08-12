@@ -1,6 +1,6 @@
 # Feature #4 — Web review tool with human feedback loop for curation tuning
 
-**Status:** proposed
+**Status:** in-progress
 **Priority:** high
 **Area:** web, curator, process
 
@@ -43,6 +43,17 @@ curation rules can be tuned from real human signal instead of guessed weights.
   tuning**; they are separate concerns and can share the web shell.
 - Complementary to Feature #3 (more platforms): more sources → more offers →
   more labels → better rules.
+
+## Progress
+
+- **Done (2026-08-12):** review UI (`scripts/tools/review_web.py` +
+  `web/review.html`) presents kept offers one at a time with Yes/Maybe/No +
+  optional comment; ratings stored by `src/feedback.py` to
+  `data/feedback_fallback.json` (atomic writes, upsert by uid), which also
+  lights up the issue_tui.py Feedback panel.
+- **Remaining:** rule tuning from labels (suggest/config changes, evaluate
+  precision/recall), and later the small local LM for offer filtering and
+  query-keyword expansion.
 
 ## Notes / config simplification
 

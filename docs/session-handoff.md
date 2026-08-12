@@ -4,22 +4,30 @@ Dated entries recording running state, what works, dead-ends, and next steps.
 Append a new entry when ending a session with work left in progress, and commit
 it with that work (see AGENTS.md "Execution Patterns").
 
-## 2026-08-12 — Curator uses the willhaben-plus LLM stack (qwen2.5-coder-14b)
+## 2026-08-12 — Web review tool shipped (feature #4, collecting labels)
 
-**Running state:** Curator now talks to an OpenAI-compatible LLM endpoint with
-the same env contract as willhaben-plus: `LLM_API_BASE_URL`
-(default `http://localhost:11434/v1`), `LLM_API_KEY` (default `any-string`),
-`LLM_MODEL` (default `qwen2.5-coder-14b`). Works with Ollama or llama.cpp.
+**Running state:** Curator uses the willhaben-plus LLM stack
+(`LLM_MODEL` default `qwen2.5-coder:7b-64k`, the installed model). Review UI
+live: `python3 scripts/tools/review_web.py` → http://127.0.0.1:8090/.
 
 **What works:**
-- `src/curator.py` calls `/chat/completions` (system + user messages,
-  temperature 0.1), same as `core/engine/matcher.py` in willhaben-plus.
-- `llm_available()` checks `{base}/models`; prefers the configured model.
-- `run_pipeline.sh` health check uses `$LLM_API_BASE_URL/models`.
-- 33 unit tests pass, incl. a mock chat/completions round-trip.
+- `scripts/tools/review_web.py` (stdlib http.server) serves `web/review.html`;
+  offers presented one at a time with Yes/Maybe/No + optional comment.
+  Keyboard: `y`/`m`/`n` rate, `c` comment, `j`/`k` skip, Enter submits.
+- `src/feedback.py` stores labels to `data/feedback_fallback.json` (atomic
+  writes, upsert by uid, keeps score_at_review) — same file the issue_tui.py
+  Feedback panel reads, so ratings show in the dev dashboard.
+- 43 unit tests pass, incl. an HTTP round-trip through the real server.
+
+**Notes:**
+- `data/` is gitignored — labels are collected locally, not committed.
+- Ratings upsert by offer uid; re-rating updates the same row.
+
+**Open items (also in `.opencode/needs_input.json`):**
+- `review-leads-and-tune-prefs`: review leads, tune `config/user_prefs.json`.
+- `enable-systemd-timer`: decide on `systemctl --user enable --now curate-jobs.timer`.
 
 **Next steps:**
-- Run the LLM (e.g. `ollama pull qwen2.5-coder:14b` + `ollama serve`, or the
-  llama.cpp `llama-server`) and re-run the pipeline for LLM-enriched scores.
-- Note: the `NLMatcher` reference implementation for feature #4 lives at
-  `willhaben-plus/core/engine/matcher.py`.
+- Rate offers in the review UI to grow the label set.
+- Build the rule-tuning step (feature #4 remaining): suggest `config/user_prefs.json`
+  changes from labels and measure precision/recall.

@@ -6,6 +6,9 @@ config/cv.pdf
 output/
 logs/
 
+# Collected review labels / private data
+data/
+
 # Python
 __pycache__/
 *.py[cod]

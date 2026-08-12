@@ -54,6 +54,11 @@ and up to date.
   decision requires the user. Mark items `done: true` (via
   `python3 src/dashboard.py --done <id>`) only once the user has resolved
   them. Never delete items.
+- Review feedback (feature #4): `python3 scripts/tools/review_web.py` serves a
+  web UI (`web/review.html`) to rate offers Yes/Maybe/No with an optional
+  comment. Labels are stored by `src/feedback.py` to `data/feedback_fallback.json`
+  (atomic, upsert by uid) — the same file the TUI Feedback panel reads. The
+  collected labels will tune curation rules later; never commit `data/`.
 - `VERSION` and `CHANGELOG.md` are updated with every user-facing change (see
   Commit & Version Conventions).
 - Logs accumulate in `logs/<stage>.log` (gitignored). Long-running stages are
@@ -98,6 +103,7 @@ and up to date.
 - Run the full pipeline on Arch Linux via: `./src/run_pipeline.sh` (fetcher -> curator -> organizer -> dashboard).
 - Individual stages: `python3 src/fetcher.py`, `python3 src/curator.py`, `python3 src/organizer.py`, `python3 src/dashboard.py`. Pass `--verbose` for detailed logging; use `--no-llm` to skip LLM enrichment.
 - Interactive status: `python3 scripts/tools/issue_tui.py` (dev dashboard — bugs, features, needs-input, feedback).
+- Review offers: `python3 scripts/tools/review_web.py` (web UI at `http://127.0.0.1:8090/`; `--open` opens the browser).
 - `src/curator.py` enriches scoring through a local, OpenAI-compatible LLM
   (same stack and model as willhaben-plus): `LLM_API_BASE_URL`
   (default `http://localhost:11434/v1`, Ollama or llama.cpp),
@@ -118,7 +124,7 @@ and up to date.
 Keep this section honest and current.
 
 - No CI/CD, lint, or typecheck configuration yet (stdlib-only project by design).
-- No feedback system yet; the issue_tui.py feedback panel reads `data/feedback.db`
-  / `data/feedback_fallback.json` when they exist (currently they do not).
+- No feedback-driven rule tuning yet; the review web tool (feature #4) collects
+  labels into `data/feedback_fallback.json`, but the tuning step is not built.
 - The dev dashboard (issue_tui.py) requires `rich` (a scripts/tools dependency,
   not part of `src/`); install it with `python3 -m pip install rich`.
