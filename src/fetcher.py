@@ -18,9 +18,10 @@ import sys
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Callable, Dict, List
+from typing import Callable, Dict, List, Optional
 
 from schema import RawJob
 from status import record_stage, setup_logging, stamp
@@ -34,6 +35,11 @@ REQUEST_TIMEOUT = 20
 
 PLATFORMS = {
     "weworkremotely": "https://weworkremotely.com/remote-jobs.rss",
+    "weworkremotely-fullstack": "https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss",
+    "weworkremotely-backend": "https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss",
+    "weworkremotely-devops": "https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss",
+    "weworkremotely-frontend": "https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss",
+    "weworkremotely-programming": "https://weworkremotely.com/categories/remote-programming-jobs.rss",
     "remotive": "https://remotive.com/api/remote-jobs",
     "landingjobs": "https://landing.jobs/api/v1/jobs",
 }
@@ -196,6 +202,11 @@ def _fetch_landingjobs(url: str) -> List[RawJob]:
 
 FETCHERS: Dict[str, Callable[[str], List[RawJob]]] = {
     "weworkremotely": _fetch_weworkremotely,
+    "weworkremotely-fullstack": _fetch_weworkremotely,
+    "weworkremotely-backend": _fetch_weworkremotely,
+    "weworkremotely-devops": _fetch_weworkremotely,
+    "weworkremotely-frontend": _fetch_weworkremotely,
+    "weworkremotely-programming": _fetch_weworkremotely,
     "remotive": _fetch_remotive,
     "landingjobs": _fetch_landingjobs,
 }
@@ -229,7 +240,11 @@ def fetch_all(platforms: List[str], logger: logging.Logger) -> List[RawJob]:
     return results
 
 
-def fetch_with_heartbeat(platforms: List[str], logger: logging.Logger) -> List[RawJob]:
+def fetch_with_heartbeat(
+    platforms: List[str],
+    logger: logging.Logger,
+    max_age_days: Optional[int] = None,
+) -> List[RawJob]:
     """Fetch platforms, capture per-platform status, and record a heartbeat.
 
     Returns the deduplicated raw jobs and merges per-platform results (status,
@@ -264,6 +279,7 @@ def fetch_with_heartbeat(platforms: List[str], logger: logging.Logger) -> List[R
         overall = "partial"
     else:
         overall = "error"
+    kept = filter_by_age(results, max_age_days)
     record_stage(
         "fetcher",
         {
@@ -272,11 +288,50 @@ def fetch_with_heartbeat(platforms: List[str], logger: logging.Logger) -> List[R
             "started": stamp(),
             "finished": stamp(),
             "duration_seconds": round(time.monotonic() - started, 1),
-            "total_jobs": len(results),
+            "total_jobs": len(kept),
+            "fetched_jobs": len(results),
+            "max_age_days": max_age_days,
             "platforms": platform_health,
         },
     )
-    return results
+    return kept
+
+
+def age_days(posted_at: str) -> Optional[int]:
+    """Return the age of a posted_at date in whole days, or None if unparseable.
+
+    Accepts RFC 822 (RSS pubDate) and ISO-8601 formats.
+    """
+    from email.utils import parsedate_to_datetime
+
+    if not posted_at:
+        return None
+    try:
+        dt = parsedate_to_datetime(posted_at)
+    except (TypeError, ValueError):
+        pass
+    else:
+        if dt is not None:
+            return (datetime.now(timezone.utc) - dt.astimezone(timezone.utc)).days
+    try:
+        dt = datetime.fromisoformat(posted_at.replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - dt.astimezone(timezone.utc)).days
+
+
+def filter_by_age(jobs: List[RawJob], max_age_days: Optional[int]) -> List[RawJob]:
+    """Keep jobs at most max_age_days old; keeps unparseable dates (no false negatives)."""
+    if not max_age_days:
+        return jobs
+    kept = []
+    for job in jobs:
+        age = age_days(job.posted_at)
+        if age is None or age <= max_age_days:
+            kept.append(job)
+    return kept
 
 
 def write_raw_jobs(jobs: List[RawJob], path: Path = RAW_JOBS_PATH) -> None:
@@ -302,6 +357,13 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
         default=RAW_JOBS_PATH,
         help="Output artifact path.",
     )
+    parser.add_argument(
+        "--max-age-days",
+        type=int,
+        default=30,
+        metavar="N",
+        help="Only keep offers at most N days old (default 30; 0 keeps all).",
+    )
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable DEBUG logging.")
     return parser.parse_args(argv)
 
@@ -310,7 +372,7 @@ def main(argv: List[str] | None = None) -> int:
     """CLI entry point for the fetcher stage."""
     args = parse_args(sys.argv[1:] if argv is None else argv)
     logger = setup_logging("fetcher", args.verbose)
-    jobs = fetch_with_heartbeat(args.platforms, logger)
+    jobs = fetch_with_heartbeat(args.platforms, logger, args.max_age_days or None)
     write_raw_jobs(jobs, args.output)
     print(f"Wrote {len(jobs)} raw jobs to {args.output}")
     return 0

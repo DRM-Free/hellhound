@@ -21,7 +21,7 @@ from curator import (
     deterministic_score,
     load_prefs,
 )
-from fetcher import _fetch_remotive, _fetch_weworkremotely, _split_wwr_title, html_to_text
+from fetcher import _fetch_remotive, _fetch_weworkremotely, _split_wwr_title, age_days, filter_by_age, html_to_text
 from organizer import render_markdown
 from schema import RawJob
 
@@ -85,6 +85,26 @@ class FetcherTestCase(unittest.TestCase):
         self.assertEqual(company, "Toptal")
         self.assertEqual(role, "Data Scientist for Top Cosmetic firm")
         self.assertEqual(_split_wwr_title("No Company Here"), ("", "No Company Here"))
+
+    def test_age_days_and_filter(self) -> None:
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime.now(timezone.utc)
+        old = (now - timedelta(days=45)).strftime("%a, %d %b %Y 12:00:00 +0000")
+        recent = (now - timedelta(days=5)).strftime("%Y-%m-%dT12:00:00+00:00")
+        self.assertIsNone(age_days(""))
+        self.assertIsNone(age_days("not a date"))
+        self.assertEqual(age_days(old), 45)
+        self.assertEqual(age_days(recent), 5)
+
+        jobs = [
+            make_job(external_id="old", posted_at=old),
+            make_job(external_id="recent", posted_at=recent),
+            make_job(external_id="unknown", posted_at=""),
+        ]
+        kept = filter_by_age(jobs, 30)
+        uids = {j.external_id for j in kept}
+        self.assertEqual(uids, {"recent", "unknown"})
 
     def test_weworkremotely_rss(self) -> None:
         rss = """<?xml version="1.0"?>
