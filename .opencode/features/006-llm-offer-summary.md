@@ -1,6 +1,6 @@
 # Feature #6 — LLM offer summary on the review card
 
-**Status:** proposed
+**Status:** in-progress
 **Priority:** high
 **Area:** web, curator
 
@@ -21,3 +21,10 @@ immediately visible without reading the full description.
 - Curator (or a reviewer-specific LLM call) produces a 1–2 sentence summary
   per offer; the review card shows it above the description.
 - Local LLM only (same stack); degrade gracefully when the LLM is down.
+
+## Progress
+
+- **Done (2026-08-12):** `prompts/offer_summary.md` instruction file;
+  `src/summaries.py` generates and caches a quick view (field, required
+  skills, activities) in `data/offer_summaries.json`; the review UI shows it
+  on the card and adds a Skip button/key (`s`) for fast triage.

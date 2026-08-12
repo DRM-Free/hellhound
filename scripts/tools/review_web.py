@@ -32,7 +32,9 @@ from feedback import (  # noqa: E402
     stats,
     upsert_rating,
 )
+from llm import available  # noqa: E402
 from schema import ScoredJob  # noqa: E402
+from summaries import get_summary  # noqa: E402
 
 WEB_DIR = REPO_ROOT / "web"
 INDEX_PATH = WEB_DIR / "review.html"
@@ -109,18 +111,31 @@ class ReviewHandler(BaseHTTPRequestHandler):
         self._send_json({"error": "not found"}, status=404)
 
     def do_POST(self) -> None:  # noqa: N802 - http.server API
-        if self.path != "/api/rate":
+        if self.path != "/api/rate" and self.path != "/api/summarize":
             self._send_json({"error": "not found"}, status=404)
             return
         try:
             length = int(self.headers.get("Content-Length", 0))
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            uid = payload.get("uid")
-            rating = payload.get("rating")
-            reason = (payload.get("reason") or "").strip()
         except (ValueError, json.JSONDecodeError):
             self._send_json({"error": "bad request"}, status=400)
             return
+
+        if self.path == "/api/summarize":
+            job = next((j for j in load_offers(SCORED_PATH) if j.raw.uid == payload.get("uid")), None)
+            if job is None:
+                self._send_json({"error": "unknown offer"}, status=400)
+                return
+            summary = get_summary(job, model=available())
+            if summary is None:
+                self._send_json({"error": "LLM unavailable"}, status=503)
+                return
+            self._send_json({"ok": True, "summary": summary})
+            return
+
+        uid = payload.get("uid")
+        rating = payload.get("rating")
+        reason = (payload.get("reason") or "").strip()
         job = next((j for j in load_offers(SCORED_PATH) if j.raw.uid == uid), None)
         if job is None or rating not in ("yes", "no", "maybe"):
             self._send_json({"error": "unknown offer or rating"}, status=400)

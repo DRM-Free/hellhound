@@ -27,6 +27,11 @@
   .company { color:var(--muted); margin:4px 0 0; }
   .skills { display:flex; gap:6px; flex-wrap:wrap; margin:12px 0; }
   .skill { background:#22314a; color:var(--accent); border-radius:6px; padding:2px 8px; font-size:12px; }
+  .quickview { background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-top:10px; }
+  .quickview .field { font-weight:700; color:var(--maybe); }
+  .quickview .acts { color:#c6ccd4; margin-top:4px; font-size:13px; }
+  .quickview .req { margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
+  .quickview .req span { background:#2c3a2c; color:#7ee787; border-radius:6px; padding:2px 8px; font-size:12px; }
   details { margin-top:12px; }
   summary { cursor:pointer; color:var(--muted); font-size:13px; }
   .desc { white-space:pre-wrap; font-size:14px; line-height:1.5; color:#c6ccd4; margin-top:8px; max-height:280px; overflow:auto; }
@@ -62,6 +67,7 @@
     </div>
     <h2 id="title"></h2>
     <p class="company" id="company"></p>
+    <div id="quickview" class="quickview"><span class="hint">Summarizing with local LLM…</span></div>
     <div class="skills" id="skills"></div>
     <details id="descwrap"><summary>Description</summary><div class="desc" id="desc"></div></details>
     <p><a class="apply" id="apply" target="_blank" rel="noopener">Open original listing →</a></p>
@@ -69,6 +75,7 @@
       <button class="yes" data-rating="yes">Yes (y)</button>
       <button class="maybe" data-rating="maybe">Maybe (m)</button>
       <button class="no" data-rating="no">No (n)</button>
+      <button id="skip" title="Skip to next unrated (j)">Skip →</button>
     </div>
     <textarea id="reason" rows="2" placeholder="Optional short comment (Enter submits, Shift+Enter newline)"></textarea>
   </div>
@@ -138,6 +145,8 @@
   }
 
   function renderCard(offer) {
+    state.summaryToken = (state.summaryToken || 0) + 1;
+    const token = state.summaryToken;
     el("source").textContent = offer.source;
     el("score").textContent = "score " + offer.score.toFixed(1);
     el("tier").textContent = offer.tier;
@@ -146,6 +155,8 @@
     el("company").textContent = unHtml(offer.company) || "company unknown";
     el("desc").textContent = unHtml(offer.description) || "(no description)";
     el("apply").href = offer.url || "#";
+    el("quickview").innerHTML = `<span class="hint">Summarizing with local LLM…</span>`;
+    summarize(offer, token);
     const skills = el("skills");
     skills.innerHTML = "";
     (offer.matched_skills || []).forEach(s => {
@@ -159,6 +170,27 @@
       ? `decision: <b>${offer.rating}</b>${offer.reason ? " · comment: <i>" + esc(offer.reason.slice(0, 60)) + (offer.reason.length > 60 ? "…" : "") + "</i>" : ""}`
       : "not rated yet";
     el("hint").innerHTML = `Keys: <b>y</b> yes · <b>m</b> maybe · <b>n</b> no · <b>c</b> comment · <b>j/k</b> skip — ${hint}`;
+  }
+
+  async function summarize(offer, token) {
+    try {
+      const data = await api("/api/summarize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid: offer.uid }),
+      });
+      if (token !== state.summaryToken) return;
+      const s = data.summary;
+      let html = `<span class="field">${esc(s.field || "?")}</span>`;
+      if (s.activities) html += `<div class="acts">${esc(s.activities)}</div>`;
+      if (s.required_skills && s.required_skills.length) {
+        html += `<div class="req">` + s.required_skills.map(x => `<span>${esc(x)}</span>`).join("") + `</div>`;
+      }
+      el("quickview").innerHTML = html;
+    } catch (e) {
+      if (token !== state.summaryToken) return;
+      el("quickview").innerHTML = `<span class="hint">LLM summary unavailable — ${esc(e.message)}</span>`;
+    }
   }
 
   function nextUnrated(after) {
@@ -189,7 +221,14 @@
   }
 
   document.querySelectorAll(".actions button").forEach(b =>
-    b.addEventListener("click", () => rate(b.dataset.rating)));
+    b.addEventListener("click", () => {
+      if (b.id === "skip") {
+        state.idx = nextUnrated(state.idx);
+        render();
+      } else {
+        rate(b.dataset.rating);
+      }
+    }));
 
   el("reason").addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); rate(state.offers[state.idx].rating || "yes"); }
@@ -206,6 +245,7 @@
     else if (e.key === "c") el("reason").focus();
     else if (e.key === "j" || e.key === "ArrowRight") { state.idx = (state.idx + 1) % state.offers.length; render(); }
     else if (e.key === "k" || e.key === "ArrowLeft") { state.idx = (state.idx - 1 + state.offers.length) % state.offers.length; render(); }
+    else if (e.key === "s") { state.idx = nextUnrated(state.idx); render(); }
   });
 
   load();
