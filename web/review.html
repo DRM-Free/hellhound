@@ -197,6 +197,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.target === el("reason")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     const o = state.offers[state.idx];
     if (!o) return;
     if (e.key === "y") rate("yes");
