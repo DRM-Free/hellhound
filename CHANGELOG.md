@@ -39,3 +39,7 @@ Point default LLM_MODEL at the locally installed qwen2.5-coder:7b-64k (no re-pul
 ## [0.7.0] 2026-08-12
 
 Web review tool for human-in-the-loop labels (feature #4): scripts/tools/review_web.py + web/review.html to rate offers Yes/Maybe/No with optional comments; src/feedback.py stores labels to data/feedback_fallback.json (also shown in the TUI Feedback panel).
+
+## [0.7.1] 2026-08-12
+
+Strip HTML from listing descriptions at ingestion (fetcher) so the review UI, LLM prompts, and any consumer see readable text; review UI also sanitizes defensively.

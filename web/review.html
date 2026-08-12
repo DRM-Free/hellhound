@@ -84,6 +84,22 @@
     return res.json();
   }
 
+  function unHtml(s) {
+    if (!s || !s.includes("<")) return s;
+    const doc = new DOMParser().parseFromString(s, "text/html");
+    doc.querySelectorAll("p,div,li,br,tr,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,section,table")
+      .forEach(el => {
+        if (el.tagName !== "BR") {
+          el.insertBefore(document.createTextNode("\n"), el.firstChild);
+        }
+        el.appendChild(document.createTextNode("\n"));
+      });
+    return (doc.body.textContent || "")
+      .replace(/[ \t\r\f\v]+/g, " ")
+      .replace(/\n\s*\n+/g, "\n")
+      .trim();
+  }
+
   function el(id) { return document.getElementById(id); }
   function showToast(msg) {
     const t = el("toast");
@@ -122,9 +138,9 @@
     el("score").textContent = "score " + offer.score.toFixed(1);
     el("tier").textContent = offer.tier;
     el("location").textContent = offer.location || "location n/a";
-    el("title").textContent = offer.title;
-    el("company").textContent = offer.company || "company unknown";
-    el("desc").textContent = offer.description || "(no description)";
+    el("title").textContent = unHtml(offer.title);
+    el("company").textContent = unHtml(offer.company) || "company unknown";
+    el("desc").textContent = unHtml(offer.description) || "(no description)";
     el("apply").href = offer.url || "#";
     const skills = el("skills");
     skills.innerHTML = "";

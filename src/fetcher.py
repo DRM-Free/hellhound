@@ -12,11 +12,13 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import ssl
 import sys
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Dict, List
 
@@ -35,6 +37,45 @@ PLATFORMS = {
     "remotive": "https://remotive.com/api/remote-jobs",
     "landingjobs": "https://landing.jobs/api/v1/jobs",
 }
+
+_BLOCK_TAGS = {
+    "p", "div", "li", "br", "tr", "section", "blockquote",
+    "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "table",
+}
+
+
+class _TextExtractor(HTMLParser):
+    """Collect readable text from HTML, inserting newlines at block breaks."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: List[str] = []
+
+    def handle_starttag(self, tag: str, attrs: List[tuple]) -> None:
+        if tag in _BLOCK_TAGS:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in _BLOCK_TAGS:
+            self.parts.append("\n")
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(data)
+
+
+def html_to_text(html: str) -> str:
+    """Convert HTML to readable plain text; returns input unchanged if not HTML."""
+    if not html or "<" not in html:
+        return html
+    try:
+        parser = _TextExtractor()
+        parser.feed(html)
+        text = "".join(parser.parts)
+    except Exception:  # noqa: BLE001 - malformed HTML must not crash ingestion
+        return html
+    text = re.sub(r"[ \t\r\f\v]+", " ", text)
+    text = re.sub(r"\n\s*\n+", "\n", text)
+    return text.strip()
 
 
 def _https_get(url: str) -> str:
@@ -63,7 +104,7 @@ def _fetch_weworkremotely(url: str) -> List[RawJob]:
                 company="",
                 location="Remote",
                 url=link.strip(),
-                description=description.strip(),
+                description=html_to_text(description.strip()),
                 posted_at=pub_date.strip(),
             )
         )
@@ -85,7 +126,7 @@ def _fetch_remotive(url: str) -> List[RawJob]:
                 company=entry.get("company_name", ""),
                 location=entry.get("candidate_required_location", ""),
                 url=entry.get("url", ""),
-                description=entry.get("description", ""),
+                description=html_to_text(entry.get("description", "")),
                 posted_at=entry.get("publication_date", ""),
                 tags=[tag for tag in entry.get("tags", []) if tag],
             )
@@ -132,7 +173,7 @@ def _fetch_landingjobs(url: str) -> List[RawJob]:
                 company="",
                 location=location,
                 url=entry.get("url", ""),
-                description=description,
+                description=html_to_text(description),
                 posted_at=entry.get("published_at") or entry.get("created_at") or "",
                 tags=[tag for tag in (entry.get("tags") or []) if tag],
             )

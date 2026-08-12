@@ -14,6 +14,8 @@ live: `python3 scripts/tools/review_web.py` → http://127.0.0.1:8090/.
 - `scripts/tools/review_web.py` (stdlib http.server) serves `web/review.html`;
   offers presented one at a time with Yes/Maybe/No + optional comment.
   Keyboard: `y`/`m`/`n` rate, `c` comment, `j`/`k` skip, Enter submits.
+  Descriptions are HTML-stripped at ingestion (`src/fetcher.py:html_to_text`)
+  with a client-side fallback sanitizer in the UI.
 - `src/feedback.py` stores labels to `data/feedback_fallback.json` (atomic
   writes, upsert by uid, keeps score_at_review) — same file the issue_tui.py
   Feedback panel reads, so ratings show in the dev dashboard.

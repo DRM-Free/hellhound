@@ -21,7 +21,7 @@ from curator import (
     deterministic_score,
     load_prefs,
 )
-from fetcher import _fetch_remotive, _fetch_weworkremotely
+from fetcher import _fetch_remotive, _fetch_weworkremotely, html_to_text
 from organizer import render_markdown
 from schema import RawJob
 
@@ -67,6 +67,19 @@ class PrefsTestCase(unittest.TestCase):
 
 
 class FetcherTestCase(unittest.TestCase):
+    def test_html_to_text_strips_tags_and_decodes_entities(self) -> None:
+        html = "<ul><li>6-8 years in Java</li><li>Spring Boot &amp; SQL</li></ul><p>Apply now.</p>"
+        text = html_to_text(html)
+        self.assertNotIn("<", text)
+        self.assertNotIn("&amp;", text)
+        self.assertIn("Spring Boot & SQL", text)
+        self.assertIn("6-8 years in Java", text)
+        self.assertIn("Apply now.", text)
+
+    def test_html_to_text_passthrough_for_plain(self) -> None:
+        self.assertEqual(html_to_text("plain text"), "plain text")
+        self.assertEqual(html_to_text(""), "")
+
     def test_weworkremotely_rss(self) -> None:
         rss = """<?xml version="1.0"?>
 <rss><channel><item>
