@@ -166,6 +166,12 @@ class ReviewWebTestCase(unittest.TestCase):
         self.assertEqual(rated["rating"], "yes")
         self.assertEqual(rated["reason"], "strong match")
 
+    def test_version_endpoint(self) -> None:
+        data = self._get("/api/version")
+        self.assertIn("version", data)
+        self.assertIn("commit", data)
+        self.assertIn("branch", data)
+
     def test_rate_unknown_offer_rejected(self) -> None:
         req = urllib.request.Request(
             self.base + "/api/rate",

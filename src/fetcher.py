@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
 from schema import RawJob
-from status import record_stage, setup_logging, stamp
+from status import git_info, record_stage, setup_logging, stamp
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = REPO_ROOT / "output"
@@ -292,6 +292,7 @@ def fetch_with_heartbeat(
             "fetched_jobs": len(results),
             "max_age_days": max_age_days,
             "platforms": platform_health,
+            **git_info(),
         },
     )
     return kept

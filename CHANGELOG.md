@@ -87,3 +87,7 @@ Pivot to agent-based relevance filtering: the LLM judges each offer's stack and 
 ## [0.14.1] 2026-08-12
 
 Review progress header now reflects the current filter level: reviewed/total and yes/maybe/no counts are computed over the visible set (with the full pool size shown in parentheses), so changing No filter/Moderate/Strict updates the progress. HTML served with Cache-Control: no-store.
+
+## [0.15.0] 2026-08-12
+
+Build provenance replaces manual version counters: the fetcher heartbeat records the git commit + branch, the dashboard shows Version: v0.x.y (commit a1b2c3d@main), and the review site exposes GET /api/version plus an HTML build comment.

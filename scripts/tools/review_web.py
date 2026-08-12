@@ -34,10 +34,12 @@ from feedback import (  # noqa: E402
 )
 from llm import available  # noqa: E402
 from schema import ScoredJob  # noqa: E402
+from status import git_info  # noqa: E402
 from summaries import get_summary  # noqa: E402
 
 WEB_DIR = REPO_ROOT / "web"
 INDEX_PATH = WEB_DIR / "review.html"
+VERSION_PATH = REPO_ROOT / "VERSION"
 
 FEEDBACK_PATH = None  # set by create_server; overridable in tests
 SCORED_PATH = None
@@ -57,12 +59,27 @@ class ReviewHandler(BaseHTTPRequestHandler):
 
     def _send_html(self) -> None:
         body = INDEX_PATH.read_bytes()
+        info = git_info()
+        version = VERSION_PATH.read_text(encoding="utf-8").strip() if VERSION_PATH.exists() else "unknown"
+        comment = f"<!-- build: v{version} ({info.get('commit', 'n/a')}) -->\n".encode()
+        body = body.replace(b"<head>", b"<head>\n" + comment, 1)
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
+
+    def _send_version(self) -> None:
+        info = git_info()
+        version = VERSION_PATH.read_text(encoding="utf-8").strip() if VERSION_PATH.exists() else "unknown"
+        self._send_json(
+            {
+                "version": version,
+                "commit": info.get("commit", "n/a"),
+                "branch": info.get("branch", "n/a"),
+            }
+        )
 
     def _offer_payload(
         self, job: ScoredJob, rating: str | None, reason: str = ""
@@ -88,6 +105,9 @@ class ReviewHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802 - http.server API
         if self.path in ("/", "/index.html"):
             self._send_html()
+            return
+        if self.path == "/api/version":
+            self._send_version()
             return
         if self.path == "/api/offers":
             feedback = load_feedback(FEEDBACK_PATH)

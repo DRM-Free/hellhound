@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -22,6 +23,33 @@ PIPELINE_STATE_PATH = OUTPUT_DIR / "pipeline_state.json"
 def stamp() -> str:
     """Return an ISO-8601 timestamp with second precision."""
     return datetime.now().isoformat(timespec="seconds")
+
+
+def git_info() -> Dict[str, str]:
+    """Best-effort short commit and branch of the checkout producing a run.
+
+    Lets the dashboard and review site identify exactly which build produced
+    an artifact, without a manual version counter. Returns {} outside a git
+    repo or when git is unavailable.
+    """
+    info: Dict[str, str] = {}
+    for name, args in (
+        ("commit", ["rev-parse", "--short", "HEAD"]),
+        ("branch", ["rev-parse", "--abbrev-ref", "HEAD"]),
+    ):
+        try:
+            result = subprocess.run(
+                ["git", *args],
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+            if result.returncode == 0 and result.stdout.strip():
+                info[name] = result.stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return info
 
 
 def setup_logging(stage: str, verbose: bool = False) -> logging.Logger:

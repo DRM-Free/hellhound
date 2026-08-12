@@ -104,10 +104,14 @@ def render_dashboard(
     needs_path: Path = NEEDS_INPUT_PATH,
 ) -> str:
     """Render the dashboard markdown from pipeline state and artifacts."""
+    fetcher = state.get("fetcher")
+    commit = fetcher.get("commit") if isinstance(fetcher, dict) else None
+    branch = fetcher.get("branch") if isinstance(fetcher, dict) else None
+    build = f" (commit {commit}" + (f"@{branch}" if branch else "") + ")" if commit else ""
     lines = [
         "# Job Curator Dashboard",
         "",
-        f"- **Version:** {version}",
+        f"- **Version:** {version}{build}",
         f"- **Generated:** {generated_at}",
         f"- **Overall status:** {overall_status(state)}",
         "",

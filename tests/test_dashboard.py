@@ -18,7 +18,7 @@ from dashboard import (
     snapshot_path,
     write_dashboard_snapshot,
 )
-from status import load_state, record_stage
+from status import git_info, load_state, record_stage
 
 
 class StatusTestCase(unittest.TestCase):
@@ -38,6 +38,11 @@ class StatusTestCase(unittest.TestCase):
             bad = Path(tmp) / "bad.json"
             bad.write_text("{not json", encoding="utf-8")
             self.assertEqual(load_state(bad), {})
+
+    def test_git_info_reports_commit_in_repo(self) -> None:
+        info = git_info()
+        self.assertIn("commit", info)
+        self.assertTrue(len(info["commit"]) > 0)
 
 
 class DashboardTestCase(unittest.TestCase):
@@ -87,6 +92,13 @@ class DashboardTestCase(unittest.TestCase):
         markdown = render_dashboard({}, "0.0.0", "2026-08-12T00:00:00", needs_path=self.needs_path)
         self.assertIn("Overall status:** no runs yet", markdown)
         self.assertIn("_No open items", markdown)
+
+    def test_render_dashboard_shows_build_commit(self) -> None:
+        self.needs_path.write_text("[]", encoding="utf-8")
+        record_stage("fetcher", {"stage": "fetcher", "status": "ok", "total_jobs": 5,
+                                 "commit": "abc1234", "branch": "main"}, self.state_path)
+        markdown = render_dashboard(load_state(self.state_path), "0.0.0", "2026-08-12T00:00:00", needs_path=self.needs_path)
+        self.assertIn("Version:** 0.0.0 (commit abc1234@main)", markdown)
 
     def test_mark_needs_input_done(self) -> None:
         self.needs_path.write_text(
