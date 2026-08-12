@@ -20,17 +20,15 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import os
 import re
-import ssl
 import sys
 import time
-import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from schema import RawJob, ScoredJob
 from status import record_stage, setup_logging, stamp
+from llm import available as _llm_available, chat as _llm_chat, settings as _llm_settings
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = REPO_ROOT / "config" / "user_prefs.json"
@@ -136,46 +134,17 @@ def deterministic_score(job: RawJob, prefs: Dict[str, Any]) -> ScoredJob:
 
 
 def llm_settings() -> Dict[str, Any]:
-    """Return the LLM connection settings (same env contract as willhaben-plus).
-
-    LLM_API_BASE_URL defaults to the local Ollama OpenAI-compatible endpoint;
-    LLM_API_KEY is ignored by local servers. LLM_MODEL defaults to
-    qwen2.5-coder:7b-64k — the qwen2.5-coder model already present in the
-    local Ollama store (willhaben-plus's stack uses the same). Override with
-    LLM_MODEL if you want a different installed model.
-    """
-    return {
-        "api_base_url": os.getenv("LLM_API_BASE_URL", "http://localhost:11434/v1"),
-        "api_key": os.getenv("LLM_API_KEY", "any-string"),
-        "model": os.getenv("LLM_MODEL", "qwen2.5-coder:7b-64k"),
-        "timeout": int(os.getenv("LLM_TIMEOUT", "60")),
-    }
+    """Return the LLM connection settings (same env contract as willhaben-plus)."""
+    return _llm_settings()
 
 
 def llm_available(settings: Optional[Dict[str, Any]] = None) -> Optional[str]:
     """Return the configured model if an OpenAI-compatible endpoint is reachable.
 
     Returns None when the endpoint is unreachable, so the curator degrades to
-    deterministic scoring. Prefers the configured model; falls back to the first
-    advertised model.
+    deterministic scoring.
     """
-    settings = settings or llm_settings()
-    base = settings["api_base_url"].rstrip("/")
-    request = urllib.request.Request(
-        f"{base}/models", headers={"Authorization": f"Bearer {settings['api_key']}"}
-    )
-    try:
-        context = ssl.create_default_context()
-        with urllib.request.urlopen(request, timeout=5, context=context) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-        models = [m.get("id") or m.get("name") for m in payload.get("data", []) if isinstance(m, dict)]
-        if not models:
-            return None
-        if settings["model"] in models:
-            return settings["model"]
-        return models[0]
-    except Exception:  # noqa: BLE001 - local LLM is optional
-        return None
+    return _llm_available(settings)
 
 
 def build_prompt(
@@ -218,33 +187,20 @@ def llm_analysis(
     willhaben-plus), so Ollama and llama.cpp both work.
     """
     settings = settings or llm_settings()
-    base = settings["api_base_url"].rstrip("/")
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": build_prompt(job, prefs, profile)},
     ]
-    payload = json.dumps(
-        {"model": model, "messages": messages, "temperature": 0.1, "max_tokens": 1024}
-    ).encode("utf-8")
-    request = urllib.request.Request(
-        f"{base}/chat/completions",
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {settings['api_key']}",
-        },
-    )
+    text = _llm_chat(messages, model=model, cfg=settings)
+    if text is None:
+        return None
+    parsed = re.search(r"\{.*\}", text, flags=re.DOTALL)
+    if not parsed:
+        return None
     try:
-        context = ssl.create_default_context()
-        with urllib.request.urlopen(request, timeout=settings["timeout"], context=context) as response:
-            result = json.loads(response.read().decode("utf-8"))
-        text = result["choices"][0]["message"]["content"]
-        parsed = re.search(r"\{.*\}", text, flags=re.DOTALL)
-        if not parsed:
-            return None
         data = json.loads(parsed.group(0))
         return data.get("analysis"), float(data.get("score", 0.0))
-    except Exception:  # noqa: BLE001 - LLM failure must not crash the stage
+    except (ValueError, json.JSONDecodeError):  # noqa: BLE001 - LLM failure must not crash the stage
         return None
 
 
