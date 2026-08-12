@@ -48,8 +48,13 @@ class ScoredJob:
     anti_goal_flags: List[str] = field(default_factory=list)
     llm_analysis: Optional[str] = None
     keep: bool = True
-    llm_drop: bool = False
+    llm_verdict: str = ""
     llm_drop_reason: str = ""
+
+    @property
+    def llm_drop(self) -> bool:
+        """Backwards-compatible flag: True when the agent judged the offer DROP."""
+        return self.llm_verdict == "DROP"
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -61,12 +66,15 @@ class ScoredJob:
             "anti_goal_flags": self.anti_goal_flags,
             "llm_analysis": self.llm_analysis,
             "keep": self.keep,
-            "llm_drop": self.llm_drop,
+            "llm_verdict": self.llm_verdict,
             "llm_drop_reason": self.llm_drop_reason,
         }
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "ScoredJob":
+        verdict = data.get("llm_verdict", "")
+        if not verdict and data.get("llm_drop"):
+            verdict = "DROP"
         return cls(
             raw=RawJob.from_dict(data["raw"]),
             score=data["score"],
@@ -76,6 +84,6 @@ class ScoredJob:
             anti_goal_flags=data.get("anti_goal_flags", []),
             llm_analysis=data.get("llm_analysis"),
             keep=data.get("keep", True),
-            llm_drop=data.get("llm_drop", False),
+            llm_verdict=verdict,
             llm_drop_reason=data.get("llm_drop_reason", ""),
         )

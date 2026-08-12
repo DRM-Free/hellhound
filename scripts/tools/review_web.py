@@ -80,7 +80,7 @@ class ReviewHandler(BaseHTTPRequestHandler):
             "description": raw.description,
             "rating": rating,
             "reason": reason,
-            "llm_drop": job.llm_drop,
+            "llm_verdict": job.llm_verdict or "",
             "llm_drop_reason": job.llm_drop_reason,
         }
 

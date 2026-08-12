@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import filter_llm
-from curator import _domain_excluded, _focus_score, _location_verdict, _seniority_penalty, deterministic_score
+from curator import _focus_score, _location_verdict, _seniority_penalty, deterministic_score
 from schema import RawJob, ScoredJob
 
 PREFS = {
@@ -70,14 +70,6 @@ class RelevanceRulesTestCase(unittest.TestCase):
     def _job(self, title: str) -> RawJob:
         return RawJob(source="t", external_id="x", title=title, company="", location="Remote", url="")
 
-    def test_domain_excluded(self) -> None:
-        self.assertTrue(_domain_excluded(self._job("DevOps Engineer"), PREFS))
-        self.assertTrue(_domain_excluded(self._job("Senior Security Engineer"), PREFS))
-        self.assertTrue(_domain_excluded(self._job("Financial Analyst"), PREFS))
-        self.assertTrue(_domain_excluded(self._job("Product Engineer"), PREFS))
-        self.assertTrue(_domain_excluded(self._job("Fullstack Engineer"), PREFS))
-        self.assertFalse(_domain_excluded(self._job("Machine Learning Engineer"), PREFS))
-
     def test_seniority_penalty(self) -> None:
         self.assertEqual(_seniority_penalty(self._job("ML Engineer"), PREFS), 0)
         self.assertEqual(_seniority_penalty(self._job("Senior Principal ML Engineer"), PREFS), 24)  # capped at 2 in title
@@ -88,7 +80,7 @@ class RelevanceRulesTestCase(unittest.TestCase):
                      description="We need someone at a mid-level to senior level. 6+ years experience.")
         self.assertGreater(_seniority_penalty(job, PREFS), 12)
 
-    def test_superplane_product_engineer_excluded(self) -> None:
+    def test_product_engineer_seniority_penalty(self) -> None:
         job = RawJob(
             source="weworkremotely",
             external_id="superplane-product-engineer-1",
@@ -98,12 +90,10 @@ class RelevanceRulesTestCase(unittest.TestCase):
             url="",
             description=(
                 "We are hiring a product engineer to own meaningful projects end to end. "
-                "Everyone is a well-rounded builder who moves across the stack... building an "
-                "API endpoint one day, polishing a React surface the next. "
+                "Everyone is a well-rounded builder who moves across the stack... "
                 "We're looking for someone at a mid-level to senior level."
             ),
         )
-        self.assertTrue(_domain_excluded(job, PREFS))
         self.assertGreater(_seniority_penalty(job, PREFS), 0)
 
 
@@ -195,11 +185,12 @@ class FilterLlmTestCase(unittest.TestCase):
         self.assertIn("test:1", messages[1]["content"])
 
     def test_parse_verdicts_defaults_missing_to_keep(self) -> None:
-        batch = [make_job("1"), make_job("2")]
-        text = '{"verdicts": {"test:1": "DROP"}, "reasons": {"test:1": "country anchored"}}'
+        batch = [make_job("1"), make_job("2"), make_job("3")]
+        text = '{"verdicts": {"test:1": "DROP", "test:3": "MAYBE"}, "reasons": {"test:1": "country anchored"}}'
         verdicts, reasons = filter_llm.parse_verdicts(text, batch)
         self.assertEqual(verdicts["test:1"], "DROP")
         self.assertEqual(verdicts["test:2"], "KEEP")
+        self.assertEqual(verdicts["test:3"], "MAYBE")
         self.assertEqual(reasons["test:1"], "country anchored")
         self.assertEqual(filter_llm.parse_verdicts("garbage", batch)[0]["test:1"], "KEEP")
 
@@ -207,10 +198,10 @@ class FilterLlmTestCase(unittest.TestCase):
         real_chat = filter_llm.chat
 
         def fake_chat(messages, model=None, cfg=None, temperature=0.0):
-            return '{"verdicts": {"test:1": "DROP", "test:2": "KEEP"}, "reasons": {"test:1": "devops"}}'
+            return '{"verdicts": {"test:1": "DROP", "test:2": "MAYBE", "test:3": "KEEP"}, "reasons": {"test:1": "fullstack"}}'
 
         filter_llm.chat = fake_chat
-        jobs = [make_job("1"), make_job("2")]
+        jobs = [make_job("1"), make_job("2"), make_job("3")]
         try:
             verdicts, reasons = filter_llm.filter_offers(
                 jobs, PREFS, profile={"skills": ["python"]}, model="m",
@@ -218,10 +209,12 @@ class FilterLlmTestCase(unittest.TestCase):
             )
             self.assertEqual(verdicts["test:1"], "DROP")
             self.assertEqual(filter_llm.annotate(verdicts, reasons, jobs), 1)
-            self.assertTrue(jobs[0].llm_drop)  # advisory: keep unchanged
-            self.assertTrue(jobs[0].keep)
-            self.assertEqual(jobs[0].llm_drop_reason, "devops")
-            self.assertFalse(jobs[1].llm_drop)
+            self.assertEqual(jobs[0].llm_verdict, "DROP")
+            self.assertTrue(jobs[0].keep)  # advisory: keep unchanged
+            self.assertTrue(jobs[0].llm_drop)  # derived property
+            self.assertEqual(jobs[0].llm_drop_reason, "fullstack")
+            self.assertEqual(jobs[1].llm_verdict, "MAYBE")
+            self.assertEqual(jobs[2].llm_verdict, "KEEP")
             report = json.loads((self.root / "llm_filter.json").read_text())
             self.assertIn("verdicts", report)
         finally:

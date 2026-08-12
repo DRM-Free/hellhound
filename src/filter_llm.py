@@ -110,6 +110,7 @@ def parse_verdicts(
     text: Optional[str], batch: List[ScoredJob]
 ) -> Tuple[Dict[str, str], Dict[str, str]]:
     """Extract verdicts/reasons from an LLM reply; missing verdicts default to KEEP."""
+    valid = {"KEEP", "MAYBE", "DROP"}
     verdicts: Dict[str, str] = {job.raw.uid: "KEEP" for job in batch}
     reasons: Dict[str, str] = {}
     if not text:
@@ -125,7 +126,7 @@ def parse_verdicts(
     r = data.get("reasons", {})
     if isinstance(v, dict):
         for uid, verdict in v.items():
-            if str(verdict).upper() in ("KEEP", "DROP"):
+            if str(verdict).upper() in valid:
                 verdicts[str(uid)] = str(verdict).upper()
     if isinstance(r, dict):
         for uid, reason in r.items():
@@ -168,16 +169,18 @@ def annotate(
     reasons: Dict[str, str],
     jobs: List[ScoredJob],
 ) -> int:
-    """Mark DROP offers with llm_drop + reason (advisory — never changes keep).
+    """Store each offer's agent verdict (KEEP/MAYBE/DROP) with a reason.
 
-    The LLM is imperfect (it can drop offers the candidate would mark "maybe"
-    for networking), so its verdict is surfaced in the review UI as a warning
-    badge with a default-hidden view, not a hard filter. Returns flagged count.
+    The verdict is advisory metadata — it never changes `keep`. The review
+    site applies it according to the chosen filtering level (no filter shows
+    everything, moderate hides DROP, strict shows only KEEP). Returns the
+    number of DROP verdicts.
     """
     flagged = 0
     for job in jobs:
-        if verdicts.get(job.raw.uid) == "DROP":
-            job.llm_drop = True
-            job.llm_drop_reason = reasons.get(job.raw.uid, "")
+        verdict = verdicts.get(job.raw.uid, "KEEP")
+        job.llm_verdict = verdict
+        job.llm_drop_reason = reasons.get(job.raw.uid, "")
+        if verdict == "DROP":
             flagged += 1
     return flagged

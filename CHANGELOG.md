@@ -79,3 +79,7 @@ Offer summaries now include an estimated experience level, and summaries are pre
 ## [0.13.1] 2026-08-12
 
 Relevance fix (bug #3): exclude generalist full-stack roles (product engineer, fullstack, full stack, frontend) and scan the description for seniority phrases (mid-level to senior, senior level) plus explicit N+ years requirements when applying the seniority penalty.
+
+## [0.14.0] 2026-08-12
+
+Pivot to agent-based relevance filtering: the LLM judges each offer's stack and seniority (KEEP/MAYBE/DROP verdict stored per offer); the review site replaces the hide-flagged toggle with a filter level selector (no filter / moderate / strict). Deterministic domain hard-exclusion removed; location exclusions and focus/seniority scoring stay.

@@ -109,18 +109,6 @@ def _role_hit(job: RawJob, prefs: Dict[str, Any]) -> bool:
     return any(role in title for role in roles)
 
 
-def _domain_excluded(job: RawJob, prefs: Dict[str, Any]) -> bool:
-    """Return True if the title clearly belongs to an excluded discipline.
-
-    Disciplines like devops, security, design, sales, support, or finance
-    are deterministic mismatches for this candidate; a few ML keywords in the
-    description do not make them relevant.
-    """
-    title = job.title.lower()
-    domains = prefs.get("relevance", {}).get("excluded_domains", [])
-    return any(re.search(rf"\b{re.escape(term)}\b", title) for term in domains)
-
-
 def _seniority_penalty(job: RawJob, prefs: Dict[str, Any]) -> float:
     """Return a score penalty when the role targets a higher seniority level.
 
@@ -351,7 +339,7 @@ def curate(
     curated: List[ScoredJob] = []
     for job in jobs:
         scored = deterministic_score(job, prefs)
-        if scored.location_verdict == "excluded" or _domain_excluded(job, prefs):
+        if scored.location_verdict == "excluded":
             scored.keep = False
         scored.tier = assign_tier(scored.score, prefs)
         curated.append(scored)
