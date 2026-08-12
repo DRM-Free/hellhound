@@ -68,7 +68,7 @@ class DashboardTestCase(unittest.TestCase):
     def test_render_dashboard_sections(self) -> None:
         self._write_state()
         self.needs_path.write_text(
-            '{"items": [{"id": 7, "title": "Tune thresholds", "detail": "Review leads.", "done": false}]}',
+            '[{"id": "tune-thresholds", "title": "Tune thresholds", "notes": "Review leads.", "done": false}]',
             encoding="utf-8",
         )
         markdown = render_dashboard(
@@ -79,24 +79,24 @@ class DashboardTestCase(unittest.TestCase):
         self.assertIn("## Platform Health", markdown)
         self.assertIn("| weworkremotely | ok | 5 | — |", markdown)
         self.assertIn("## Needs Input", markdown)
-        self.assertIn("**#7** Tune thresholds", markdown)
+        self.assertIn("**tune-thresholds** Tune thresholds", markdown)
         self.assertIn("## Pipeline Stages", markdown)
 
     def test_render_dashboard_empty(self) -> None:
-        self.needs_path.write_text('{"items": []}', encoding="utf-8")
+        self.needs_path.write_text("[]", encoding="utf-8")
         markdown = render_dashboard({}, "0.0.0", "2026-08-12T00:00:00", needs_path=self.needs_path)
         self.assertIn("Overall status:** no runs yet", markdown)
         self.assertIn("_No open items", markdown)
 
     def test_mark_needs_input_done(self) -> None:
         self.needs_path.write_text(
-            '{"items": [{"id": 3, "title": "x", "done": false}]}',
+            '[{"id": "tune-thresholds", "title": "x", "done": false}]',
             encoding="utf-8",
         )
-        self.assertTrue(mark_needs_input_done(3, self.needs_path))
+        self.assertTrue(mark_needs_input_done("tune-thresholds", self.needs_path))
         payload = load_needs_input(self.needs_path)
-        self.assertTrue(payload["items"][0]["done"])
-        self.assertFalse(mark_needs_input_done(99, self.needs_path))
+        self.assertTrue(payload[0]["done"])
+        self.assertFalse(mark_needs_input_done("missing-id", self.needs_path))
 
     def test_snapshot_path_and_write(self) -> None:
         from datetime import datetime

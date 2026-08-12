@@ -60,4 +60,4 @@ echo "[pipeline] Stage 4/4: render dashboard dev log"
 python3 src/dashboard.py $VERBOSE_FLAG
 
 echo "[pipeline] Done. Leads: $OUTPUT_DIR/prioritized_leads.md | Dev log: $LOGS_DIR/dashboard.md"
-echo "[pipeline] Interactive view: python3 scripts/tools/dashboard_tui.py"
+echo "[pipeline] Interactive view: python3 scripts/tools/issue_tui.py"

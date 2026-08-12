@@ -19,3 +19,7 @@ follow the pattern in `VERSION` and are bumped via `scripts/bump-version.sh`.
 ## [0.3.0] 2026-08-12
 
 CV targeting: extract a profile from config/cv.pdf (via pdftotext) and inject it into the curator's LLM prompt; standalone src/cv.py; config/cv.pdf gitignored.
+
+## [0.4.0] 2026-08-12
+
+Dev dashboard is now an exact copy of the willhaben-plus issue_tui.py (bugs, features, needs-input, feedback). Dev tasks tracked in .opencode/ (willhaben-plus layout); needs-input migrated to .opencode/needs_input.json with string ids.

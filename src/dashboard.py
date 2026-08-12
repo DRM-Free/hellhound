@@ -25,7 +25,7 @@ OUTPUT_DIR = REPO_ROOT / "output"
 STATE_PATH = OUTPUT_DIR / "pipeline_state.json"
 SCORED_JOBS_PATH = OUTPUT_DIR / "scored_jobs.json"
 LEADS_PATH = OUTPUT_DIR / "prioritized_leads.md"
-NEEDS_INPUT_PATH = REPO_ROOT / "needs_input.json"
+NEEDS_INPUT_PATH = REPO_ROOT / ".opencode" / "needs_input.json"
 VERSION_PATH = REPO_ROOT / "VERSION"
 CHANGELOG_PATH = REPO_ROOT / "CHANGELOG.md"
 DASHBOARD_PATH = LOGS_DIR / "dashboard.md"
@@ -67,12 +67,12 @@ def load_changelog_tail(max_entries: int = 5) -> List[str]:
     return sections
 
 
-def load_needs_input(path: Path = NEEDS_INPUT_PATH) -> Dict[str, Any]:
-    """Load the human-task queue; returns a default structure if missing."""
+def load_needs_input(path: Path = NEEDS_INPUT_PATH) -> List[Dict[str, Any]]:
+    """Load the human-task queue as a list of items; empty list if missing."""
     payload = _read_json(path)
-    if not isinstance(payload, dict) or "items" not in payload:
-        return {"items": []}
-    return payload
+    if not isinstance(payload, list):
+        return []
+    return [item for item in payload if isinstance(item, dict)]
 
 
 def load_top_leads(limit: int = 3) -> List[ScoredJob]:
@@ -146,16 +146,17 @@ def render_dashboard(
     lines.append("")
 
     needs = load_needs_input(needs_path)
-    open_items = [item for item in needs.get("items", []) if isinstance(item, dict) and not item.get("done")]
+    open_items = [item for item in needs if not item.get("done")]
     lines.append("## Needs Input")
     lines.append("")
     if not open_items:
         lines.append("_No open items — nothing currently needs your input._")
     else:
         for item in open_items:
-            lines.append(f"- **#{item.get('id', '?')}** {item.get('title', 'untitled')}")
-            if item.get("detail"):
-                lines.append(f"  - {item['detail']}")
+            lines.append(f"- **{item.get('id', '?')}** {item.get('title', 'untitled')}")
+            notes = item.get("notes") or item.get("detail")
+            if notes:
+                lines.append(f"  - {notes}")
     lines.append("")
 
     top = load_top_leads()
@@ -202,11 +203,11 @@ def _platform_health(state: Dict[str, Any]) -> Dict[str, Any]:
     return {}
 
 
-def mark_needs_input_done(item_id: int, path: Path = NEEDS_INPUT_PATH) -> bool:
+def mark_needs_input_done(item_id: str, path: Path = NEEDS_INPUT_PATH) -> bool:
     """Mark a needs-input item as done; returns True if an item was updated."""
     needs = load_needs_input(path)
-    for item in needs.get("items", []):
-        if isinstance(item, dict) and item.get("id") == item_id:
+    for item in needs:
+        if item.get("id") == item_id:
             item["done"] = True
             path.write_text(json.dumps(needs, indent=2) + "\n", encoding="utf-8")
             return True
@@ -251,10 +252,10 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     )
     parser.add_argument(
         "--done",
-        type=int,
+        type=str,
         default=None,
         metavar="ID",
-        help="Mark a needs-input item as done and exit without rendering.",
+        help="Mark a needs-input item (string id) as done and exit without rendering.",
     )
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable DEBUG logging.")
     return parser.parse_args(argv)
