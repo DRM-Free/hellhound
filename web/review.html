@@ -205,6 +205,7 @@
       if (token !== state.summaryToken) return;
       const s = data.summary;
       let html = `<span class="field">${esc(s.field || "?")}</span>`;
+      if (s.experience) html += ` <span class="chip">exp: ${esc(s.experience)}</span>`;
       if (s.activities) html += `<div class="acts">${esc(s.activities)}</div>`;
       if (s.required_skills && s.required_skills.length) {
         html += `<div class="req">` + s.required_skills.map(x => `<span>${esc(x)}</span>`).join("") + `</div>`;

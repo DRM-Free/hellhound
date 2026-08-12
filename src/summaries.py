@@ -59,6 +59,7 @@ def parse_summary(text: Optional[str]) -> Optional[Dict[str, Any]]:
         "field": str(data.get("field", "")),
         "required_skills": [str(s) for s in skills if s],
         "activities": str(data.get("activities", "")),
+        "experience": str(data.get("experience", "")),
     }
 
 
