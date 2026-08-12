@@ -7,7 +7,7 @@
     "actionable": true,
     "created": "2026-08-12",
     "done": false,
-    "notes": "After the first real pipeline run, check output/prioritized_leads.md for false positives. If too many irrelevant jobs rank high, adjust config/user_prefs.json thresholds, skill_keywords, or role_keywords. Mark this done when the ranking looks sensible."
+    "notes": "After the first real pipeline run, check output/prioritized_leads.md for false positives. If too many irrelevant jobs rank high, adjust config/user_prefs.json (roles, skills, or thresholds). Mark this done when the ranking looks sensible."
   },
   {
     "id": "enable-systemd-timer",

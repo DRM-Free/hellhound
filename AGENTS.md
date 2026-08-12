@@ -19,7 +19,7 @@ This file is the working contract between the agent and the user. When the codeb
   - `output/prioritized_leads.md` (organizer, terminal lead artifact)
   - `output/pipeline_state.json` (stage heartbeats, written via `src/status.py`)
   - `logs/dashboard.md` (dashboard, terminal status artifact) + dated snapshots under `logs/dashboard/`
-- All user preferences are read exclusively from `config/user_prefs.json`. Never hardcode preference data (roles, skills, locations, keywords, anti-goals) in code, prompts, or this file.
+- All user preferences are read exclusively from `config/user_prefs.json`. Never hardcode preference data (roles, skills, locations, scoring) in code, prompts, or this file. Keep that file short and human-editable: one clear place per concern, no redundant keyword lists.
 - `config/user_prefs.json` is private and gitignored; never stage, commit, log, or print its contents. A sanitized template lives at `config/user_prefs.example.json` (tracked).
 - Modules are self-contained and importable. Stage modules must not import each other; shared schema types live in `src/schema.py`, shared status/logging helpers live in `src/status.py`, and the CV profile helper lives in `src/cv.py`.
 - `config/cv.pdf` is private and gitignored like `config/user_prefs.json`; never stage, commit, or print its contents. CV processing (`src/cv.py`) extracts text via the `pdftotext` binary (poppler) with a stdlib fallback, derives only a targeting profile (skills, role hits, seniority, years), and writes it to the transient `output/cv_profile.json`. Raw CV text is never persisted or printed.
