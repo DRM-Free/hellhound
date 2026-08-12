@@ -110,7 +110,8 @@ and up to date.
   any offer excluded before review was actually relevant; report goes to
   `output/excluded_review.md`.
 - Interactive status: `python3 scripts/tools/issue_tui.py` (dev dashboard — bugs, features, needs-input, feedback).
-- Review offers: `python3 scripts/tools/review_web.py` (web UI at `http://127.0.0.1:8090/`; `--open` opens the browser).
+- Review offers: `python3 scripts/tools/review_web.py` (web UI at `http://127.0.0.1:8090/`; `--open` opens the browser). The card shows a cached local-LLM quick view (field, required skills, activities — `src/summaries.py`, `prompts/offer_summary.md`) plus a Skip button/key; summaries are cached in `data/offer_summaries.json`.
+- Agent-done chime: the opencode plugin `.opencode/plugins/done-sound.js` plays `scripts/assets/done-chime.wav` (generated, ~70 KB) on `session.idle` so the user knows a turn finished.
 - `src/curator.py` enriches scoring through a local, OpenAI-compatible LLM
   (same stack and model as willhaben-plus): `LLM_API_BASE_URL`
   (default `http://localhost:11434/v1`, Ollama or llama.cpp),

@@ -55,3 +55,7 @@ Extract the company from We Work Remotely listing titles ("Company: Role" format
 ## [0.8.0] 2026-08-12
 
 Fetch We Work Remotely general + tech category feeds (deduped union) and keep offers at most 30 days old: pool grows from 166 to 278 offers (WWR 253, Remotive 17, Landing.Jobs 8). Adds a shared src/llm.py client and an excluded-offers LLM audit tool (scripts/tools/review_excluded.py + prompts/excluded_offers_review.md).
+
+## [0.9.0] 2026-08-12
+
+Agent-done chime (opencode plugin playing a gentle two-note sound on session.idle) and LLM offer summaries in the review tool (field, required skills, activities; cached; plus a Skip button/key for fast triage).
