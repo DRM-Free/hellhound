@@ -21,7 +21,8 @@ This file is the working contract between the agent and the user. When the codeb
   - `logs/dashboard.md` (dashboard, terminal status artifact) + dated snapshots under `logs/dashboard/`
 - All user preferences are read exclusively from `config/user_prefs.json`. Never hardcode preference data (roles, skills, locations, keywords, anti-goals) in code, prompts, or this file.
 - `config/user_prefs.json` is private and gitignored; never stage, commit, log, or print its contents. A sanitized template lives at `config/user_prefs.example.json` (tracked).
-- Modules are self-contained and importable. Stage modules must not import each other; shared schema types live in `src/schema.py` and shared status/logging helpers live in `src/status.py`.
+- Modules are self-contained and importable. Stage modules must not import each other; shared schema types live in `src/schema.py`, shared status/logging helpers live in `src/status.py`, and the CV profile helper lives in `src/cv.py`.
+- `config/cv.pdf` is private and gitignored like `config/user_prefs.json`; never stage, commit, or print its contents. CV processing (`src/cv.py`) extracts text via the `pdftotext` binary (poppler) with a stdlib fallback, derives only a targeting profile (skills, role hits, seniority, years), and writes it to the transient `output/cv_profile.json`. Raw CV text is never persisted or printed.
 
 ## Dashboard & Project Status
 
@@ -85,7 +86,8 @@ and up to date.
 - Run the full pipeline on Arch Linux via: `./src/run_pipeline.sh` (fetcher -> curator -> organizer -> dashboard).
 - Individual stages: `python3 src/fetcher.py`, `python3 src/curator.py`, `python3 src/organizer.py`, `python3 src/dashboard.py`. Pass `--verbose` for detailed logging; use `--no-llm` to skip LLM enrichment.
 - Interactive status: `python3 scripts/tools/dashboard_tui.py`.
-- `src/curator.py` talks to a locally running Ollama instance (default `http://localhost:11434`). If Ollama is unavailable, the curator degrades to deterministic rule-based scoring and never fails the pipeline.
+- `src/curator.py` talks to a locally running Ollama instance (default `http://localhost:11434`). If Ollama is unavailable, the curator degrades to deterministic rule-based scoring and never fails the pipeline. When Ollama runs, the curator loads `output/cv_profile.json` (via `src/cv.py`) and injects it into the LLM prompt for better targeting.
+- CV profile regeneration (standalone): `python3 src/cv.py`.
 - Tests: `python3 -m unittest discover -s tests -v`. Run them before every commit.
 - Optional automation: systemd user units `systemd/curate-jobs.service` + `systemd/curate-jobs.timer` run the pipeline daily. Enable with `systemctl --user enable --now curate-jobs.timer`; logs go to `logs/` and the dashboard reflects each run.
 - Version bump helper: `bash scripts/bump-version.sh patch|minor|major "<message>"`.

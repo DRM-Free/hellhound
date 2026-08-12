@@ -1,7 +1,8 @@
 # Feature #001 — CV processing for targeted LLM curation
 
-- **Status:** proposed
+- **Status:** implemented
 - **Filed:** 2026-08-12
+- **Implemented:** 2026-08-12
 - **Artifacts:** `config/cv.pdf` (private input), `output/cv_profile.json` (derived profile)
 
 ## Summary
@@ -43,7 +44,17 @@ actual background instead of only the generic preference lists in
 
 - `python3 src/cv.py` (new stage helper or tool) extracts and writes
   `output/cv_profile.json` without errors; missing/unparseable CV yields an
-  empty profile, not a crash.
-- Curator prompt includes the CV profile when present.
+  empty profile, not a crash. — **done**
+- Curator prompt includes the CV profile when present. — **done**
+  (`src/curator.py:build_prompt`; profile loaded via `src/cv.py:load_profile`
+  only when Ollama enrichment is active).
 - Tests cover: text extraction fallback, profile derivation, curator prompt
-  assembly with/without a profile.
+  assembly with/without a profile. — **done** (`tests/test_cv.py`).
+
+## Verification notes
+
+- Real CV (`config/cv.pdf`): extracted 3 skills (biomedical, python, pytorch),
+  2 role hits, master degree. Seniority/years signals absent from the source
+  document, so they derive as empty — expected.
+- Extraction uses `pdftotext` (poppler) via subprocess; a stdlib zlib-based
+  fallback covers flate-compressed streams when poppler is missing.
