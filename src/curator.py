@@ -1,8 +1,13 @@
 """Curator stage: analyze, score, and filter raw listings against user prefs.
 
-Scoring is deterministic and rule-based. When a local Ollama instance is
-available, its analysis enriches the score; when it is not, the curator
-degrades gracefully and never fails the pipeline.
+Scoring is deterministic and rule-based. When a local LLM (Ollama or
+llama.cpp, same stack as willhaben-plus) is available, its analysis enriches
+the score; when it is not, the curator degrades gracefully and never fails
+the pipeline.
+
+The LLM endpoint is OpenAI-compatible and configured with the same env vars
+as willhaben-plus: LLM_API_BASE_URL, LLM_API_KEY, LLM_MODEL (default
+qwen2.5-coder-14b).
 
 Preferences are loaded from config/user_prefs.json at runtime and are never
 hardcoded in this module or in LLM prompts.
@@ -15,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import re
 import ssl
 import sys
@@ -32,8 +38,14 @@ OUTPUT_DIR = REPO_ROOT / "output"
 RAW_JOBS_PATH = OUTPUT_DIR / "raw_jobs.json"
 SCORED_JOBS_PATH = OUTPUT_DIR / "scored_jobs.json"
 
-OLLAMA_BASE = "http://localhost:11434"
-OLLAMA_TIMEOUT = 60
+LLM_TIMEOUT = 60
+
+SYSTEM_PROMPT = (
+    "You are a job listing filter. A candidate describes target roles, skills, "
+    'and locations. Assess only the job provided and reply with ONLY a JSON '
+    'object: {"score": <int 0-100>, "analysis": "<short sentence>"}. '
+    "Score how well the job fits the candidate; a poor fit scores low."
+)
 
 
 def load_prefs(path: Path = CONFIG_PATH) -> Dict[str, Any]:
@@ -123,18 +135,44 @@ def deterministic_score(job: RawJob, prefs: Dict[str, Any]) -> ScoredJob:
     )
 
 
-def ollama_available(base: str = OLLAMA_BASE) -> Optional[str]:
-    """Return a usable model name from a local Ollama, or None if unavailable."""
+def llm_settings() -> Dict[str, Any]:
+    """Return the LLM connection settings (same env contract as willhaben-plus).
+
+    LLM_API_BASE_URL defaults to the local Ollama OpenAI-compatible endpoint;
+    LLM_API_KEY is ignored by local servers; LLM_MODEL defaults to the
+    qwen2.5-coder-14b model used by willhaben-plus.
+    """
+    return {
+        "api_base_url": os.getenv("LLM_API_BASE_URL", "http://localhost:11434/v1"),
+        "api_key": os.getenv("LLM_API_KEY", "any-string"),
+        "model": os.getenv("LLM_MODEL", "qwen2.5-coder-14b"),
+        "timeout": int(os.getenv("LLM_TIMEOUT", "60")),
+    }
+
+
+def llm_available(settings: Optional[Dict[str, Any]] = None) -> Optional[str]:
+    """Return the configured model if an OpenAI-compatible endpoint is reachable.
+
+    Returns None when the endpoint is unreachable, so the curator degrades to
+    deterministic scoring. Prefers the configured model; falls back to the first
+    advertised model.
+    """
+    settings = settings or llm_settings()
+    base = settings["api_base_url"].rstrip("/")
+    request = urllib.request.Request(
+        f"{base}/models", headers={"Authorization": f"Bearer {settings['api_key']}"}
+    )
     try:
-        request = urllib.request.Request(f"{base}/api/tags")
         context = ssl.create_default_context()
         with urllib.request.urlopen(request, timeout=5, context=context) as response:
             payload = json.loads(response.read().decode("utf-8"))
-        models = [m.get("name") for m in payload.get("models", [])]
+        models = [m.get("id") or m.get("name") for m in payload.get("data", []) if isinstance(m, dict)]
         if not models:
             return None
+        if settings["model"] in models:
+            return settings["model"]
         return models[0]
-    except Exception:  # noqa: BLE001 - Ollama is optional
+    except Exception:  # noqa: BLE001 - local LLM is optional
         return None
 
 
@@ -143,7 +181,7 @@ def build_prompt(
     prefs: Dict[str, Any],
     profile: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Assemble the LLM curation prompt from a job, preferences, and a CV profile."""
+    """Assemble the LLM curation user prompt from a job, preferences, and CV profile."""
     lines = [
         "You curate job postings against a candidate profile. ",
         "Assess only the job described below. ",
@@ -156,7 +194,7 @@ def build_prompt(
             f"Candidate CV-derived profile: {json.dumps(profile, ensure_ascii=False)}. "
         )
     lines += [
-        'Reply with ONLY a JSON object: {"score": <int 0-100>, "analysis": "<short sentence>"}.\n',
+        "Rate the fit with a single JSON object in your reply.\n",
         f"Job title: {job.title}\n",
         f"Company: {job.company}\n",
         f"Location: {job.location}\n",
@@ -170,18 +208,35 @@ def llm_analysis(
     prefs: Dict[str, Any],
     model: str,
     profile: Optional[Dict[str, Any]] = None,
+    settings: Optional[Dict[str, Any]] = None,
 ) -> Optional[Tuple[str, float]]:
-    """Ask the local LLM for an analysis and 0-100 fit score. Returns None on failure."""
-    prompt = build_prompt(job, prefs, profile)
-    payload = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode("utf-8")
+    """Ask the local LLM for an analysis and 0-100 fit score. Returns None on failure.
+
+    Uses the OpenAI-compatible chat/completions endpoint (same stack as
+    willhaben-plus), so Ollama and llama.cpp both work.
+    """
+    settings = settings or llm_settings()
+    base = settings["api_base_url"].rstrip("/")
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": build_prompt(job, prefs, profile)},
+    ]
+    payload = json.dumps(
+        {"model": model, "messages": messages, "temperature": 0.1, "max_tokens": 1024}
+    ).encode("utf-8")
     request = urllib.request.Request(
-        f"{OLLAMA_BASE}/api/generate", data=payload, headers={"Content-Type": "application/json"}
+        f"{base}/chat/completions",
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {settings['api_key']}",
+        },
     )
     try:
         context = ssl.create_default_context()
-        with urllib.request.urlopen(request, timeout=OLLAMA_TIMEOUT, context=context) as response:
+        with urllib.request.urlopen(request, timeout=settings["timeout"], context=context) as response:
             result = json.loads(response.read().decode("utf-8"))
-        text = result.get("response", "")
+        text = result["choices"][0]["message"]["content"]
         parsed = re.search(r"\{.*\}", text, flags=re.DOTALL)
         if not parsed:
             return None
@@ -209,10 +264,10 @@ def curate(
 ) -> List[ScoredJob]:
     """Score and filter the raw jobs; LLM enrichment is best-effort."""
     logger = logger or logging.getLogger("curator")
-    model = ollama_available() if use_llm else None
+    model = llm_available() if use_llm else None
     profile: Optional[Dict[str, Any]] = None
     if use_llm and model:
-        logger.info("Ollama available; model: %s", model)
+        logger.info("LLM available; model: %s", model)
         from cv import load_profile
 
         profile = load_profile(logger=logger)
@@ -223,7 +278,7 @@ def curate(
                 len(profile.get("role_hits", [])),
             )
     elif use_llm:
-        logger.info("Ollama unavailable; using deterministic rule-based scoring only.")
+        logger.info("LLM unavailable; using deterministic rule-based scoring only.")
 
     curated: List[ScoredJob] = []
     for job in jobs:
@@ -272,7 +327,7 @@ def main(argv: List[str] | None = None) -> int:
     curated = curate(jobs, prefs, use_llm=not args.no_llm, logger=logger)
     kept = [job for job in curated if job.keep]
     write_scored_jobs(curated, args.output)
-    model = ollama_available() if not args.no_llm else None
+    model = llm_available() if not args.no_llm else None
     profile_path = Path(__file__).resolve().parent.parent / "output" / "cv_profile.json"
     record_stage(
         "curator",

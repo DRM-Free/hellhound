@@ -4,15 +4,17 @@ from __future__ import annotations
 
 import json
 import tempfile
+import threading
 import unittest
 import zlib
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from curator import build_prompt, deterministic_score
+from curator import build_prompt, deterministic_score, llm_analysis, llm_available, llm_settings
 from cv import _minimal_pdf_text, _years_experience, derive_profile, extract_text
 from schema import RawJob
 
@@ -109,6 +111,60 @@ class CuratorPromptTestCase(unittest.TestCase):
     def test_deterministic_score_unaffected(self) -> None:
         scored = deterministic_score(self.job, PREFS)
         self.assertEqual(scored.tier, "high")
+
+    def test_llm_settings_defaults_match_willhaben_stack(self) -> None:
+        import os
+
+        for var in ("LLM_API_BASE_URL", "LLM_API_KEY", "LLM_MODEL", "LLM_TIMEOUT"):
+            os.environ.pop(var, None)
+        settings = llm_settings()
+        self.assertEqual(settings["model"], "qwen2.5-coder-14b")
+        self.assertTrue(settings["api_base_url"].endswith("/v1"))
+        self.assertEqual(settings["api_key"], "any-string")
+        self.assertEqual(settings["timeout"], 60)
+
+    def test_llm_unavailable_returns_none(self) -> None:
+        settings = {"api_base_url": "http://127.0.0.1:1/v1", "api_key": "x", "model": "qwen2.5-coder-14b"}
+        self.assertIsNone(llm_available(settings))
+
+    def test_llm_analysis_via_chat_completions(self) -> None:
+        captured = {}
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                length = int(self.headers.get("Content-Length", 0))
+                captured["body"] = json.loads(self.rfile.read(length).decode("utf-8"))
+                payload = json.dumps(
+                    {"choices": [{"message": {"content": '{"score": 87, "analysis": "Great fit"}'}}]}
+                ).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+
+            def log_message(self, *args):
+                pass
+
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            settings = {
+                "api_base_url": f"http://127.0.0.1:{server.server_port}/v1",
+                "api_key": "any-string",
+                "model": "qwen2.5-coder-14b",
+                "timeout": 10,
+            }
+            analysis, score = llm_analysis(self.job, PREFS, settings["model"], settings=settings)
+            self.assertEqual(score, 87.0)
+            self.assertEqual(analysis, "Great fit")
+            self.assertEqual(captured["body"]["model"], "qwen2.5-coder-14b")
+            self.assertEqual(len(captured["body"]["messages"]), 2)
+            self.assertEqual(captured["body"]["messages"][0]["role"], "system")
+        finally:
+            server.shutdown()
+            thread.join()
 
 
 if __name__ == "__main__":

@@ -27,3 +27,7 @@ Dev dashboard is now an exact copy of the willhaben-plus issue_tui.py (bugs, fea
 ## [0.5.0] 2026-08-12
 
 Slim config/user_prefs.json to one clear place per concern (roles, skills, locations, scoring, thresholds); removed redundant keyword lists and the inert anti-goal block (0/166 offers matched any penalty keyword). Scoring now sums to 100; role matching is title-only and never a hard filter to avoid early false negatives.
+
+## [0.6.0] 2026-08-12
+
+Curator now uses the willhaben-plus LLM stack: OpenAI-compatible chat/completions configured via LLM_API_BASE_URL / LLM_API_KEY / LLM_MODEL (default qwen2.5-coder-14b), works with Ollama or llama.cpp.

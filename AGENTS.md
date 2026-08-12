@@ -98,7 +98,14 @@ and up to date.
 - Run the full pipeline on Arch Linux via: `./src/run_pipeline.sh` (fetcher -> curator -> organizer -> dashboard).
 - Individual stages: `python3 src/fetcher.py`, `python3 src/curator.py`, `python3 src/organizer.py`, `python3 src/dashboard.py`. Pass `--verbose` for detailed logging; use `--no-llm` to skip LLM enrichment.
 - Interactive status: `python3 scripts/tools/issue_tui.py` (dev dashboard — bugs, features, needs-input, feedback).
-- `src/curator.py` talks to a locally running Ollama instance (default `http://localhost:11434`). If Ollama is unavailable, the curator degrades to deterministic rule-based scoring and never fails the pipeline. When Ollama runs, the curator loads `output/cv_profile.json` (via `src/cv.py`) and injects it into the LLM prompt for better targeting.
+- `src/curator.py` enriches scoring through a local, OpenAI-compatible LLM
+  (same stack and model as willhaben-plus): `LLM_API_BASE_URL`
+  (default `http://localhost:11434/v1`, Ollama or llama.cpp),
+  `LLM_API_KEY` (default `any-string`), `LLM_MODEL` (default
+  `qwen2.5-coder-14b`). If the LLM is unavailable, the curator degrades to
+  deterministic rule-based scoring and never fails the pipeline. When it runs,
+  the curator loads `output/cv_profile.json` (via `src/cv.py`) and injects it
+  into the LLM prompt for better targeting.
 - CV profile regeneration (standalone): `python3 src/cv.py`.
 - Tests: `python3 -m unittest discover -s tests -v`. Run them before every commit.
 - Optional automation: systemd user units `systemd/curate-jobs.service` + `systemd/curate-jobs.timer` run the pipeline daily. Enable with `systemctl --user enable --now curate-jobs.timer`; logs go to `logs/` and the dashboard reflects each run.
