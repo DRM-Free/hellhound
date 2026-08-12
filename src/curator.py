@@ -142,21 +142,42 @@ def ollama_available(base: str = OLLAMA_BASE) -> Optional[str]:
         return None
 
 
-def llm_analysis(job: RawJob, prefs: Dict[str, Any], model: str) -> Optional[Tuple[str, float]]:
+def build_prompt(
+    job: RawJob,
+    prefs: Dict[str, Any],
+    profile: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Assemble the LLM curation prompt from a job, preferences, and a CV profile."""
+    lines = [
+        "You curate job postings against a candidate profile. ",
+        "Assess only the job described below. ",
+        f"Candidate target roles: {json.dumps(prefs.get('target_roles', []))}. ",
+        f"Candidate skills: {json.dumps(prefs.get('skills', []))}. ",
+        f"Allowed locations: {json.dumps(prefs.get('locations', {}).get('allowed', []))}. ",
+        f"Candidate anti-goals: {json.dumps(prefs.get('anti_goals', {}).get('penalty_keywords', []))}. ",
+    ]
+    if profile:
+        lines.append(
+            f"Candidate CV-derived profile: {json.dumps(profile, ensure_ascii=False)}. "
+        )
+    lines += [
+        'Reply with ONLY a JSON object: {"score": <int 0-100>, "analysis": "<short sentence>"}.\n',
+        f"Job title: {job.title}\n",
+        f"Company: {job.company}\n",
+        f"Location: {job.location}\n",
+        f"Description: {job.description[:4000]}\n",
+    ]
+    return "".join(lines)
+
+
+def llm_analysis(
+    job: RawJob,
+    prefs: Dict[str, Any],
+    model: str,
+    profile: Optional[Dict[str, Any]] = None,
+) -> Optional[Tuple[str, float]]:
     """Ask the local LLM for an analysis and 0-100 fit score. Returns None on failure."""
-    prompt = (
-        "You curate job postings against a candidate profile. "
-        "Assess only the job described below. "
-        f"Candidate target roles: {json.dumps(prefs.get('target_roles', []))}. "
-        f"Candidate skills: {json.dumps(prefs.get('skills', []))}. "
-        f"Allowed locations: {json.dumps(prefs.get('locations', {}).get('allowed', []))}. "
-        f"Candidate anti-goals: {json.dumps(prefs.get('anti_goals', {}).get('penalty_keywords', []))}. "
-        "Reply with ONLY a JSON object: {\"score\": <int 0-100>, \"analysis\": \"<short sentence>\"}.\n"
-        f"Job title: {job.title}\n"
-        f"Company: {job.company}\n"
-        f"Location: {job.location}\n"
-        f"Description: {job.description[:4000]}\n"
-    )
+    prompt = build_prompt(job, prefs, profile)
     payload = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode("utf-8")
     request = urllib.request.Request(
         f"{OLLAMA_BASE}/api/generate", data=payload, headers={"Content-Type": "application/json"}
@@ -194,8 +215,18 @@ def curate(
     """Score and filter the raw jobs; LLM enrichment is best-effort."""
     logger = logger or logging.getLogger("curator")
     model = ollama_available() if use_llm else None
+    profile: Optional[Dict[str, Any]] = None
     if use_llm and model:
         logger.info("Ollama available; model: %s", model)
+        from cv import load_profile
+
+        profile = load_profile(logger=logger)
+        if profile:
+            logger.info(
+                "CV profile loaded: %d skills, %d role hits",
+                len(profile.get("skills", [])),
+                len(profile.get("role_hits", [])),
+            )
     elif use_llm:
         logger.info("Ollama unavailable; using deterministic rule-based scoring only.")
 
@@ -203,7 +234,7 @@ def curate(
     for job in jobs:
         scored = deterministic_score(job, prefs)
         if use_llm and model:
-            result = llm_analysis(job, prefs, model)
+            result = llm_analysis(job, prefs, model, profile)
             if result:
                 analysis, llm_score = result
                 scored.llm_analysis = analysis
@@ -247,6 +278,7 @@ def main(argv: List[str] | None = None) -> int:
     kept = [job for job in curated if job.keep]
     write_scored_jobs(curated, args.output)
     model = ollama_available() if not args.no_llm else None
+    profile_path = Path(__file__).resolve().parent.parent / "output" / "cv_profile.json"
     record_stage(
         "curator",
         {
@@ -259,6 +291,7 @@ def main(argv: List[str] | None = None) -> int:
             "kept": len(kept),
             "excluded": len(curated) - len(kept),
             "llm": model or "off",
+            "cv_profile": profile_path.exists(),
         },
     )
     print(f"Scored {len(curated)} jobs ({len(kept)} kept) -> {args.output}")

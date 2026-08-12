@@ -187,7 +187,8 @@ def _stage_detail(stage: str, entry: Dict[str, Any]) -> str:
     if stage == "fetcher":
         return f"{entry.get('total_jobs', 0)} raw jobs"
     if stage == "curator":
-        return f"{entry.get('kept', 0)} kept of {entry.get('jobs_in', 0)} (llm: {entry.get('llm', 'off')})"
+        cv = "cv+" if entry.get("cv_profile") else ""
+        return f"{entry.get('kept', 0)} kept of {entry.get('jobs_in', 0)} (llm: {entry.get('llm', 'off')}) {cv}"
     if stage == "organizer":
         return f"{entry.get('leads', 0)} leads"
     return ""
