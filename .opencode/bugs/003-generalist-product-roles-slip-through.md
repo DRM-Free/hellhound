@@ -3,7 +3,7 @@
 **Status:** fixed
 **Severity:** high
 **Area:** curator, config
-**Fix Commit:** `4cf7b58`
+**Fix Commit:** `4cf7b58` (first fix); superseded by the agent-based pivot (v0.14.0)
 
 ## Description
 
@@ -24,22 +24,20 @@ both stack and seniority.
 ## Root causes
 
 1. **Stack mismatch:** `config/user_prefs.json` `relevance.excluded_domains`
-   lists "product manager" but not "product engineer", "fullstack", or
+   listed "product manager" but not "product engineer", "fullstack", or
    "frontend" — generalist full-stack roles that are outside the candidate's
-   ML/vision focus. `_domain_excluded` only matches the title.
-2. **Seniority mismatch:** `_seniority_penalty` scans only the title, which
+   ML/vision focus. `_domain_excluded` only matched the title.
+2. **Seniority mismatch:** `_seniority_penalty` scanned only the title, which
    has no marker ("Product Engineer"). The description's "mid-level to senior"
    / "senior level" signal is ignored.
 3. The LLM filter (advisory) returned KEEP — it is advisory, so the
    deterministic rules must carry this.
 
-## Proposed fix
+## Resolution
 
-- Add "product engineer", "fullstack", "full stack", "frontend" to
-  `excluded_domains` (title-scoped, precise). — **done**
-- Extend `_seniority_penalty` to also scan the description for seniority
-  markers and explicit "N+ years" requirements (rank penalty, never a hard
-  drop). — **done** (`relevance.seniority_phrases` + years detection).
-- Re-run the curator and confirm the SuperPlane offer is dropped. — **done**:
-  `Product Engineer @ SuperPlane` now `keep=False`; 11 full-stack/frontend
-  offers excluded. Pool 193 → 183.
+- **Superseded by the agent-based pivot (v0.14.0):** deterministic domain
+  hard-exclusion was removed entirely; the LLM now judges stack and seniority
+  per offer (KEEP/MAYBE/DROP). `Product Engineer @ SuperPlane` is now `DROP`
+  ("Not a Machine Learning role") and hidden at moderate/strict review levels.
+  The seniority-penalty extension (description phrases + N+ years) from the
+  first fix commit (`4cf7b58`) remains in the scoring.

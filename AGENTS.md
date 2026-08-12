@@ -116,7 +116,14 @@ and up to date.
   `--uid <uid>`, `--disagree`). Never delete or rewrite ledger lines.
 - Interactive status: `python3 scripts/tools/issue_tui.py` (dev dashboard — bugs, features, needs-input, feedback).
 - Review offers: `python3 scripts/tools/review_web.py` (web UI at `http://127.0.0.1:8090/`; `--open` opens the browser). The card shows a cached local-LLM quick view (field, required skills, activities, estimated experience — `src/summaries.py`, `prompts/offer_summary.md`) plus a Skip button/key; summaries are cached in `data/offer_summaries.json` and pre-generated in the background with `python3 scripts/tools/prewarm_summaries.py` (resumable/idempotent), so the UI never waits on the LLM.
-- Relevance filtering: deterministic rules in `config/user_prefs.json` `relevance` (excluded_domains hard-drop, seniority_markers penalty, description_exclusions for country-anchored remote like "remote from Spain"). Ranking also honors the `focus` block (mission preferences: vision/sensor/impact domains boosted, pure-LLM/cloud/finance/advertising deferred; `_focus_score` in `src/curator.py`). The LLM then flags likely-irrelevant offers using the candidate's prior feedback (`src/filter_llm.py`, `prompts/offer_filter.md`) — **advisory only**: the review UI shows a warning badge and hides flagged offers by default (toggle to reveal), so feedback-driven filtering never silently hides a relevant offer.
+- Relevance filtering is agent-based: the local LLM judges each offer's stack
+  and seniority against the candidate profile, CV, mission focus, and prior
+  feedback (`src/filter_llm.py`, `prompts/offer_filter.md`), producing a
+  KEEP / MAYBE / DROP verdict stored on each offer. The review site exposes a
+  filtering level — **no filter** (everything), **moderate** (hides DROP,
+  default), **strict** (only KEEP) — instead of a hide-flagged toggle. Rank
+  still uses the deterministic `focus`/`seniority` scoring from
+  `config/user_prefs.json`; location exclusions stay deterministic.
 - Agent-done chime: the opencode plugin `.opencode/plugins/done-sound.js` plays `scripts/assets/done-chime.wav` (generated, ~70 KB) on `session.idle` so the user knows a turn finished.
 - `src/curator.py` enriches scoring through a local, OpenAI-compatible LLM
   (same stack and model as willhaben-plus): `LLM_API_BASE_URL`
