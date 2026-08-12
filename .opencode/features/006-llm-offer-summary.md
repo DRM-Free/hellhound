@@ -28,3 +28,7 @@ immediately visible without reading the full description.
   `src/summaries.py` generates and caches a quick view (field, required
   skills, activities) in `data/offer_summaries.json`; the review UI shows it
   on the card and adds a Skip button/key (`s`) for fast triage.
+- **Done (2026-08-12):** summaries now include an estimated `experience`
+  level; `scripts/tools/prewarm_summaries.py` pre-generates summaries in the
+  background (resumable/idempotent) so the review UI reads them from cache
+  instead of generating on display.

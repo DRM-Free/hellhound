@@ -71,3 +71,7 @@ Record every LLM decision with model provenance in an append-only ledger (data/l
 ## [0.12.0] 2026-08-12
 
 Track mission focus preferences in config/user_prefs.json and use them for ranking: vision/sensor-first (title-scoped boost), preferred impact domains (medical, agriculture, preventive maintenance, robotics, engineering), deferred pure-LLM/cloud/finance/advertising, VLM exempt from the LLM penalty. Focus preferences are also injected into the LLM enrichment and filter prompts.
+
+## [0.13.0] 2026-08-12
+
+Offer summaries now include an estimated experience level, and summaries are pre-generated in the background (scripts/tools/prewarm_summaries.py, resumable/idempotent) into data/offer_summaries.json so the review UI reads them from cache instead of generating on display.
