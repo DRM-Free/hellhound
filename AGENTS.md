@@ -30,21 +30,30 @@ The dashboard is the primary way the user follows the project. There are two
 views: an interactive TUI and a persisted Markdown dev log. Keep both truthful
 and up to date.
 
-- Interactive view: `python3 scripts/tools/dashboard_tui.py` — a curses UI
-  showing needs-input, stage heartbeats, platform health, and top leads.
-  Keys: `j/k` move, `n` mark a needs-input item done, `t` cycle panels,
-  `r` refresh, `q` quit.
+- The dev dashboard is an **exact copy of the willhaben-plus issue_tui.py** so
+  the tool stays familiar across projects: `python3 scripts/tools/issue_tui.py`.
+  It browses bugs, feature requests, needs-input items, and feedback.
+  Keys: `j/k` or `↑/↓` navigate, `Enter` detail, `/` search, `b` bugs,
+  `f` features, `i` needs-input, `p` feedback, `a` toggle all/open, `u` refresh,
+  `q` quit. Run with `--all`, `--bugs`, or `--feats`.
+- Development tasks are tracked in `.opencode/` (willhaben-plus layout):
+  - `.opencode/bugs/` — numbered bug files + `.index.md` (table: `# | Title | Short Title | Severity | Status | Fix Commit | File`)
+  - `.opencode/features/` — numbered feature files + `.index.md` (table: `# | Title | Short Title | Status | Priority | Area`)
+  - `.opencode/needs_input.json` — flat list of human-actionable items (`id`, `title`, `priority`, `blocking`, `actionable`, `notes`, `done`)
+  - To file a task: append a row to the matching `.index.md` **and** create the
+    numbered detail file (e.g. `.opencode/features/003-foo.md`), then reference
+    the number in commit bodies. Never edit the TUI to display new panels.
 - The Markdown dev log is generated each run by `src/dashboard.py` into
   `logs/dashboard.md` with dated snapshots under `logs/dashboard/`, so status
   history accumulates across runs (daily systemd timer produces these too).
 - Every stage records a heartbeat through `src/status.record_stage()`. Never
   fake, omit, or rewrite another stage's heartbeat, and never record a status
   that was not actually achieved.
-- `needs_input.json` is the human-task queue; both dashboard views surface it
-  as a "Needs Input" panel. Add an actionable item (with `done: false`)
-  whenever a decision requires the user. Mark items `done: true` (via the TUI
-  `n` key or `python3 src/dashboard.py --done <id>`) only once the user has
-  resolved them. Never delete items.
+- `.opencode/needs_input.json` is the human-task queue; the TUI shows it as a
+  "Needs Input" panel. Add an actionable item (with `done: false`) whenever a
+  decision requires the user. Mark items `done: true` (via
+  `python3 src/dashboard.py --done <id>`) only once the user has resolved
+  them. Never delete items.
 - `VERSION` and `CHANGELOG.md` are updated with every user-facing change (see
   Commit & Version Conventions).
 - Logs accumulate in `logs/<stage>.log` (gitignored). Long-running stages are
@@ -68,7 +77,10 @@ and up to date.
 - Flag problems, don't silently pivot: if an approach, metric, or external dependency is failing, say so and propose options rather than quietly switching to something unrelated.
 - Discuss architectural decisions before implementing them. Get explicit approval before changing inputs or assumptions the user defined.
 - Save before you run; commit before closing the session. Never leave uncommitted work that could be lost to a later `git checkout` or a crashed session. An imperfect committed change beats a perfect lost one. Never run a workflow that exists only as an uncommitted temp file.
-- File before implement: for non-trivial work, record the intent first (a `docs/` note, a `CHANGELOG.md` entry, or a `needs_input.json` item) before writing code, so the work is traceable and the dashboard stays honest.
+- File before implement: for non-trivial work, record the intent first (a row
+  + detail file in `.opencode/features/` or `.opencode/bugs/`, a
+  `CHANGELOG.md` entry, or a `.opencode/needs_input.json` item) before writing
+  code, so the work is traceable and the dashboard stays honest.
 - Revert failed approaches immediately and document what was tried and why it failed; do not let dead-ends accumulate silently.
 - Keep messages brief and direct; this is CLI interaction, not a chat app.
 
@@ -76,7 +88,7 @@ and up to date.
 
 - Use thematic commits grouped by concern, with conventional-commit prefixes: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `perf:`, `security:`, `data:`. One concern per commit; never mix unrelated changes in a single commit.
 - Every commit that contains user-facing changes bumps the patch version via `bash scripts/bump-version.sh patch "<changelog message>"` and stages `VERSION` + `CHANGELOG.md` in the same commit. This keeps each version traceable to a specific change. `docs:` and `test:`-only commits may skip the bump.
-- Reference tracked work by id (e.g., `needs_input.json` item ids) in the message body when relevant.
+- Reference tracked work by id (e.g., `.opencode/needs_input.json` item ids or `.opencode/features/` numbers) in the message body when relevant.
 - Before committing: run `git status`, `git diff`, and `git log --oneline -10`; stage only intended files; verify no secrets or private config are staged. Never create throwaway messages like "temp" or "fix previous edit" — a "fix previous edit" is a sign to verify before committing next time.
 - Commit at session boundaries: a final thematic commit plus a dated handoff note so the next session starts from a clean, known state.
 - Never commit `output/` or `logs/` artifacts; they are transient and gitignored.
@@ -85,7 +97,7 @@ and up to date.
 
 - Run the full pipeline on Arch Linux via: `./src/run_pipeline.sh` (fetcher -> curator -> organizer -> dashboard).
 - Individual stages: `python3 src/fetcher.py`, `python3 src/curator.py`, `python3 src/organizer.py`, `python3 src/dashboard.py`. Pass `--verbose` for detailed logging; use `--no-llm` to skip LLM enrichment.
-- Interactive status: `python3 scripts/tools/dashboard_tui.py`.
+- Interactive status: `python3 scripts/tools/issue_tui.py` (dev dashboard — bugs, features, needs-input, feedback).
 - `src/curator.py` talks to a locally running Ollama instance (default `http://localhost:11434`). If Ollama is unavailable, the curator degrades to deterministic rule-based scoring and never fails the pipeline. When Ollama runs, the curator loads `output/cv_profile.json` (via `src/cv.py`) and injects it into the LLM prompt for better targeting.
 - CV profile regeneration (standalone): `python3 src/cv.py`.
 - Tests: `python3 -m unittest discover -s tests -v`. Run them before every commit.
@@ -98,3 +110,7 @@ and up to date.
 Keep this section honest and current.
 
 - No CI/CD, lint, or typecheck configuration yet (stdlib-only project by design).
+- No feedback system yet; the issue_tui.py feedback panel reads `data/feedback.db`
+  / `data/feedback_fallback.json` when they exist (currently they do not).
+- The dev dashboard (issue_tui.py) requires `rich` (a scripts/tools dependency,
+  not part of `src/`); install it with `python3 -m pip install rich`.
