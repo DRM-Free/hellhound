@@ -1,0 +1,80 @@
+# AGENTS.md
+
+Agent behaviors, coding rules, execution patterns, and architectural constraints for this repository. This file contains **no** personal preferences, keywords, or private data and is safe to share on GitHub.
+
+## Meta-Rule: Keep This File Current
+
+This file is the working contract between the agent and the user. When the codebase, tooling, workflows, or conventions change, update this file in the same change. The user relies on it to understand the project and to hold agents accountable. A stale AGENTS.md is worse than none.
+
+## Architectural Constraints
+
+- Strict separation of concerns across four pipeline stages:
+  1. `src/fetcher.py` — pulls raw listings from public RSS/API endpoints of approved platforms.
+  2. `src/curator.py` — analyzes, scores, and filters raw listings against user preferences.
+  3. `src/organizer.py` — renders curated results into human-readable Markdown leads.
+  4. `src/dashboard.py` — renders pipeline health/status into `output/dashboard.md`.
+- Data flows between stages only through JSON artifacts written to `output/`:
+  - `output/raw_jobs.json` (fetcher -> curator)
+  - `output/scored_jobs.json` (curator -> organizer)
+  - `output/prioritized_leads.md` (organizer, terminal lead artifact)
+  - `output/dashboard.md` (dashboard, terminal status artifact)
+  - `output/pipeline_state.json` (stage heartbeats, written via `src/status.py`)
+- All user preferences are read exclusively from `config/user_prefs.json`. Never hardcode preference data (roles, skills, locations, keywords, anti-goals) in code, prompts, or this file.
+- `config/user_prefs.json` is private and gitignored; never stage, commit, log, or print its contents. A sanitized template lives at `config/user_prefs.example.json` (tracked).
+- Modules are self-contained and importable. Stage modules must not import each other; shared schema types live in `src/schema.py` and shared status/logging helpers live in `src/status.py`.
+
+## Dashboard & Project Status
+
+The dashboard (`output/dashboard.md`) is the primary way the user follows the project. Keep its inputs truthful and up to date.
+
+- Every stage records a heartbeat through `src/status.record_stage()`. Never fake, omit, or rewrite another stage's heartbeat, and never record a status that was not actually achieved.
+- `needs_input.json` is the human-task queue; the dashboard surfaces it as a "Needs Input" panel. Add an actionable item (with `done: false`) whenever a decision requires the user. Mark items `done: true` (via `python3 src/dashboard.py --done <id>`) only once the user has resolved them. Never delete items.
+- `VERSION` and `CHANGELOG.md` are updated with every user-facing change (see Commit & Version Conventions).
+- Logs accumulate in `logs/<stage>.log` (gitignored). Long-running stages are quiet by default: console level is WARNING unless `--verbose` is passed.
+
+## Coding Rules
+
+- Python 3.10+ only; use the standard library. No third-party dependencies in `src/`.
+- Every public function gets a docstring; one concern per module.
+- Prefer explicit, named arguments over positional magic. Use `argparse` for CLI entry points.
+- Handle upstream failures gracefully: a broken platform endpoint must not crash the pipeline (per-platform try/except, partial success allowed). Return empty results, never crash, and report the failure through the heartbeat.
+- Fix classes, not instances: never ship a hardcoded value or a narrow branch that only works for one listing, one platform, or one data shape. Model rules as data in `config/` and keep Python a generic engine.
+- Build test infrastructure before fixing: reproduce a bug, run the test suite, verify the fix, and re-run the full suite before committing.
+- Log errors with `logger.error()`, not `print()`. Let exceptions propagate to a top-level handler that logs the traceback once.
+- Never log or print secrets, tokens, or API keys.
+- Keep prompts to the local LLM free of hardcoded user preferences; preferences are injected from `config/user_prefs.json` at runtime.
+
+## Agent Behaviors & Communication
+
+- Answer the user's question directly and first; do not jump into implementation before the question is resolved.
+- Flag problems, don't silently pivot: if an approach, metric, or external dependency is failing, say so and propose options rather than quietly switching to something unrelated.
+- Discuss architectural decisions before implementing them. Get explicit approval before changing inputs or assumptions the user defined.
+- Save before you run; commit before closing the session. Never leave uncommitted work that could be lost to a later `git checkout` or a crashed session. An imperfect committed change beats a perfect lost one. Never run a workflow that exists only as an uncommitted temp file.
+- File before implement: for non-trivial work, record the intent first (a `docs/` note, a `CHANGELOG.md` entry, or a `needs_input.json` item) before writing code, so the work is traceable and the dashboard stays honest.
+- Revert failed approaches immediately and document what was tried and why it failed; do not let dead-ends accumulate silently.
+- Keep messages brief and direct; this is CLI interaction, not a chat app.
+
+## Commit & Version Conventions
+
+- Use thematic commits grouped by concern, with conventional-commit prefixes: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `perf:`, `security:`, `data:`. One concern per commit; never mix unrelated changes in a single commit.
+- Every commit that contains user-facing changes bumps the patch version via `bash scripts/bump-version.sh patch "<changelog message>"` and stages `VERSION` + `CHANGELOG.md` in the same commit. This keeps each version traceable to a specific change. `docs:` and `test:`-only commits may skip the bump.
+- Reference tracked work by id (e.g., `needs_input.json` item ids) in the message body when relevant.
+- Before committing: run `git status`, `git diff`, and `git log --oneline -10`; stage only intended files; verify no secrets or private config are staged. Never create throwaway messages like "temp" or "fix previous edit" — a "fix previous edit" is a sign to verify before committing next time.
+- Commit at session boundaries: a final thematic commit plus a dated handoff note so the next session starts from a clean, known state.
+- Never commit `output/` or `logs/` artifacts; they are transient and gitignored.
+
+## Execution Patterns
+
+- Run the full pipeline on Arch Linux via: `./src/run_pipeline.sh` (fetcher -> curator -> organizer -> dashboard).
+- Individual stages: `python3 src/fetcher.py`, `python3 src/curator.py`, `python3 src/organizer.py`, `python3 src/dashboard.py`. Pass `--verbose` for detailed logging; use `--no-llm` to skip LLM enrichment.
+- `src/curator.py` talks to a locally running Ollama instance (default `http://localhost:11434`). If Ollama is unavailable, the curator degrades to deterministic rule-based scoring and never fails the pipeline.
+- Tests: `python3 -m unittest discover -s tests -v`. Run them before every commit.
+- Optional automation: systemd user units `systemd/curate-jobs.service` + `systemd/curate-jobs.timer` run the pipeline daily. Enable with `systemctl --user enable --now curate-jobs.timer`; logs go to `logs/` and the dashboard reflects each run.
+- Version bump helper: `bash scripts/bump-version.sh patch|minor|major "<message>"`.
+- Session handoff: when ending a session with work left in progress, append a dated entry to `docs/session-handoff.md` (running state, what works, dead-ends, next steps) and commit it with the work.
+
+## Known Stale / Missing
+
+Keep this section honest and current.
+
+- No CI/CD, lint, or typecheck configuration yet (stdlib-only project by design).
