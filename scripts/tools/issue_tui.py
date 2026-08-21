@@ -58,7 +58,7 @@ NEEDS_INPUT_PATH = REPO_ROOT / ".opencode" / "needs_input.json"
 # ── feedback database paths ───────────────────────────────────────────────────
 # No feedback system exists yet in this repo; the paths are kept so the tool
 # is identical to willhaben-plus and lights up when feedback lands.
-STAGING_DB = REPO_ROOT.parent / "job_curator-staging" / "data" / "feedback.db"
+STAGING_DB = REPO_ROOT.parent / "hellhound-staging" / "data" / "feedback.db"
 DEV_DB = REPO_ROOT / "data" / "feedback.db"
 FALLBACK_FILE = REPO_ROOT / "data" / "feedback_fallback.json"
 

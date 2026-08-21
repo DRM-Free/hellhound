@@ -4,6 +4,16 @@ Dated entries recording running state, what works, dead-ends, and next steps.
 Append a new entry when ending a session with work left in progress, and commit
 it with that work (see AGENTS.md "Execution Patterns").
 
+## 2026-08-21 — Release: renamed to Hellhound, audited, published
+
+- **Renamed** "Job Curator" → **Hellhound** (dashboard title, systemd
+  descriptions; `issue_tui.py` vestigial staging path → `hellhound-staging`).
+- **Pre-release audit clean**: no secrets or personal data in tree or history
+  (CV file never committed; `cv.pdf` in history is only a code path constant).
+- **README.md + LICENSE added** (PolyForm Noncommercial 1.0.0, © 2026 Cheffer).
+- **Released**: https://github.com/DRM-Free/hellhound (public, master default).
+- All 79 tests pass after the rename.
+
 ## 2026-08-12 — Session end (full project state)
 
 **What this is:** A job curation pipeline on Arch Linux. Fetch → curate →

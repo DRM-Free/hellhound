@@ -109,7 +109,7 @@ def render_dashboard(
     branch = fetcher.get("branch") if isinstance(fetcher, dict) else None
     build = f" (commit {commit}" + (f"@{branch}" if branch else "") + ")" if commit else ""
     lines = [
-        "# Job Curator Dashboard",
+        "# Hellhound Dashboard",
         "",
         f"- **Version:** {version}{build}",
         f"- **Generated:** {generated_at}",

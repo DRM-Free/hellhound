@@ -2,6 +2,19 @@
 
 Agent behaviors, coding rules, execution patterns, and architectural constraints for this repository. This file contains **no** personal preferences, keywords, or private data and is safe to share on GitHub.
 
+## Project & Release State
+
+- **Project**: **Hellhound** — a job-offer curation pipeline (fetch → curate →
+  organize → dashboard). Previously "Job Curator"; renamed 2026-08-21.
+- **Released publicly** at https://github.com/DRM-Free/hellhound (PolyForm
+  Noncommercial license; master is the default branch; push with
+  `git push origin master`).
+- **Privacy by design (enforced):** `config/user_prefs.json` and
+  `config/cv.pdf` are gitignored and must never be committed, logged, or
+  printed (see "Architectural Constraints").
+- **Loose ends for future sessions:** see `docs/session-handoff.md` dated
+  entries; no blockers at release time.
+
 ## Meta-Rule: Keep This File Current
 
 This file is the working contract between the agent and the user. When the codebase, tooling, workflows, or conventions change, update this file in the same change. The user relies on it to understand the project and to hold agents accountable. A stale AGENTS.md is worse than none.

@@ -79,7 +79,7 @@ class DashboardTestCase(unittest.TestCase):
         markdown = render_dashboard(
             load_state(self.state_path), "9.9.9", "2026-08-12T00:00:00", needs_path=self.needs_path
         )
-        self.assertIn("# Job Curator Dashboard", markdown)
+        self.assertIn("# Hellhound Dashboard", markdown)
         self.assertIn("**Version:** 9.9.9", markdown)
         self.assertIn("## Platform Health", markdown)
         self.assertIn("| weworkremotely | ok | 5 | — |", markdown)

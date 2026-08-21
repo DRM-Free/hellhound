@@ -1,5 +1,5 @@
 [Unit]
-Description=Job Curator - run the curation pipeline once
+Description=Hellhound - run the curation pipeline once
 
 [Service]
 Type=oneshot

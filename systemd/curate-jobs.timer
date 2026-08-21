@@ -1,5 +1,5 @@
 [Unit]
-Description=Job Curator - daily pipeline run
+Description=Hellhound - daily pipeline run
 
 [Timer]
 OnCalendar=daily
