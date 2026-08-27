@@ -12,3 +12,9 @@ data/
 # Python
 __pycache__/
 *.py[cod]
+
+# Tools venv (ddgs, rich) for scripts/tools — created by agent setup
+.venv/
+
+# Package audit artifacts
+requirements-hashes.txt

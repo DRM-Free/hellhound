@@ -102,6 +102,41 @@ and up to date.
 - Revert failed approaches immediately and document what was tried and why it failed; do not let dead-ends accumulate silently.
 - Keep messages brief and direct; this is CLI interaction, not a chat app.
 
+## Safe Internet Access for Local Agents (feature #9, never skip)
+
+Local agents (opencode on `ollama/qwen3-coder:30b-vram`) may need the web for
+research, but they must **never** be able to compromise the host machine. The
+pattern is ported from the fleahound project and is STRUCTURAL, not
+behavioral — an agent that "just tests" something cannot go live by accident.
+
+- **The only sanctioned internet path is the DDG search bridge:**
+  `python3 scripts/tools/agent_search.py -m "query" --live` (JSON output,
+  `--max-results` cap, politeness delay). **Mock-by-default:** without
+  `--live`, NO network call happens. Never use raw `curl`/`wget`/`requests`
+  for research; opencode.json denies `curl*`/`wget*`/`nc*`/`ssh*` and
+  `webfetch`.
+- **Package installs go through `safe_install.py` ONLY:**
+  `python3 scripts/tools/safe_install.py <pkg>` (or `-r requirements.txt`).
+  It isolates installs (Docker → pip `--dry-run` + `--require-hashes` →
+  ephemeral venv) so a hallucinated/malicious package can never touch the
+  system Python or leak credentials. Direct `pip install` is denied in
+  opencode.json.
+- **Every package is verified three ways (`audit_packages.py`):** PyPI
+  existence (`check`), project allowlist (`allowlist-check`, list in
+  `data/allowed_packages.txt`), and hash pinning (`freeze` →
+  `requirements-hashes.txt`). Never install a package that fails `check` or
+  `allowlist-check`.
+- **Never exfiltrate:** no secrets, tokens, `config/user_prefs.json`,
+  `config/cv.pdf`, or cookie files ever leave the machine via search
+  queries, commits, or logs. DDG queries are public — never put private data
+  in a query.
+- **Irreversible actions need human approval:** spending money/credits,
+  deleting data, force-pushing, `rm -rf` — state WHAT, WHY, and the impact,
+  then wait. If a task could hit one, stop and ask instead of proceeding.
+- **Reachability:** the search bridge runs from `.venv/bin/python` (venv has
+  `ddgs` + `rich`). If `ddgs` is missing, create the venv with
+  `python3 -m venv .venv && .venv/bin/pip install ddgs rich`.
+
 ## Commit & Version Conventions
 
 - Use thematic commits grouped by concern, with conventional-commit prefixes: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `perf:`, `security:`, `data:`. One concern per commit; never mix unrelated changes in a single commit.

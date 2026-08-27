@@ -1,11 +1,91 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "deepseek/deepseek-v4-flash",
+  "model": "ollama/qwen3-coder:30b-vram",
   "instructions": ["AGENTS.md"],
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen3-coder:30b-vram": {
+          "name": "Qwen3 Coder 30B A3B (VRAM-capped 33/49 layers, game-safe)"
+        },
+        "qwen3-coder:30b": {
+          "name": "Qwen3 Coder 30B A3B (full offload, no gaming headroom)"
+        },
+        "gpt-oss:20b": {
+          "name": "GPT-OSS 20B (MXFP4, fast)"
+        },
+        "qwen2.5-coder:7b-64k": {
+          "name": "Qwen 2.5 Coder 7B"
+        }
+      }
+    }
+  },
   "agent": {
     "build": {
       "mode": "primary",
       "color": "primary"
+    }
+  },
+  "permission": {
+    "webfetch": "deny",
+    "websearch": "deny",
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git log*": "allow",
+      "git diff*": "allow",
+      "git add*": "allow",
+      "git commit*": "allow",
+      "git checkout*": "allow",
+      "git branch*": "allow",
+      "git pull*": "allow",
+      "git push*": "allow",
+      "git stash*": "allow",
+      "python3 *": "allow",
+      ".venv/bin/python *": "allow",
+      "python3 -m unittest*": "allow",
+      "ls*": "allow",
+      "cat*": "allow",
+      "grep*": "allow",
+      "head*": "allow",
+      "tail*": "allow",
+      "wc*": "allow",
+      "find*": "allow",
+      "mkdir*": "allow",
+      "touch*": "allow",
+      "cp*": "allow",
+      "mv*": "allow",
+      "rm*": "ask",
+      "curl*": "deny",
+      "wget*": "deny",
+      "nc*": "deny",
+      "telnet*": "deny",
+      "ssh*": "deny",
+      "sftp*": "deny",
+      "pip install*": "deny",
+      "pip3 install*": "deny",
+      "npm install*": "deny",
+      "sudo*": "deny",
+      "su*": "deny",
+      "systemctl*": "deny",
+      "docker*": "deny",
+      "chmod*": "ask",
+      "chown*": "deny",
+      "kill*": "ask",
+      "pkill*": "ask",
+      "dd*": "deny",
+      "mkfs*": "deny",
+      "mount*": "deny",
+      "umount*": "deny",
+      "iptables*": "deny",
+      "firewall*": "deny",
+      "shutdown*": "deny",
+      "reboot*": "deny"
     }
   }
 }

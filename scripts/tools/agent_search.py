@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""
+DuckDuckGo search bridge for the local agent (Feature #9).
+
+The agent's ONLY sanctioned internet path. Ported from the fleahound project
+(scripts/audit/audit_search.py + scripts/tools/discover_asins_search.py
+safety doctrine) so a local agent can research the web without ever
+compromising the host machine:
+
+- Mock-by-default: without ``--live`` NO network call happens. This is
+  structural safety, not a behavioral promise.
+- Politeness delay between queries (DDG is scraper-friendly, we stay gentle).
+- Result cap (default 10) — bounded output for the agent.
+- JSON output on stdout for easy consumption.
+- No API keys, no cost.
+
+Usage::
+
+    python3 scripts/tools/agent_search.py -m "query"                 # NO-OP (mock)
+    python3 scripts/tools/agent_search.py -m "query" --live          # real search
+    python3 scripts/tools/agent_search.py -m "query" --live --max-results 5
+    python3 scripts/tools/agent_search.py -m "a b" --live --delay 2.0
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from typing import Any
+
+try:
+    from ddgs import DDGS
+except ImportError:
+    try:
+        from duckduckgo_search import DDGS
+    except ImportError:
+        print(
+            "ERROR: ddgs not installed. Create the tools venv:\n"
+            "  python3 -m venv .venv && .venv/bin/pip install ddgs",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+
+def search(query: str, max_results: int = 10) -> list[dict[str, Any]]:
+    """Run a DuckDuckGo text search and return structured results."""
+    try:
+        with DDGS() as s:
+            results = list(s.text(query, max_results=max_results))
+        return results
+    except Exception as e:
+        return [{"error": str(e)}]
+
+
+def format_response(results: list[dict[str, Any]], query: str) -> dict[str, Any]:
+    """Build the JSON output with a human-readable summary + structured data."""
+    if not results:
+        return {"response": "No results found.", "results": []}
+
+    if "error" in results[0]:
+        return {"response": f"Search error: {results[0]['error']}", "results": []}
+
+    top = results[0]
+    summary = (
+        f"Found {len(results)} results for \"{query}\". "
+        f"Top: {top.get('title', '?')} — {top.get('href', '?')}"
+    )
+    return {"response": summary, "results": results}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="DuckDuckGo search bridge for the local agent (safe internet)"
+    )
+    parser.add_argument("-m", "--message", required=True, help="Search query")
+    parser.add_argument(
+        "--max-results", type=int, default=10, help="Max results (default 10)"
+    )
+    parser.add_argument(
+        "--delay", type=float, default=1.5,
+        help="Politeness delay between queries (default 1.5s)",
+    )
+    parser.add_argument(
+        "--live", action="store_true",
+        help="Make real DDG network calls. WITHOUT this, searches are a NO-OP.",
+    )
+    args = parser.parse_args()
+
+    if not args.live:
+        print(json.dumps({
+            "response": (
+                f"MOCK MODE — no network call made. Re-run with --live for real "
+                f"results (query: \"{args.message}\")"
+            ),
+            "results": [],
+            "mock": True,
+        }, indent=2))
+        return
+
+    results = search(args.message, max_results=args.max_results)
+    output = format_response(results, args.message)
+    print(json.dumps(output, indent=2))
+
+    # Keep politeness delay even on the last query when looping callers
+    # re-invoke this tool repeatedly.
+    time.sleep(args.delay)
+
+
+if __name__ == "__main__":
+    main()
