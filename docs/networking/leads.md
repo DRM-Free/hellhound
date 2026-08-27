@@ -151,6 +151,32 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.meetup.com/Vienna-AI-Data-Science-Community
 
+## Remote Tier 1 Companies
+
+### Remote AI/ML Jobs in Europe
+- **Position**: Various AI/ML Engineer positions 
+- **Location**: Remote within EU
+- **Relevance**: EU remote opportunities for French ML engineer based in Vienna
+- **Tags**: Remote, Exact Match, Simply AI Related
+- **Source**: https://remotelyaijobs.com/, https://www.remoterocketship.com/country/europe/jobs/machine-learning-engineer/, https://underprompt.com/jobs/location/remote/europe
+- **Description**: Platforms offering curated remote AI and ML engineer positions across EU countries
+
+### Companies Hiring Remote ML Engineers
+- **Position**: Remote Machine Learning Engineers
+- **Location**: Remote EU
+- **Relevance**: Direct remote engineering positions in AI/ML field
+- **Tags**: Remote, Exact Match, Simply AI Related
+- **Source**: Multiple tech companies in Poland, Czech Republic, France and Nordic countries
+- **Description**: Eastern European companies (Poland, Czech Republic) and Nordic countries with established remote work cultures
+
+### European Tech Companies
+- **Position**: Remote ML Engineer roles
+- **Location**: Remote EU 
+- **Relevance**: Opportunities with remote-first companies in EU
+- **Tags**: Remote, Exact Match, Simply AI Related
+- **Source**: Reddit, Turing, Twilio, and emerging mobility firms (also via MeetFrank/LinkedIn search)
+- **Description**: Tech companies with competitive remote salary ranges and deep ML expertise
+
 ## Notes:
 - These companies are in Vienna and have direct machine learning engineering positions
 - Most companies offer roles ranging from internships to senior positions

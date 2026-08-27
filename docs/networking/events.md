@@ -28,6 +28,13 @@ This document lists free-to-attend local events, meetups, and networking opportu
 - Website: https://www.meetup.com/Vienna-AI-Data-Science-Community
 - Note: Mix of technical presentations and networking
 
+### Vienna Medical AI Meetup
+- Description: Focus on AI applications in medical technology
+- Location: Vienna, Austria
+- Website: https://www.meetup.com/Vienna-Medical-AI-Meetup
+- Note: Specialized for medical AI applications
+- Tags: Local, Exact Match, Simply AI Related
+
 ## Software Engineering Events
 
 ### Vienna Software Engineering Meetup
