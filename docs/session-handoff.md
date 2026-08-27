@@ -106,3 +106,32 @@ and focus/seniority scoring (config `relevance` + `focus`) remain for ranking.
   so it may stay a human-driven source.
 - Consider `LLM_MODEL=deepseek-coder-v2:16b-64k` (installed) for a stronger
   filter judge; compare via the ledger.
+
+## 2026-08-27 (evening) — Agent experiment lessons + nightly setup
+
+**Experiment result (day-long agent on staging, 15 cycles, ~2.5h live):**
+- The restart-cycle driver works: long productive cycles (up to 57 min),
+  checkpoint.md handoff across fresh contexts, hourly commits.
+- **Model choice with game running:** `ollama/qwen3-coder:30b-agent`
+  (num_gpu=20, ctx=49152, ~38 tok/s) — game+Steam measured at ~5.5 GB VRAM
+  (gamescope upscales to 4K!), so the old 33-layer config left only ~0.5 GB.
+  Agent config leaves ~4.3 GB free. Daily variant measured: 2,372 MiB free
+  with game on.
+- **Nightly variant:** `ollama/qwen3-coder:30b-nightly` (num_gpu=45,
+  ctx=32768, ~13.3 GB). Fits only with game off (~14.9 GB free). NOT yet
+  load-tested end-to-end — verify at first launch.
+- **THE lesson:** the agent hallucinates URLs even when explicitly told not
+  to (fabricated `Vienna-X-Meetup` Meetup links, guessed company domains).
+  Fix is STRUCTURAL, not behavioral: `scripts/agent/audit_links.py` runs on
+  the driver side after every cycle and strips deliverable lines whose URLs
+  are dead/unverifiable (soft-404 aware). First run stripped 39 dead links.
+  Agent-side evidence-discipline rule (mission rule #3) remains as a
+  complement, but never rely on it alone.
+
+**Nightly launch (user will say when):**
+```bash
+cd /home/cheffer/workspace/job_curator-staging
+bash scripts/agent/start_nightly.sh          # 8h, high-VRAM model
+# verify model loads first: ollama list | grep nightly
+# if OOM (game still running): MODEL=ollama/qwen3-coder:30b-agent bash scripts/agent/start_nightly.sh
+```
