@@ -482,6 +482,27 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Note**: Develops 3D-sensors for patient monitoring in healthcare facilities
 - **Source**: https://www.cogvis.ai
 
+### IB Lab ZOO
+- **Position**: Machine Learning Engineer / AI Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI platform for healthcare diagnostics and physician support
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Note**: Working in healthcare AI space
+
+### Ljuhar
+- **Position**: Machine Learning Engineer / AI Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI for medical image analysis and diagnostics
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Note**: Viennese startup with focus on AI-based radiology solutions
+
+### Flinn
+- **Position**: Machine Learning Engineer / AI Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI-driven healthcare solutions and diagnostics
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Note**: Funded healthcare AI company with B2B software focus
+
 ### Emotion3D
 - **Position**: Computer Vision / Sensor Fusion Engineer
 - **Location**: Vienna, Austria

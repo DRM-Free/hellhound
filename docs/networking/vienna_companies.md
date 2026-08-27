@@ -347,6 +347,29 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Funding Info**: Emerged as influential Viennese health-tech company with AI medical decision support
 - **Active Jobs**: Not confirmed, but in healthcare AI space
 
+### CogvisAI
+- **Website**: https://www.cogvis.ai
+- **Relevant AI Domain**: Computer vision and sensor data for healthcare applications
+- **Funding Info**: Computer vision company focused on medical AI solutions with $866K in funding over 5 rounds
+- **Active Jobs**: Not confirmed, but relevant to computer vision and sensor data analytics
+- **Description**: Specializes in 3D sensor technology for patient monitoring in healthcare facilities, combining computer vision with sensor fusion for medical applications. This aligns well with the candidate's expertise in sensor data processing and healthcare AI.
+
+### IB Lab ZOO
+- **Relevant AI Domain**: AI platform for healthcare diagnostics and physician support
+- **Funding Info**: AI startup for clinical decision support in healthcare
+- **Active Jobs**: Not confirmed, but working in healthcare AI space
+
+### Ljuhar
+- **Relevant AI Domain**: AI for medical image analysis and diagnostics
+- **Funding Info**: Viennese startup with focus on AI-based radiology solutions
+- **Active Jobs**: Not confirmed, but relevant to medical imaging AI
+
+### Flinn
+- **Website**: https://flinn.ai
+- **Relevant AI Domain**: AI-driven healthcare solutions and diagnostics
+- **Funding Info**: Funded healthcare AI company with B2B software focus
+- **Active Jobs**: Not confirmed, but in the healthcare AI space
+
 ### Icometrix
 - **Website**: https://www.icometrix.com
 - **Relevant AI Domain**: AI for medical imaging analysis on AWS
@@ -372,6 +395,7 @@ Vienna has a growing AI ecosystem with companies focused on computer vision, hea
 8. New companies identified include Emotion3D, The MoonVision, IT Sentinel, XUND, Icometrix, and Medical University of Vienna
 9. Sensor fusion and data analytics companies like CogvisAI, Emotion3D, and IVISO are emerging with specific focus areas in computer vision, sensor data, and autonomous navigation
 10. Newly identified companies include DEKI (computer vision solutions), IVISO (3D computer vision and sensor fusion), RetInSight GmbH (AI-powered retinal imaging), and contextflow (medical AI for clinical workflows)
+11. Newly added companies include CogvisAI, IB Lab ZOO, Ljuhar, and Flinn with focus on computer vision and healthcare AI
 
 ## Remote EU Opportunities
 
