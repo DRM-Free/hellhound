@@ -213,6 +213,60 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Funding Info**: Academic institution with computational imaging research lab
 - **Active Jobs**: Not confirmed (but research roles available)
 
+### 37. CogvisAI
+- **Website**: https://www.cogvis.ai
+- **Relevant AI Domain**: Computer vision and sensor data for healthcare applications
+- **Funding Info**: Computer vision company focused on medical AI solutions
+- **Active Jobs**: Not confirmed, but relevant to computer vision and sensor data analytics
+
+### 38. IB Lab ZOO
+- **Website**: https://iblabzoo.com
+- **Relevant AI Domain**: AI platform for healthcare diagnostics and physician support
+- **Funding Info**: AI startup for clinical decision support in healthcare
+- **Active Jobs**: Not confirmed, but working in healthcare AI space
+
+### 39. Ljuhar
+- **Website**: https://www.ljuhar.com
+- **Relevant AI Domain**: AI for medical image analysis and diagnostics
+- **Funding Info**: Viennese startup with focus on AI-based radiology solutions
+- **Active Jobs**: Not confirmed, but relevant to medical imaging AI
+
+### 40. Flinn
+- **Website**: https://flinn.ai
+- **Relevant AI Domain**: AI-driven healthcare solutions and diagnostics
+- **Funding Info**: Funded healthcare AI company with B2B software focus
+- **Active Jobs**: Not confirmed, but in the healthcare AI space
+
+### 41. vitrealab
+- **Website**: https://vitrealab.com
+- **Relevant AI Domain**: Augmented reality and AI in medical applications
+- **Funding Info**: Healthcare tech company specializing in AI-powered medical devices
+- **Active Jobs**: Not confirmed, but working in medical AI space
+
+### 42. XUND
+- **Website**: https://www.xund.ai
+- **Relevant AI Domain**: Digital health startup using AI for healthcare insights
+- **Funding Info**: Emerged as influential Viennese health-tech company with AI medical decision support
+- **Active Jobs**: Not confirmed, but in healthcare AI space
+
+### 43. RetInSight
+- **Website**: https://www.retinsight.com
+- **Relevant AI Domain**: AI-powered retinal imaging and disease monitoring
+- **Funding Info**: Privately held Vienna-based company, acquired by Topcon Healthcare in 2025
+- **Active Jobs**: Not confirmed, but AI-focused healthcare startup with established acquisition interest
+
+### 44. ELLIS Unit Vienna
+- **Website**: https://www.ellis-unit.at
+- **Relevant AI Domain**: AI research in medical imaging, diagnostics, and personalized medicine
+- **Funding Info**: Research unit at ISTA with EU funding for AI research
+- **Active Jobs**: Not confirmed, but research-focused unit
+
+### 45. Aithyra
+- **Website**: https://www.aithyra.org
+- **Relevant AI Domain**: Interdisciplinary research lab combining machine learning and medical imaging
+- **Funding Info**: Research lab at Medical University of Vienna
+- **Active Jobs**: Not confirmed, but research-focused lab
+
 ## Additional Resources
 
 - **Austrian AI Companies**: https://www.ai-landscape.at/ (Vienna AI ecosystem)
