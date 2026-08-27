@@ -155,6 +155,12 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Funding Info**: Medical AI startup with focus on healthcare applications
 - **Active Jobs**: Not confirmed (but relevant to medical AI professionals)
 
+### 27. RetInSight GmbH
+- **Website**: https://topconhealthcare.eu/en_EU/news/topcon-healthcare-inc-acquires-retinsight-gmbh-to-accelerate-its-ai-powered-imaging-innovation-in-eye-care
+- **Relevant AI Domain**: AI-powered retinal imaging and disease monitoring
+- **Funding Info**: Privately held Vienna-based company, acquired by Topcon Healthcare in 2025
+- **Active Jobs**: Not confirmed (but AI-focused healthcare startup with established acquisition interest)
+
 ## Additional Resources
 
 - **Austrian AI Companies**: https://www.ai-landscape.at/ (Vienna AI ecosystem)
