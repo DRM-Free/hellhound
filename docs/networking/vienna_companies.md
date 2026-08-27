@@ -130,3 +130,31 @@ This document contains a directory of AI/ML companies in Vienna that are relevan
    - Focus: Software development and digital marketing
    - Description: Digital marketing agency with software development capabilities.
    - Tags: Local (Vienna), Simply AI Related
+
+12. **FiveSquare GmbH** - 
+   - Location: Linz, Austria (with Vienna presence) 
+   - Focus: AI and data-centric solutions
+   - Description: Technology company that helps organizations harness the potential of unused data pools using artificial intelligence and data-centric algorithms. They focus on AI solutions, data products, and digital innovation.
+   - Website: https://www.fivesquare.ai/
+   - Tags: Local (Vienna), Exact Match, Simply AI Related
+
+13. **allaboutapps** - 
+   - Location: Vienna, Austria
+   - Focus: Software development and AI solutions
+   - Description: Full-service software agency specializing in custom mobile, web, and AI solutions with a focus on performance, user experience, and long-term scalability.
+   - Website: https://www.allaboutapps.io/
+   - Tags: Local (Vienna), Exact Match, Simply AI Related
+
+14. **enSpired** - 
+   - Location: Vienna, Austria
+   - Focus: AI-powered energy trading services
+   - Description: Fully digital power trading-as-a-service company that uses AI to optimize energy trading and enable clients to bring flexible assets to short-term power markets.
+   - Website: https://www.enspired-trading.com/
+   - Tags: Local (Vienna), Exact Match, Simply AI Related
+
+15. **Scigility** - 
+   - Location: Vienna, Austria
+   - Focus: AI development and big data consulting
+   - Description: Small AI development company launched in 2013, focusing on Artificial Intelligence and BI & big data consulting and systems integration.
+   - Website: https://clutch.co/profile/scigility
+   - Tags: Local (Vienna), Simply AI Related
