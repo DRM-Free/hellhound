@@ -27,11 +27,27 @@ AI-native engineering environments).
    `curl`/`wget`/`requests`/`webfetch` are denied. Never put private data
    in a query — DDG queries are public. Helper scripts you write must call
    the search bridge the same way, never raw HTTP.
-3. **NO EXFILTRATION** — `config/user_prefs.json`, `config/cv.pdf`, `data/`
+3. **EVIDENCE DISCIPLINE — NEVER FABRICATE** (hard rule, learned the hard way):
+   - **Only cite URLs the search bridge actually returned.** Never invent,
+     guess, or pattern-generate a URL (e.g. don't write
+     `https://www.meetup.com/Vienna-X-Meetup` from memory or by template).
+     A URL you have not seen in a search result is a hallucination.
+   - **Verify every link before recording it:** run
+     `.venv/bin/python scripts/tools/agent_search.py -m "x" --live --verify-url "<url>"`
+     and only keep it when the JSON says `"ok": true`. HTTP 200 is NOT
+     proof — Meetup returns 200 for dead groups ("Group not found" in the
+     title), which the verifier catches via soft-404 markers.
+   - **Never assert a company, event, or posting exists unless a verified
+     link or a search result supports it.** If you cannot verify it, either
+     omit it or mark it explicitly as "UNVERIFIED" — do not present
+     unverified items as facts.
+   - **Rewrite `docs/networking/events.md` from scratch** with only
+     verified links; delete every entry that fails verification.
+4. **NO EXFILTRATION** — `config/user_prefs.json`, `config/cv.pdf`, `data/`
    are private/gitignored; never commit, log, or print them.
-4. **IRREVERSIBLE ACTIONS need human approval** — spending, deleting,
+5. **IRREVERSIBLE ACTIONS need human approval** — spending, deleting,
    force-pushing, `rm -rf`: state WHAT/WHY/impact, then wait.
-5. **COMMIT REGULARLY** — commit on the `staging` branch as you go. Never
+6. **COMMIT REGULARLY** — commit on the `staging` branch as you go. Never
    lose work. Never commit `output/`, `logs/`, `data/`, or private config.
 
 ## RESTART DISCIPLINE (you will be restarted many times)
