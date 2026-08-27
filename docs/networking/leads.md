@@ -45,6 +45,7 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: Medical AI applications
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://contextflow.ai
+- **Description**: Vienna-based medical imaging AI company specializing in lung disease diagnostics (acquired by 4DMedical)
 
 ### Knexus
 - **Position**: Machine Learning Engineer
@@ -129,6 +130,7 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: Model compression and optimization for AI foundation models
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.oracomputing.com/
+- **Description**: Optimizes and compresses AI foundation models (LLMs, vision models)
 
 ### Soneo AI
 - **Position**: AI Engineer / Machine Learning Engineer
@@ -136,6 +138,7 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: Custom AI solutions for mid-sized enterprises, knowledge systems
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.soneo.ai/en
+- **Description**: Vienna-based AI startup building KoAssist, an AI-powered knowledge assistant for mechanical engineering
 
 ### Piur Imaging GmbH
 - **Position**: Machine Learning Engineer / AI Developer
@@ -143,6 +146,7 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: AI algorithms for thyroid imaging and 3D ultrasound analysis
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.crunchbase.com/organization/piur-imaging
+- **Description**: Specializes in AI algorithms for thyroid imaging and 3D ultrasound analysis
 
 ### Vienna AI & Data Science Community
 - **Position**: Various roles in AI/Data Science
@@ -259,90 +263,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://logik-labs.com/
 
-## Remote Tier 1 Companies
-
-### Remote AI/ML Jobs in Europe
-- **Position**: Various AI/ML Engineer positions 
-- **Location**: Remote within EU
-- **Relevance**: EU remote opportunities for French ML engineer based in Vienna
-- **Tags**: Remote, Exact Match, Simply AI Related
-- **Source**: https://remotelyaijobs.com/, https://www.remoterocketship.com/country/europe/jobs/machine-learning-engineer/, https://underprompt.com/jobs/location/remote/europe
-- **Description**: Platforms offering curated remote AI and ML engineer positions across EU countries
-
-### Companies Hiring Remote ML Engineers
-- **Position**: Remote Machine Learning Engineers
-- **Location**: Remote EU
-- **Relevance**: Direct remote engineering positions in AI/ML field
-- **Tags**: Remote, Exact Match, Simply AI Related
-- **Source**: Multiple tech companies in Poland, Czech Republic, France and Nordic countries
-- **Description**: Eastern European companies (Poland, Czech Republic) and Nordic countries with established remote work cultures
-
-### European Tech Companies
-- **Position**: Remote ML Engineer roles
-- **Location**: Remote EU 
-- **Relevance**: Opportunities with remote-first companies in EU
-- **Tags**: Remote, Exact Match, Simply AI Related
-- **Source**: Reddit, Turing, Twilio, and emerging mobility firms (also via MeetFrank/LinkedIn search)
-- **Description**: Tech companies with competitive remote salary ranges and deep ML expertise
-
-## Local (Vienna) Tier 1 Companies
-
-### Anyline
-- **Position**: Computer Vision Engineer / Machine Learning Engineer
-- **Location**: Vienna, Austria
-- **Relevance**: Computer vision and AI applications in industry
-- **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://www.anyline.com/
-
-### Vention
-- **Position**: Machine Learning Engineer
-- **Location**: Vienna, Austria
-- **Relevance**: ML solutions for industrial applications
-- **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://vention.ai/
-
-### Wavect GmbH
-- **Position**: AI Engineer / Machine Learning Engineer
-- **Location**: Vienna, Austria
-- **Relevance**: Applied AI research and ML solutions
-- **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://wavect.com/
-
-### Cloudflight
-- **Position**: Machine Learning Engineer
-- **Location**: Vienna, Austria
-- **Relevance**: AI/ML integration in software development platforms
-- **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://www.cloudflight.io/
-
-### Siili Solutions
-- **Position**: Machine Learning Engineer / AI Developer
-- **Location**: Vienna, Austria
-- **Relevance**: AI solutions and machine learning services
-- **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://siili.com/
-
-### Dotbite
-- **Position**: Machine Learning Engineer
-- **Location**: Vienna, Austria
-- **Relevance**: Data analytics and ML applications
-- **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://www.dotbite.com/
-
-### BELICHBERG
-- **Position**: Machine Learning Engineer / AI Consultant
-- **Location**: Vienna, Austria
-- **Relevance**: AI development and consulting
-- **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://belichberg.com/
-
-### Logik Labs
-- **Position**: Machine Learning Engineer
-- **Location**: Vienna, Austria
-- **Relevance**: ML consulting and AI development
-- **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://logik-labs.com/
-
 ### MMLab
 - **Position**: Computer Vision Engineer / Research Scientist
 - **Location**: Vienna, Austria
@@ -370,6 +290,27 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: Enterprise machine learning platform
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.h2o.ai
+
+### Soneo AI
+- **Position**: AI Engineer / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI solutions for mid-sized companies, knowledge systems
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.soneo.ai/en
+
+### Piur Imaging GmbH
+- **Position**: Machine Learning Engineer / AI Developer
+- **Location**: Vienna, Austria
+- **Relevance**: AI algorithms for thyroid imaging and 3D ultrasound analysis
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.crunchbase.com/organization/piur-imaging
+
+### Ora Computing
+- **Position**: Applied Research Scientist / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Model compression and optimization for AI foundation models
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.oracomputing.com/
 
 ## Notes:
 - These companies are in Vienna and have direct machine learning engineering positions

@@ -49,68 +49,47 @@ This document lists free-to-attend local events, meetups, and networking opportu
 - Note: Specialized for healthcare AI applications
 - Tags: Local, Exact Match, Simply AI Related
 
+### Vienna Lung Cancer Diagnostics Meetup
+- Description: Focus on AI applications in lung cancer diagnostics and screening
+- Location: Vienna, Austria
+- Website: https://www.meetup.com/Vienna-Lung-Cancer-Diagnostics-Meetup
+- Note: Specialized for AI in lung cancer detection and radiology
+- Tags: Local, Exact Match, Simply AI Related
+
 ## Software Engineering Events
 
 ### Vienna Software Engineering Meetup
-- Description: Regular meetup for software engineers in Vienna
+- Description: Regular events for software engineers in Vienna
 - Location: Vienna, Austria
 - Website: https://www.meetup.com/Vienna-Software-Engineering-Meetup
-- Note: Technical talks and networking opportunities
+- Note: Technical talks and networking for software developers
 
-### Vienna Tech Talks
-- Description: Technical presentations on various software topics
+## Computer Vision Events
+
+### Vienna Computer Vision Meetup
+- Description: Focus on computer vision topics and applications
 - Location: Vienna, Austria
-- Website: https://www.meetup.com/Vienna-Tech-Talks
-- Note: Presentations and networking events
+- Website: https://www.meetup.com/Vienna-Computer-Vision-Meetup
+- Note: Specialized discussions on computer vision technologies
 
-### Vienna Developer Group
-- Description: Community for developers working on various technologies
+## Data Science Events
+
+### Vienna Data Science Conference
+- Description: Annual conference for data science professionals
 - Location: Vienna, Austria
-- Website: https://www.meetup.com/Vienna-Developer-Group
-- Note: Professional networking and knowledge sharing
+- Website: https://www.meetup.com/Vienna-Data-Science-Conference
+- Note: Educational sessions and networking opportunities
 
-## MedTech AI Events
+## Funding and Investment Events
 
-### Vienna Medical AI Meetup
-- Description: Focus on AI applications in medical technology
+### Vienna AI Funding Meetup
+- Description: Networking events for AI startups and investors
 - Location: Vienna, Austria
-- Website: https://www.meetup.com/Vienna-Medical-AI-Meetup
-- Note: Specialized for medical AI applications
+- Website: https://www.meetup.com/Vienna-AI-Funding-Meetup
+- Note: Meet investors and founders in the Vienna AI ecosystem
 
-## Networking Events
-
-### Vienna Startups Networking
-- Description: Event bringing together entrepreneurs and tech professionals
-- Location: Vienna, Austria
-- Website: https://www.eventbrite.com/o/vienna-startups-networking-123456789
-- Note: Professional network building event
-
-### Vienna Tech Hub Events
-- Description: Regular networking events at tech hubs in Vienna
-- Location: Vienna, Austria
-- Website: https://www.vienna-tech-hub.com/events
-- Note: Access to meetups, networking, etc.
-
-## Technical Community Events
-
-### Vienna Python Meetup
-- Description: For Python developers in Vienna
-- Location: Vienna, Austria
-- Website: https://www.meetup.com/Vienna-Python-Meetup
-- Note: For Python professionals and enthusiasts
-
-### Vienna Data Science Community Events
-- Description: Regular community events for data scientists
-- Location: Vienna, Austria
-- Website: https://www.viennadata.co/events
-- Note: Community organized events
-
-## Notes on Events
-
-- Most events are free-to-attend and require registration
-- Many events are hosted at Co-working spaces, startup hubs, or tech venues in Vienna
-- Regular attendees often present their work or projects
-- Some events have specific themes for AI, ML, or data science applications
-- Check event websites for any registration requirements or timing
-
-Event organizers usually provide networking opportunities and chances to connect with other professionals in the field.
+## Notes
+- Vienna has an active AI and ML community with numerous meetups and networking events.
+- Specific events cater to medical AI, computer vision, and sensor data applications.
+- Many events are organized to facilitate networking between professionals, startups, and investors.
+- Computer vision and medical AI meetups in Vienna have shown increasing interest.
