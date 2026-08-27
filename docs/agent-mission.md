@@ -51,6 +51,17 @@ AI-native engineering environments).
      kept.
    - **Rewrite `docs/networking/events.md` from scratch** with only
      verified links; delete every entry that fails verification.
+ - **NEVER create duplicate deliverables.** There is ONE canonical file per
+     concern — `vienna_companies.md`, `leads.md`, `events.md`,
+     `summary-<date>.md`. Always write new findings into the existing
+     canonical file; never start a similarly-named copy (e.g. do NOT create
+     `companies_vienna.md` alongside `vienna_companies.md`). Before writing
+     to any networking doc, check `ls docs/networking/` and update the
+     existing file. If you ever find a duplicate, merge its unique content
+     into the canonical file and delete the copy.
+ - **REAL TIMESTAMPS in logs.** When you append to `logs/hourly_audit.log`,
+     prefix each entry with the actual wall-clock time from
+     `date "+%Y-%m-%d %H:%M:%S"` — never invent or reuse a past timestamp.
 4. **NO EXFILTRATION** — `config/user_prefs.json`, `config/cv.pdf`, `data/`
    are private/gitignored; never commit, log, or print them.
 5. **IRREVERSIBLE ACTIONS need human approval** — spending, deleting,

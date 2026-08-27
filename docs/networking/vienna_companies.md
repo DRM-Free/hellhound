@@ -195,23 +195,57 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Funding Info**: Computer vision company with focus on sensor fusion applications
 - **Active Jobs**: Not confirmed, but relevant to computer vision domains
 
-### 34. XUND
+### 34. DEKI
+- **Relevant AI Domain**: Computer vision solutions for object detection and recognition
+- **Funding Info**: Technology company specializing in affordable computer vision solutions
+- **Active Jobs**: Not confirmed, but offers real-time object detection capabilities
+
+### 35. Vention
+- **Relevant AI Domain**: AI-powered industrial automation and sensor data processing
+- **Funding Info**: Industrial AI company with significant funding
+- **Active Jobs**: Not confirmed (but large AI enterprise focus)
+
+### 36. IVISO
+- **Relevant AI Domain**: 3D computer vision, sensor fusion, real-time location data solutions
+- **Funding Info**: Vienna-based company with focus on computer vision and sensor data technologies
+- **Active Jobs**: Not confirmed, but developing sensor fusion solutions for autonomous navigation
+- **Description**: Specializes in 3D computer vision technologies and sensor fusion for providing real-time location data and insights for various applications including autonomous navigation and location-based services. Strong focus on robotics and navigation.
+
+### 37. XUND
 - **Website**: https://www.xund.ai
 - **Relevant AI Domain**: Digital health startup using AI for healthcare insights
 - **Funding Info**: Emerged as influential Viennese health-tech company with AI medical decision support
 - **Active Jobs**: Not confirmed, but in healthcare AI space
 
-### 35. Icometrix
+### 38. ImageBiopsy Lab
+- **Website**: https://www.imagebiopsy.com/
+- **Relevant AI Domain**: Medical AI for diagnostic imaging and cancer detection
+- **Funding Info**: Medical technology company focused on AI diagnostic solutions
+- **Active Jobs**: Not confirmed but an AI-driven healthcare startup
+
+### 39. RetInSight GmbH
+- **Website**: https://topconhealthcare.eu/en_EU/news/topcon-healthcare-inc-acquires-retinsight-gmbh-to-accelerate-its-ai-powered-imaging-innovation-in-eye-care
+- **Relevant AI Domain**: AI-powered retinal imaging and disease monitoring
+- **Funding Info**: Privately held Vienna-based company, acquired by Topcon Healthcare in 2025
+- **Active Jobs**: Not confirmed (but AI-focused healthcare startup with established acquisition interest)
+
+### 40. Icometrix
 - **Website**: https://www.icometrix.com
 - **Relevant AI Domain**: AI for medical imaging analysis on AWS
 - **Funding Info**: Healthcare technology company with medical imaging AI focus
 - **Active Jobs**: Not confirmed, but specialized in medical imaging AI
 
-### 36. Medical University of Vienna
+### 41. Medical University of Vienna
 - **Website**: https://www.meduniwien.ac.at
 - **Relevant AI Domain**: Medical imaging research and AI applications
 - **Funding Info**: Academic institution with computational imaging research lab
 - **Active Jobs**: Not confirmed (but research roles available)
+
+### 42. contextflow
+- **Website**: https://www.contextflow.ai/
+- **Relevant AI Domain**: Medical AI for clinical workflows (AI-powered healthcare)
+- **Funding Info**: Medtech company, acquired by 4DMedical in 2024
+- **Active Jobs**: Not confirmed (but a significant player in medical AI)
 
 ### 37. CogvisAI
 - **Website**: https://www.cogvis.ai
@@ -337,3 +371,12 @@ Vienna has a growing AI ecosystem with companies focused on computer vision, hea
 7. These companies cover various AI domains including computer vision, medical AI, sensor data analysis, and generative AI solutions
 8. New companies identified include Emotion3D, The MoonVision, IT Sentinel, XUND, Icometrix, and Medical University of Vienna
 9. Sensor fusion and data analytics companies like CogvisAI, Emotion3D, and IVISO are emerging with specific focus areas in computer vision, sensor data, and autonomous navigation
+10. Newly identified companies include DEKI (computer vision solutions), IVISO (3D computer vision and sensor fusion), RetInSight GmbH (AI-powered retinal imaging), and contextflow (medical AI for clinical workflows)
+
+## Remote EU Opportunities
+
+Remote opportunities are available in EU countries including:
+- Poland, Czech Republic, France, and Nordic countries
+- Platforms like Remotely AI, Remoterocketship, and Underprompt list AI/ML positions with salary ranges from €47K to €139K
+- 63 Computer Vision Engineer jobs specifically in Vienna
+- These positions often require 2-3 years of experience in AI/ML engineering with a focus on computer vision, sensor data, and healthcare applications
