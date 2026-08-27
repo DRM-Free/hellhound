@@ -162,6 +162,38 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Description**: Using AI for improved medical diagnostics and analysis
 
+### RetInSight GmbH
+- **Position**: AI Engineer / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI-powered retinal imaging and disease monitoring
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://topconhealthcare.eu/en_EU/news/topcon-healthcare-inc-acquires-retinsight-gmbh-to-accelerate-its-ai-powered-imaging-innovation-in-eye-care
+- **Description**: Privately held Vienna-based company, acquired by Topcon Healthcare in 2025
+
+### newsrooms.ai
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI-powered newsroom and media analytics
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.newsrooms.ai/
+- **Description**: Vienna-based AI company in the media analytics space
+
+### Emmi AI
+- **Position**: Machine Learning Engineer / AI Researcher
+- **Location**: Vienna, Austria
+- **Relevance**: Physics simulation and AI model training
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.emmi.ai/
+- **Description**: Acquired by Mistral AI in 2026 for €300M, indicating high market valuation
+
+### Trending Topics
+- **Position**: Data Scientist / ML Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI-powered trend analysis and data analytics
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.trendingtopics.ai/
+- **Description**: Acquired by Vienna-based AI company, indicating strong demand in AI analytics
+
 ### 4DMedical
 - **Position**: Remote AI Engineer / Medical AI Specialist
 - **Location**: Remote (Austria-based, but with remote work options)

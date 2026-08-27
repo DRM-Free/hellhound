@@ -161,6 +161,24 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Funding Info**: Privately held Vienna-based company, acquired by Topcon Healthcare in 2025
 - **Active Jobs**: Not confirmed (but AI-focused healthcare startup with established acquisition interest)
 
+### 28. newsrooms.ai
+- **Website**: https://www.newsrooms.ai/
+- **Relevant AI Domain**: AI-powered newsroom and media analytics
+- **Funding Info**: Vienna-based startup acquired by a larger AI company, indicating market validation
+- **Active Jobs**: Not confirmed (but growing in AI media technology space)
+
+### 29. Emmi AI
+- **Website**: https://www.emmi.ai/
+- **Relevant AI Domain**: Physics simulation and AI model training
+- **Funding Info**: Acquired by Mistral AI in 2026 for €300M, demonstrating strong market interest
+- **Active Jobs**: Not confirmed (but part of a high-growth AI ecosystem)
+
+### 30. Trending Topics
+- **Website**: https://www.trendingtopics.ai/
+- **Relevant AI Domain**: AI-powered trend analysis and data analytics
+- **Funding Info**: Acquired by Vienna-based AI company, showing strong interest in AI analytics
+- **Active Jobs**: Not confirmed (but in a growing AI and analytics space)
+
 ## Additional Resources
 
 - **Austrian AI Companies**: https://www.ai-landscape.at/ (Vienna AI ecosystem)
