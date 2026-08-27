@@ -149,3 +149,53 @@ Vienna has a strong AI startup ecosystem, with over 65% of all AI startups in Au
 - Location: Vienna, Austria
 - Website: https://ai-at.eu/
 - Relevant: Ecosystem support and networking for AI startups
+
+## Additional AI/ML Companies
+
+### Anyline
+- Description: Computer vision and artificial intelligence company serving many industries including manufacturing, logistics, and finance
+- Location: Vienna, Austria
+- Website: https://www.anyline.com/
+- Relevant: Computer vision, ML applications in industry
+
+### Vention
+- Description: Machine learning solutions for industrial applications
+- Location: Vienna, Austria
+- Website: https://vention.ai/
+- Relevant: ML/AI for industrial automation and manufacturing
+
+### Wavect GmbH
+- Description: AI-focused company developing machine learning solutions
+- Location: Vienna, Austria
+- Website: https://wavect.com/
+- Relevant: Applied AI research and ML applications
+
+### Cloudflight
+- Description: Software development company working on AI and data analytics platforms
+- Location: Vienna, Austria
+- Website: https://www.cloudflight.io/
+- Relevant: AI/ML integration in software development
+
+### Siili Solutions
+- Description: Specializes in AI solutions and machine learning services
+- Location: Vienna, Austria
+- Website: https://siili.com/
+- Relevant: AI development and ML consulting
+
+### Dotbite
+- Description: AI technology company focused on analytics and optimization
+- Location: Vienna, Austria
+- Website: https://www.dotbite.com/
+- Relevant: Data analytics and ML applications
+
+### BELICHBERG
+- Description: AI consulting and development company
+- Location: Vienna, Austria
+- Website: https://belichberg.com/
+- Relevant: AI development and consulting
+
+### Logik Labs
+- Description: Machine learning and AI solutions provider
+- Location: Vienna, Austria
+- Website: https://logik-labs.com/
+- Relevant: ML consulting and AI development
