@@ -105,9 +105,39 @@ This document lists free-to-attend local events, meetups, and networking opportu
 - Note: Specialized funding events for AI startups and investors
 - Tags: Local, Exact Match, Simply AI Related
 
+## Additional AI/ML Companies in Vienna
+
+### Tricentis GmbH
+- Description: Global leader in agentic quality engineering using AI for software testing automation
+- Location: Vienna, Austria
+- Focus: AI-powered software testing and quality engineering
+- Website: https://www.tricentis.com/
+- Tags: Local (Vienna), Exact Match, Simply AI Related
+
+### Emarsys (SAP Engagement Cloud)
+- Description: AI-infused solutions for personalized marketing across multiple channels
+- Location: Vienna, Austria
+- Focus: AI-powered omnichannel marketing automation
+- Tags: Local (Vienna), Exact Match, Simply AI Related
+
+### Adverity
+- Description: Marketing data intelligence company with AI-powered analytics
+- Location: Vienna, Austria
+- Focus: AI-powered marketing data intelligence
+- Website: https://www.adverity.com/
+- Tags: Local (Vienna), Exact Match, Simply AI Related
+
+### Anyline
+- Description: Award-winning leader in AI-powered data capture
+- Location: Vienna, Austria
+- Focus: AI-powered mobile data capture and OCR solutions
+- Website: https://anyline.com/
+- Tags: Local (Vienna), Exact Match, Simply AI Related
+
 ## Notes
 - Vienna has an active AI and ML community with numerous meetups and networking events.
 - Specific events cater to medical AI, computer vision, and sensor data applications.
 - Many events are organized to facilitate networking between professionals, startups, and investors.
 - Computer vision and medical AI meetups in Vienna have shown increasing interest.
 - Sensor fusion and data analytics meetups are emerging in Vienna and particularly relevant to the candidate's focus areas.
+- Vienna hosts several AI/ML companies with engineering positions, including Tricentis, Emarsys, Adverity, and Anyline.

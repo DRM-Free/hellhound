@@ -156,5 +156,4 @@ This document contains a directory of AI/ML companies in Vienna that are relevan
    - Location: Vienna, Austria
    - Focus: AI development and big data consulting
    - Description: Small AI development company launched in 2013, focusing on Artificial Intelligence and BI & big data consulting and systems integration.
-   - Website: https://clutch.co/profile/scigility
    - Tags: Local (Vienna), Simply AI Related
