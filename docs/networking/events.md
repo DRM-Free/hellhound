@@ -73,6 +73,18 @@ This document lists free-to-attend local events, meetups, and networking opportu
 - Location: Vienna, Austria
 - Note: Specialized discussions on computer vision technologies
 
+## Sensor Fusion & Data Analytics Events
+
+### Vienna Sensor Fusion Meetup
+- Description: Discussions on sensor fusion technologies and data analytics
+- Location: Vienna, Austria
+- Note: Networking event for professionals working with sensor data and fusion systems
+
+### Vienna Data Analytics Meetup
+- Description: Focus on data analytics and sensor data processing
+- Location: Vienna, Austria
+- Note: Discusses applications of data analytics in various industries
+
 ## Data Science Events
 
 ### Vienna Data Science Conference
@@ -87,8 +99,15 @@ This document lists free-to-attend local events, meetups, and networking opportu
 - Location: Vienna, Austria
 - Note: Meet investors and founders in the Vienna AI ecosystem
 
+### Vienna AI & Startup Funding Events
+- Description: Regular funding and investment events for AI startups
+- Location: Vienna, Austria
+- Note: Specialized funding events for AI startups and investors
+- Tags: Local, Exact Match, Simply AI Related
+
 ## Notes
 - Vienna has an active AI and ML community with numerous meetups and networking events.
 - Specific events cater to medical AI, computer vision, and sensor data applications.
 - Many events are organized to facilitate networking between professionals, startups, and investors.
 - Computer vision and medical AI meetups in Vienna have shown increasing interest.
+- Sensor fusion and data analytics meetups are emerging in Vienna and particularly relevant to the candidate's focus areas.

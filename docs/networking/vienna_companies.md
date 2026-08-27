@@ -216,8 +216,9 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 ### 37. CogvisAI
 - **Website**: https://www.cogvis.ai
 - **Relevant AI Domain**: Computer vision and sensor data for healthcare applications
-- **Funding Info**: Computer vision company focused on medical AI solutions
+- **Funding Info**: Computer vision company focused on medical AI solutions with $866K in funding over 5 rounds
 - **Active Jobs**: Not confirmed, but relevant to computer vision and sensor data analytics
+- **Description**: Specializes in 3D sensor technology for patient monitoring in healthcare facilities, combining computer vision with sensor fusion for medical applications. This aligns well with the candidate's expertise in sensor data processing and healthcare AI.
 
 ### 38. IB Lab ZOO
 - **Relevant AI Domain**: AI platform for healthcare diagnostics and physician support
@@ -253,22 +254,25 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Funding Info**: Privately held Vienna-based company, acquired by Topcon Healthcare in 2025
 - **Active Jobs**: Not confirmed, but AI-focused healthcare startup with established acquisition interest
 
-### 44. ELLIS Unit Vienna
-- **Relevant AI Domain**: AI research in medical imaging, diagnostics, and personalized medicine
-- **Funding Info**: Research unit at ISTA with EU funding for AI research
-- **Active Jobs**: Not confirmed, but research-focused unit
-
-### 45. Aithyra
-- **Relevant AI Domain**: Interdisciplinary research lab combining machine learning and medical imaging
-- **Funding Info**: Research lab at Medical University of Vienna
-- **Active Jobs**: Not confirmed, but research-focused lab
+### 44. IVISO
+- **Website**: https://iviso.ai
+- **Relevant AI Domain**: 3D computer vision, sensor fusion, real-time location data solutions
+- **Funding Info**: Vienna-based company with focus on computer vision and sensor data technologies
+- **Active Jobs**: Not confirmed, but developing sensor fusion solutions for autonomous navigation
+- **Description**: Specializes in 3D computer vision technologies and sensor fusion for providing real-time location data and insights for various applications including autonomous navigation and location-based services. Strong focus on robotics and navigation.
 
 ## Additional Resources
 
 - **Austrian AI Companies**: https://www.ai-landscape.at/ (Vienna AI ecosystem)
-- **Vienna AI Jobs**: https://www.tixeljobs.com/ai-jobs-vienna (AI jobs specifically in Vienna)
-- **Vienna Computer Vision Jobs**: https://www.linkedin.com/jobs/computer-vision-engineer-vienna-jobs-wien
-- **Vienna Machine Learning Jobs**: https://www.glassdoor.sg/Job/vienna-machine-learning-jobs-SRCH_IL.0,6_IM1118_KO7,23.htm
+
+## Sensor Fusion and Data Analytics Companies
+
+### Emotion3D
+- **Website**: https://emotion3d.ai
+- **Relevant AI Domain**: Sensor fusion for automotive AI applications, computer vision, 3D environment mapping
+- **Funding Info**: Raised $14.8M in funding over 3 rounds, acquired by Indie Semiconductor in a $20M deal
+- **Active Jobs**: Not confirmed, but developing ML algorithms for 3D environment mapping and cabin monitoring
+- **Description**: Vienna-based startup that develops software for in-cabin monitoring systems using advanced computer vision and sensor fusion for automotive applications. Strong match for sensor fusion expertise.
 
 ## Summary
 
@@ -281,3 +285,4 @@ Vienna has a growing AI ecosystem with companies focused on computer vision, hea
 6. Multiple additional AI/ML companies identified in Vienna include Contextflow, ImageBiopsy Lab, 4DMedical, Anyline, Vention, Wavect GmbH, Cloudflight, Siili Solutions, Dotbite, BELICHBERG, Logik Labs, Last Loop, Ljuhar, Saphenus Medical Technology, HMI, Medica, and Verve AI
 7. These companies cover various AI domains including computer vision, medical AI, sensor data analysis, and generative AI solutions
 8. New companies identified include Emotion3D, The MoonVision, IT Sentinel, XUND, Icometrix, and Medical University of Vienna
+9. Sensor fusion and data analytics companies like CogvisAI, Emotion3D, and IVISO are emerging with specific focus areas in computer vision, sensor data, and autonomous navigation

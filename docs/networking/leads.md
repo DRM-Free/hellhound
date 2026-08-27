@@ -432,6 +432,31 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.oracomputing.com/
 
+## Sensor Fusion & Data Analytics Companies
+
+### CogvisAI
+- **Position**: AI/Computer Vision Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: 3D sensor technology for care facilities, AI-powered patient monitoring
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Funding**: Raised $866K in funding over 5 rounds from 2 investors
+- **Note**: Develops 3D-sensors for patient monitoring in healthcare facilities
+
+### Emotion3D
+- **Position**: Computer Vision / Sensor Fusion Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Software for in-cabin monitoring systems, AI-based perception solutions
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Funding**: Raised $14.8M in funding, acquired by Indie Semiconductor in $20M deal
+- **Note**: Develops Human AI software for automotive industry applications
+
+### IVISO
+- **Position**: Computer Vision Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: 3D computer vision and AI applications, sensor fusion for autonomous navigation
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Note**: Focuses on providing real-time location data and insights
+
 ## Notes:
 - These companies are in Vienna and have direct machine learning engineering positions
 - Most companies offer roles ranging from internships to senior positions
