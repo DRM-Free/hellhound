@@ -186,13 +186,11 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Active Jobs**: Not confirmed, but developing ML algorithms for 3D environment mapping
 
 ### 32. The MoonVision
-- **Website**: https://www.moonvision.ai
 - **Relevant AI Domain**: Computer vision technology for AI applications
 - **Funding Info**: Top computer vision company in Austria with strong market presence
 - **Active Jobs**: Not confirmed, but highly regarded in Austrian computer vision space
 
 ### 33. IT Sentinel
-- **Website**: https://www.itsentinel.com
 - **Relevant AI Domain**: Computer vision and sensor data for security monitoring
 - **Funding Info**: Computer vision company with focus on sensor fusion applications
 - **Active Jobs**: Not confirmed, but relevant to computer vision domains

@@ -207,7 +207,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: Computer vision applications in AI technology
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://www.moonvision.ai
 - **Description**: Top computer vision company in Austria with strong market presence
 
 ### IT Sentinel
