@@ -480,6 +480,7 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Funding**: Raised $866K in funding over 5 rounds from 2 investors
 - **Note**: Develops 3D-sensors for patient monitoring in healthcare facilities
+- **Source**: https://www.cogvis.ai
 
 ### Emotion3D
 - **Position**: Computer Vision / Sensor Fusion Engineer
@@ -495,6 +496,23 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: 3D computer vision and AI applications, sensor fusion for autonomous navigation
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Note**: Focuses on providing real-time location data and insights
+- **Source**: https://www.iviso.at
+
+### Olive Robotics
+- **Position**: Computer Vision Engineer / Sensor Fusion Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Computer vision and sensor fusion for robotics applications
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Note**: Developing advanced sensor technologies for autonomous systems
+- **Source**: https://www.oliverobotics.com
+
+### DAQRI
+- **Position**: Computer Vision PhD Intern
+- **Location**: Vienna, Austria
+- **Relevance**: Computer vision and sensor fusion applications in augmented reality
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Note**: Advanced sensor technologies for industrial AR applications
+- **Source**: https://www.daqri.com
 
 ## Notes:
 - These companies are in Vienna and have direct machine learning engineering positions

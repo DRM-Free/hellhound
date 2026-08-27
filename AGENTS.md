@@ -178,7 +178,11 @@ behavioral — an agent that "just tests" something cannot go live by accident.
   default), **strict** (only KEEP) — instead of a hide-flagged toggle. Rank
   still uses the deterministic `focus`/`seniority` scoring from
   `config/user_prefs.json`; location exclusions stay deterministic.
-- Agent-done chime: the opencode plugin `.opencode/plugins/done-sound.js` plays `scripts/assets/done-chime.wav` (generated, ~70 KB) on `session.idle` so the user knows a turn finished.
+- Agent-done chime: **DISABLED 2026-08-28** (user request — the chime was
+  confusing while other agents ran overnight). The plugin
+  `.opencode/plugins/done-sound.js` (played `scripts/assets/done-chime.wav`,
+  ~70 KB, on `session.idle`) was renamed to `done-sound.js.disabled`.
+  Re-enable by renaming it back to `done-sound.js` + restarting opencode.
 - `src/curator.py` enriches scoring through a local, OpenAI-compatible LLM
   (same stack and model as willhaben-plus): `LLM_API_BASE_URL`
   (default `http://localhost:11434/v1`, Ollama or llama.cpp),

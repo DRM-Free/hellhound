@@ -81,8 +81,9 @@ and focus/seniority scoring (config `relevance` + `focus`) remain for ranking.
   (model, timestamp, input_sha) for model comparison; never delete lines.
 - Build provenance: fetcher heartbeat records git commit+branch; dashboard
   shows it; review site exposes `GET /api/version` + HTML build comment.
-- Agent-done chime: `.opencode/plugins/done-sound.js` plays a chime on
-  `session.idle` (needs opencode restart to load).
+- Agent-done chime: **DISABLED 2026-08-28** — plugin renamed to
+  `.opencode/plugins/done-sound.js.disabled` (played `scripts/assets/done-chime.wav`
+  on `session.idle`). Re-enable: rename back to `done-sound.js` + restart opencode.
 - 79 unit tests pass (`python3 -m unittest discover -s tests`).
 
 **Dead-ends / notes:**
