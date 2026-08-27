@@ -214,7 +214,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: Computer vision and sensor data for security monitoring
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://www.itsentinel.com
 - **Description**: Computer vision company with focus on sensor fusion applications
 
 ### XUND
