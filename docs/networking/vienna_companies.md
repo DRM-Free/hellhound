@@ -236,6 +236,29 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Funding Info**: Funded healthcare AI company with B2B software focus
 - **Active Jobs**: Not confirmed, but in the healthcare AI space
 
+### 41. CogvisAI
+- **Website**: https://www.cogvis.ai
+- **Relevant AI Domain**: Computer vision and sensor data for healthcare applications
+- **Funding Info**: Computer vision company focused on medical AI solutions with $866K in funding over 5 rounds
+- **Active Jobs**: Not confirmed, but relevant to computer vision and sensor data analytics
+- **Description**: Specializes in 3D sensor technology for patient monitoring in healthcare facilities, combining computer vision with sensor fusion for medical applications. This aligns well with the candidate's expertise in sensor data processing and healthcare AI.
+
+### 42. IB Lab ZOO
+- **Relevant AI Domain**: AI platform for healthcare diagnostics and physician support
+- **Funding Info**: AI startup for clinical decision support in healthcare
+- **Active Jobs**: Not confirmed, but working in healthcare AI space
+
+### 43. Ljuhar
+- **Relevant AI Domain**: AI for medical image analysis and diagnostics
+- **Funding Info**: Viennese startup with focus on AI-based radiology solutions
+- **Active Jobs**: Not confirmed, but relevant to medical imaging AI
+
+### 44. Flinn
+- **Website**: https://flinn.ai
+- **Relevant AI Domain**: AI-driven healthcare solutions and diagnostics
+- **Funding Info**: Funded healthcare AI company with B2B software focus
+- **Active Jobs**: Not confirmed, but in the healthcare AI space
+
 ### 41. vitrealab
 - **Website**: https://vitrealab.com
 - **Relevant AI Domain**: Augmented reality and AI in medical applications
