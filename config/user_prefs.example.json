@@ -1,4 +1,10 @@
 {
+  "candidate_profile": "Natural-language candidate brief in one string: who you are, your seniority, timeline, and tiered preferences (top tier = mission-critical domains; second tier = adjacent AI work; last tier = anything you are qualified for). Kept in plain language so agents and LLM prompts read it directly.",
+  "tiers": {
+    "1_top": "Top-tier work: the domains/roles that matter most (e.g. computer vision, sensors, medical imaging, startups, medtech).",
+    "2_second": "Second-tier work: adjacent roles the candidate still wants (e.g. any company hiring an AI engineer, big or small).",
+    "3_last": "Last-tier work: any job the candidate is qualified for, plus companies to track even without open offers."
+  },
   "target_roles": ["Machine Learning Engineer", "Signal Processing Engineer"],
   "skills": ["Machine Learning", "Signal Processing", "PyTorch", "Python"],
   "locations": {

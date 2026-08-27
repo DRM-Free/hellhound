@@ -4,6 +4,39 @@ Dated entries recording running state, what works, dead-ends, and next steps.
 Append a new entry when ending a session with work left in progress, and commit
 it with that work (see AGENTS.md "Execution Patterns").
 
+## 2026-08-27 — Preference model documented; safe-internet tooling for local agents
+
+- **`config/user_prefs.json` restructured for humans (structure untouched for the app):**
+  Added two top-level keys that the pipeline ignores (all consumers read via
+  `.get()` with defaults, so nothing breaks):
+  - `candidate_profile` — a single plain-language string: French ML engineer in
+    Vienna, fluent English / low German, ~3 yoe, 3-month timeline, prefers
+    agentic/AI-native environments, plus the three preference tiers verbatim.
+  - `tiers` — the three tiers as structured data:
+    - `1_top` — computer vision / sensor data / images / deep models used
+      directly in industry with real impact; startups and medtech also top tier.
+    - `2_second` — any company that embraced the AI trend and is hiring an AI
+      engineer, big or small.
+    - `3_last` — any job the candidate is qualified for (CS degree or known
+      languages, low seniority); plus companies with no open offers that might
+      need SW/AI engineers (track, don't score).
+  - All existing keys (`target_roles`, `skills`, `locations`, `relevance`,
+    `focus`, `scoring`, `thresholds`) kept byte-for-byte so deterministic
+    scoring and the LLM filter behave identically. The file was already slim
+    (v0.5.0); the "mess" was the absence of a plain-language profile.
+  - Verified: valid JSON, app-compatible, 79 tests pass; a vision/medtech
+    Vienna job scores 100 (high) vs 20 (low) for a generic backend remote job.
+  - `config/user_prefs.example.json` (tracked) mirrors the new keys with
+    placeholder text so the repo stays consistent; the real file stays
+    gitignored/private.
+- **Safe internet for local agents (feature #9, commit `09afa25`):** DDG search
+  bridge `scripts/tools/agent_search.py` (mock-by-default, `--live` gated),
+  `safe_install.py`, `audit_packages.py`, `opencode.json` permissions (deny
+  curl/wget/ssh/pip install/webfetch), model `ollama/qwen3-coder:30b-vram`
+  (VRAM-capped 33/49 layers, 10.85 GB, game-safe). Research on running the
+  DeepSeek harness with a local model: `~/workspace/coders/DSH_LOCAL_MODEL_NOTES.md`
+  (not tried yet; harness web_search does not serve local models).
+
 ## 2026-08-21 — Release: renamed to Hellhound, audited, published
 
 - **Renamed** "Job Curator" → **Hellhound** (dashboard title, systemd
