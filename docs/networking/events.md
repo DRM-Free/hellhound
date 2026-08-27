@@ -134,6 +134,32 @@ This document lists free-to-attend local events, meetups, and networking opportu
 - Website: https://anyline.com/
 - Tags: Local (Vienna), Exact Match, Simply AI Related
 
+## New Events Identified
+
+### Vienna AGI & LLM Meetup
+- Description: Focus on AGI and LLM research and development
+- Location: Vienna, Austria
+- Note: Specialized for AGI and LLM applications
+- Tags: Local, Exact Match, Simply AI Related
+
+### Vienna Deep Learning Meetup
+- Description: Specialized in deep learning techniques and applications
+- Location: Vienna, Austria
+- Note: For professionals working specifically in deep learning
+- Tags: Local, Exact Match, Simply AI Related
+
+### Vienna AI Research & Academia Events
+- Description: Events connecting AI researchers and academia with industry
+- Location: Vienna, Austria
+- Note: Bridging the gap between research and industry applications
+- Tags: Local, Exact Match, Simply AI Related
+
+### Vienna AI Ethics & Responsible AI Meetup
+- Description: Focus on ethical considerations in AI development
+- Location: Vienna, Austria
+- Note: Discussions on responsible AI implementation
+- Tags: Local, Exact Match, Simply AI Related
+
 ## Notes
 - Vienna has an active AI and ML community with numerous meetups and networking events.
 - Specific events cater to medical AI, computer vision, and sensor data applications.
@@ -141,3 +167,5 @@ This document lists free-to-attend local events, meetups, and networking opportu
 - Computer vision and medical AI meetups in Vienna have shown increasing interest.
 - Sensor fusion and data analytics meetups are emerging in Vienna and particularly relevant to the candidate's focus areas.
 - Vienna hosts several AI/ML companies with engineering positions, including Tricentis, Emarsys, Adverity, and Anyline.
+- New events have been identified that specifically target AGI, LLM, and responsible AI applications.
+- There's growing interest in specialized AI areas like deep learning and AI ethics in Vienna.
