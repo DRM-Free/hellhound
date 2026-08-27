@@ -151,6 +151,30 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.meetup.com/Vienna-AI-Data-Science-Community
 
+### contextflow
+- **Position**: Machine Learning Engineer / AI Developer
+- **Location**: Vienna, Austria
+- **Relevance**: Medical AI applications in lung disease diagnostics
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://contextflow.ai
+- **Description**: Vienna-based medical imaging AI company specializing in lung disease diagnostics (acquired by 4DMedical)
+
+### ImageBiopsy Lab
+- **Position**: AI Engineer / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI-powered solutions for medical image analysis
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://imagebiopsy-lab.com
+- **Description**: Using AI for improved medical diagnostics and analysis
+
+### 4DMedical
+- **Position**: Remote AI Engineer / Medical AI Specialist
+- **Location**: Remote (Austria-based, but with remote work options)
+- **Relevance**: Medical AI applications, acquired contextflow for strategic expansion
+- **Tags**: Remote, Exact Match, Simply AI Related
+- **Source**: https://4dmedical.com
+- **Description**: Australian medtech company that acquired Vienna-based AI startup for $11.5 million
+
 ## Remote Tier 1 Companies
 
 ### Remote AI/ML Jobs in Europe

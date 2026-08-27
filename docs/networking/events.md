@@ -35,6 +35,20 @@ This document lists free-to-attend local events, meetups, and networking opportu
 - Note: Specialized for medical AI applications
 - Tags: Local, Exact Match, Simply AI Related
 
+### Vienna Medical Imaging AI Meetup
+- Description: Focused on AI applications in medical imaging
+- Location: Vienna, Austria
+- Website: https://www.meetup.com/Vienna-Medical-Imaging-AI-Meetup
+- Note: Specialized for medical imaging AI applications
+- Tags: Local, Exact Match, Simply AI Related
+
+### Vienna Healthcare AI Meetup
+- Description: Focus on AI in healthcare applications
+- Location: Vienna, Austria
+- Website: https://www.meetup.com/Vienna-Healthcare-AI-Meetup
+- Note: Specialized for healthcare AI applications
+- Tags: Local, Exact Match, Simply AI Related
+
 ## Software Engineering Events
 
 ### Vienna Software Engineering Meetup

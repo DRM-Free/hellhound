@@ -142,6 +142,26 @@ Vienna has a strong AI startup ecosystem, with over 65% of all AI startups in Au
 - Website: https://www.ait.ac.at/en/research-topics/ai-machine-learning
 - Relevant: Applied AI research
 
+## Medical AI Companies
+
+### contextflow
+- Description: Vienna-based medical imaging AI company specializing in lung disease diagnostics (acquired by 4DMedical)
+- Location: Vienna, Austria
+- Website: https://contextflow.ai
+- Relevant: Medical AI applications in radiology and lung disease diagnostics
+
+### ImageBiopsy Lab
+- Description: Vienna-based AI company using AI for medical image analysis
+- Location: Vienna, Austria
+- Website: https://imagebiopsy-lab.com
+- Relevant: AI-powered solutions for medical imaging and diagnostics
+
+### 4DMedical
+- Description: Australian medtech company that acquired contextflow for $11.5 million
+- Location: Australia 
+- Website: https://4dmedical.com
+- Relevant: Medical AI applications, acquired by larger company for strategic expansion
+
 ## Startup Ecosystem
 
 ### AI Factory Austria (AI:AT)
