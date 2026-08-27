@@ -63,3 +63,4 @@ Phase 7 complete - comprehensive research of local Viennese AI/ML companies, rem
 - Researched recently acquired or funded Vienna AI startups (newsrooms.ai, Emmi AI, Trending Topics)
 - Discovered additional computer vision, sensor data, and medical imaging companies in Vienna (Emotion3D, The MoonVision, IT Sentinel, XUND, Icometrix, Medical University of Vienna)
 - Added new companies from Vienna's AI ecosystem to vienna_companies.md and leads.md
+- Expanded research on funding patterns and acquisition activity in Vienna AI startups
