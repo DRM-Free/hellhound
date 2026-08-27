@@ -5,7 +5,6 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 ## Companies Identified
 
 ### 1. EnliteAI
-- **Website**: https://ensun.io/search/healthcare-ai/austria
 - **Relevant AI Domain**: Healthcare AI with computer vision solutions
 - **Funding Info**: Not specifically mentioned
 - **Active Jobs**: Not confirmed, but positions exist in healthcare AI
@@ -17,7 +16,6 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Active Jobs**: Not confirmed but startup with AI engineering focus
 
 ### 3. Snap Inc. (Snap Labs)
-- **Website**: https://careers.snap.com/job
 - **Relevant AI Domain**: Computer vision engineer role for AR
 - **Funding Info**: Technology company with significant funding
 - **Active Jobs**: Yes - Computer Vision Engineer at Snap Labs in Vienna
@@ -83,7 +81,6 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Active Jobs**: Not confirmed (but relevant to computer vision focus)
 
 ### 14. Vention
-- **Website**: https://vention.ai/
 - **Relevant AI Domain**: AI-powered industrial automation and sensor data processing
 - **Funding Info**: Industrial AI company with significant funding
 - **Active Jobs**: Not confirmed (but large AI enterprise focus)
@@ -131,7 +128,6 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Active Jobs**: Not confirmed (but relevant to medical AI startups in Vienna)
 
 ### 22. Ljuhar
-- **Website**: https://www.ljuhar.com/
 - **Relevant AI Domain**: AI in medical diagnostics (AI-powered healthcare)
 - **Funding Info**: Medical technology startup with AI focus
 - **Active Jobs**: Not confirmed (but relevant to medical AI in Vienna)
@@ -149,7 +145,6 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Active Jobs**: Not confirmed (but relevant to medical AI in Vienna)
 
 ### 25. Medica
-- **Website**: https://www.medica.at/
 - **Relevant AI Domain**: Medical AI for healthcare applications
 - **Funding Info**: Healthcare technology company with AI focus
 - **Active Jobs**: Not confirmed (but relevant to medical AI startups)
