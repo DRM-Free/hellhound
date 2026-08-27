@@ -285,6 +285,92 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Source**: Reddit, Turing, Twilio, and emerging mobility firms (also via MeetFrank/LinkedIn search)
 - **Description**: Tech companies with competitive remote salary ranges and deep ML expertise
 
+## Local (Vienna) Tier 1 Companies
+
+### Anyline
+- **Position**: Computer Vision Engineer / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Computer vision and AI applications in industry
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.anyline.com/
+
+### Vention
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: ML solutions for industrial applications
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://vention.ai/
+
+### Wavect GmbH
+- **Position**: AI Engineer / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Applied AI research and ML solutions
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://wavect.com/
+
+### Cloudflight
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI/ML integration in software development platforms
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.cloudflight.io/
+
+### Siili Solutions
+- **Position**: Machine Learning Engineer / AI Developer
+- **Location**: Vienna, Austria
+- **Relevance**: AI solutions and machine learning services
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://siili.com/
+
+### Dotbite
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Data analytics and ML applications
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.dotbite.com/
+
+### BELICHBERG
+- **Position**: Machine Learning Engineer / AI Consultant
+- **Location**: Vienna, Austria
+- **Relevance**: AI development and consulting
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://belichberg.com/
+
+### Logik Labs
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: ML consulting and AI development
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://logik-labs.com/
+
+### MMLab
+- **Position**: Computer Vision Engineer / Research Scientist
+- **Location**: Vienna, Austria
+- **Relevance**: Applied computer vision and deep learning research
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://mmlab.ac.at/
+
+### KIWI.ai
+- **Position**: AI Engineer / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Enterprise software solutions with AI focus
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://kiwi.ai
+
+### OpenLabs
+- **Position**: Machine Learning Engineer / AI Consultant
+- **Location**: Vienna, Austria
+- **Relevance**: AI consulting and software development
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://openlabs.ai
+
+### H2O.ai
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Enterprise machine learning platform
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.h2o.ai
+
 ## Notes:
 - These companies are in Vienna and have direct machine learning engineering positions
 - Most companies offer roles ranging from internships to senior positions
