@@ -79,6 +79,67 @@ def format_response(results: list[dict[str, Any]], query: str) -> dict[str, Any]
     return {"response": summary, "results": results}
 
 
+# Soft-404 markers: pages that return HTTP 200 but do not actually exist
+# (Meetup returns "Group not found" with status 200, etc.). A hit on any
+# marker in the page TITLE means the URL must NOT be treated as verified.
+# Body-only markers are weaker (footers/JS mention "not found" innocently),
+# so the bare `404`/`not found` markers are title-only.
+_TITLE_404_MARKERS = [
+    "group not found",
+    "page not found",
+    "does not exist",
+    "doesn't exist",
+    "not found",
+    "no longer available",
+    "has been removed",
+    "404",
+]
+
+
+def verify_url(url: str, timeout: float = 15.0) -> dict[str, Any]:
+    """Verify a URL actually resolves to real content (soft-404 aware).
+
+    Follows redirects, fetches a bounded amount of HTML, and reports the
+    final status, title, and whether any soft-404 marker appeared. Used by
+    the agent to check links before recording them as leads/events.
+    """
+    import urllib.request
+
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (hellhound-agent-link-check)"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            final_url = resp.geturl()
+            status = getattr(resp, "status", 200)
+            # Bounded read (first 64 KiB) so heavy pages don't stall us.
+            body = resp.read(65536).decode("utf-8", errors="replace").lower()
+    except Exception as exc:
+        return {"url": url, "status": 0, "ok": False, "error": str(exc)[:200]}
+
+    title = ""
+    t_match = __import__("re").search(r"<title[^>]*>(.*?)</title>", body, __import__("re").S | __import__("re").I)
+    if t_match:
+        title = t_match.group(1).strip()[:160]
+        title_lower = title.lower()
+    else:
+        title_lower = ""
+
+    # Title markers are the reliable soft-404 signal; body markers are only
+    # reported (never alone decisive) to avoid filename/hash false positives.
+    hits = [m for m in _TITLE_404_MARKERS if m in title_lower]
+    ok = status == 200 and not hits
+    return {
+        "url": url,
+        "final_url": final_url,
+        "status": status,
+        "title": title,
+        "soft404": hits[:5],
+        "ok": ok,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="DuckDuckGo search bridge for the local agent (safe internet)"
@@ -95,6 +156,11 @@ def main() -> None:
         "--live", action="store_true",
         help="Make real DDG network calls. WITHOUT this, searches are a NO-OP.",
     )
+    parser.add_argument(
+        "--verify-url", type=str, default="",
+        help="Instead of searching, verify this URL resolves to real content "
+             "(soft-404 aware). Requires --live.",
+    )
     args = parser.parse_args()
 
     if not args.live:
@@ -106,6 +172,11 @@ def main() -> None:
             "results": [],
             "mock": True,
         }, indent=2))
+        return
+
+    if args.verify_url:
+        print(json.dumps(verify_url(args.verify_url), indent=2))
+        time.sleep(args.delay)
         return
 
     results = search(args.message, max_results=args.max_results)
