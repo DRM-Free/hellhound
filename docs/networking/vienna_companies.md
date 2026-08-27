@@ -7,7 +7,6 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### Gradient Zero
 - Description: Machine learning solutions across industries
 - Location: Vienna, Austria
-- Website: https://gradientzero.ai
 - Relevant: Direct ML/AI work with real industry impact
 
 ### craftworks.ai
@@ -25,13 +24,11 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### marbl
 - Description: Vienna-based algorithmic energy company working with Deep Learning and Machine Learning
 - Location: Vienna, Austria
-- Website: https://marbl.com
 - Relevant: Deep learning in energy market domain
 
 ### Aithyra
 - Description: Based in Vienna with startup mindset and open-science culture
 - Location: Vienna, Austria
-- Website: https://aithyra.com
 - Relevant: AI development focused
 
 ### contextflow
@@ -49,7 +46,6 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### The Vienna AI Company
 - Description: Developing AI system Lisa for automotive industry
 - Location: Vienna, Austria
-- Website: https://theviennai.company
 - Relevant: Automotive AI applications
 
 ### fonio.ai
@@ -75,7 +71,6 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### Vienna Data Science Group
 - Description: Nonprofit community for data science events
 - Location: Vienna, Austria
-- Website: https://viennadata.co
 - Relevant: Community-focused data science network
 
 ## Data Science Consulting
@@ -103,7 +98,6 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### ImageBiopsy Lab
 - Description: Vienna-based AI company using AI for medical image analysis
 - Location: Vienna, Austria
-- Website: https://imagebiopsy-lab.com
 - Relevant: AI-powered solutions for medical imaging and diagnostics
 
 ### 4DMedical
@@ -127,7 +121,6 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### Vention
 - Description: Machine learning solutions for industrial applications
 - Location: Vienna, Austria
-- Website: https://vention.ai/
 - Relevant: ML/AI for industrial automation and manufacturing
 
 ### Wavect GmbH
@@ -169,7 +162,6 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### MMLab
 - Description: Computer vision and deep learning research lab at TU Wien
 - Location: Vienna, Austria
-- Website: https://mmlab.ac.at/
 - Relevant: Applied computer vision and deep learning research
 
 ### KIWI.ai
@@ -199,7 +191,6 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### Piur Imaging GmbH
 - Description: Specializes in AI algorithms for thyroid imaging and 3D ultrasound analysis
 - Location: Vienna, Austria
-- Website: https://www.crunchbase.com/organization/piur-imaging
 - Relevant: Medical imaging AI applications, computer vision for diagnostics
 
 ### Ora Computing
@@ -211,7 +202,6 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### Gradient Zero
 - Description: Machine learning solutions across industries
 - Location: Vienna, Austria
-- Website: https://gradientzero.ai
 - Relevant: Direct ML/AI work with real industry impact
 
 ### craftworks.ai
@@ -229,13 +219,11 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### marbl
 - Description: Vienna-based algorithmic energy company working with Deep Learning and Machine Learning
 - Location: Vienna, Austria
-- Website: https://marbl.com
 - Relevant: Deep learning in energy market domain
 
 ### Aithyra
 - Description: Based in Vienna with startup mindset and open-science culture
 - Location: Vienna, Austria
-- Website: https://aithyra.com
 - Relevant: AI development focused
 
 ### Knexus
@@ -247,7 +235,6 @@ This document lists companies in Vienna working in machine learning, artificial 
 ### The Vienna AI Company
 - Description: Developing AI system Lisa for automotive industry
 - Location: Vienna, Austria
-- Website: https://theviennai.company
 - Relevant: Automotive AI applications
 
 ### fonio.ai

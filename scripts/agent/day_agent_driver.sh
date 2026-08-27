@@ -16,7 +16,7 @@
 set -u
 
 cd "$(dirname "$0")/../.."          # staging repo root
-MODEL="ollama/qwen3-coder:30b-agent"
+MODEL="${MODEL:-ollama/qwen3-coder:30b-agent}"
 MISSION="docs/agent-mission.md"
 SENTINEL="docs/networking/DONE"
 DRIVER_LOG="logs/driver.log"
@@ -49,6 +49,13 @@ while true; do
     --file "$MISSION" >> "$RUN_LOG" 2>&1
   rc=$?
   log "cycle ${cycle} end rc=${rc}"
+
+  # STRUCTURAL ANTI-HALLUCINATION: strip dead links from deliverables after
+  # every cycle, independent of the agent's judgment. The agent has proven
+  # it will fabricate URLs even when told not to; this cannot be left to
+  # behavior. --check-only run is logged, then the strip run fixes files.
+  python3 scripts/agent/audit_links.py --check-only >> "$DRIVER_LOG" 2>&1 || true
+  python3 scripts/agent/audit_links.py >> "$DRIVER_LOG" 2>&1 || true
 
   # Safety commit of everything the agent persisted this cycle.
   git add -A >/dev/null 2>&1

@@ -9,7 +9,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: Direct ML/AI work with real industry impact
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://gradientzero.ai
 
 ### craftworks.ai
 - **Position**: Machine Learning Engineer
@@ -30,14 +29,12 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: Deep learning in energy market domain
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://marbl.com
 
 ### Aithyra
 - **Position**: Machine Learning Engineer
 - **Location**: Vienna, Austria
 - **Relevance**: AI development focused
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://aithyra.com
 
 ### contextflow
 - **Position**: Machine Learning Engineer
@@ -59,7 +56,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: Automotive AI applications
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://theviennai.company
 
 ### fonio.ai
 - **Position**: Machine Learning Engineer
@@ -108,7 +104,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: Senior AI role with deep ML expertise
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://careers.ibm.com/en_US/careers/JobDetail/Senior-AI-Engineer-f-m-x/112546
 
 ### SBA Research
 - **Position**: Research Internship in Machine Learning
@@ -145,7 +140,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: AI algorithms for thyroid imaging and 3D ultrasound analysis
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://www.crunchbase.com/organization/piur-imaging
 - **Description**: Specializes in AI algorithms for thyroid imaging and 3D ultrasound analysis
 
 ### Vienna AI & Data Science Community
@@ -153,7 +147,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: Regular community events and networking for AI professionals
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://www.meetup.com/Vienna-AI-Data-Science-Community
 
 ### contextflow
 - **Position**: Machine Learning Engineer / AI Developer
@@ -168,7 +161,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: AI-powered solutions for medical image analysis
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://imagebiopsy-lab.com
 - **Description**: Using AI for improved medical diagnostics and analysis
 
 ### 4DMedical
@@ -186,7 +178,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Remote within EU
 - **Relevance**: EU remote opportunities for French ML engineer based in Vienna
 - **Tags**: Remote, Exact Match, Simply AI Related
-- **Source**: https://remotelyaijobs.com/, https://www.remoterocketship.com/country/europe/jobs/machine-learning-engineer/, https://underprompt.com/jobs/location/remote/europe
 - **Description**: Platforms offering curated remote AI and ML engineer positions across EU countries
 
 ### Companies Hiring Remote ML Engineers
@@ -219,7 +210,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: ML solutions for industrial applications
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://vention.ai/
 
 ### Wavect GmbH
 - **Position**: AI Engineer / Machine Learning Engineer
@@ -268,7 +258,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: Applied computer vision and deep learning research
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://mmlab.ac.at/
 
 ### KIWI.ai
 - **Position**: AI Engineer / Machine Learning Engineer
@@ -303,7 +292,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: AI algorithms for thyroid imaging and 3D ultrasound analysis
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://www.crunchbase.com/organization/piur-imaging
 
 ### Ora Computing
 - **Position**: Applied Research Scientist / Machine Learning Engineer
