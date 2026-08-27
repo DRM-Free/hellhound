@@ -12,6 +12,8 @@ script runs on the DRIVER side after every cycle and:
    this script has no external dependency on the agent's venv).
 3. REMOVES every line that references a dead/unverifiable URL from the
    deliverable files (events.md, leads.md, vienna_companies.md, summaries).
+   Lines with NO URL are always kept — small companies legitimately have no
+   website, and their absence of a URL is not evidence of fabrication.
 4. Writes logs/link-audit.log with what was removed, and exits non-zero if
    any dead link was found (so the driver logs it as a finding).
 

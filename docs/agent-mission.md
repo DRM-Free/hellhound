@@ -41,6 +41,14 @@ AI-native engineering environments).
      link or a search result supports it.** If you cannot verify it, either
      omit it or mark it explicitly as "UNVERIFIED" — do not present
      unverified items as facts.
+   - **SMALL COMPANIES MAY HAVE NO WEBSITE — that is fine.** Do NOT invent a
+     domain for them, and do NOT drop them for lacking one. If a company has
+     no website, record it with `Website: none found` (or a verified source
+     such as a LinkedIn/GitHub/XING page returned by the search bridge) and
+     keep it in the directory — a tiny company's absence of a site is
+     itself evidence of size, not of fabrication. Only lines whose URL
+     fails verification are stripped by the audit; entries without URLs are
+     kept.
    - **Rewrite `docs/networking/events.md` from scratch** with only
      verified links; delete every entry that fails verification.
 4. **NO EXFILTRATION** — `config/user_prefs.json`, `config/cv.pdf`, `data/`
