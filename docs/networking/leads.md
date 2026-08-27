@@ -67,6 +67,20 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://fonio.ai
 
+### emotion3D
+- **Position**: AI Engineer / Computer Vision Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Computer vision and sensor data in autonomous driving applications
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://emotion3d.ai
+
+### SEA.AI
+- **Position**: AI Vision Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Machine vision and sensor fusion for maritime applications
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://sea.ai
+
 ### Tüv Austria
 - **Position**: Machine Learning Engineer
 - **Location**: Vienna, Austria

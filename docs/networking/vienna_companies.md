@@ -58,6 +58,18 @@ This document lists companies in Vienna working in machine learning, artificial 
 - Website: https://fonio.ai
 - Relevant: Conversational AI and call processing
 
+### emotion3D
+- Description: Vienna-based company specializing in automotive computer vision and machine learning
+- Location: Vienna, Austria
+- Website: https://emotion3d.ai
+- Relevant: Computer vision and ML for autonomous driving
+
+### SEA.AI
+- Description: Maritime technology company with AI-based machine vision systems
+- Location: Vienna, Austria
+- Website: https://sea.ai
+- Relevant: Machine vision, sensor fusion, and AI for maritime safety
+
 ## Community/Nonprofit
 
 ### Vienna Data Science Group
