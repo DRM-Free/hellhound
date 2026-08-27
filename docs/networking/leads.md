@@ -200,7 +200,46 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: Computer vision and sensor data for automotive applications
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://emotion3d.ai
-- **Description**: Vienna-based startup with $1.5M funding for camera-based cabin monitoring solutions. Raised a total of $14.8M over 2 funding rounds.
+- **Funding**: Raised $14.8M in funding over 3 rounds, acquired by Indie Semiconductor in a $20M deal
+- **Description**: Vienna-based startup with $1.5M funding for camera-based cabin monitoring solutions. Raised a total of $14.8M over 2 funding rounds. Develops software for in-cabin monitoring systems using advanced computer vision and sensor fusion for automotive applications.
+
+### The MoonVision
+- **Position**: Machine Learning Engineer / Computer Vision Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Computer vision applications in AI technology
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Description**: Top computer vision company in Austria with strong market presence
+
+### IT Sentinel
+- **Position**: Computer Vision Engineer / Sensor Data Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Computer vision and sensor data for security monitoring
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Description**: Computer vision company with focus on sensor fusion applications
+
+### XUND
+- **Position**: AI Engineer / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI-powered medical decision support
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.xund.ai
+- **Description**: Emerged as influential Viennese health-tech company with AI medical decision support
+
+### Icometrix
+- **Position**: AI Engineer / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI for medical imaging analysis
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.icometrix.com
+- **Description**: Healthcare technology company with medical imaging AI focus
+
+### Medical University of Vienna
+- **Position**: AI Research Scientist / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Academic research in medical imaging AI
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.meduniwien.ac.at
+- **Description**: Academic institution with computational imaging research lab
 
 ### Remote Opportunities in EU Countries
 - **Position**: Machine Learning Engineer / Computer Vision Engineer / AI Researcher

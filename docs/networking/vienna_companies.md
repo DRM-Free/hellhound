@@ -274,6 +274,34 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Active Jobs**: Not confirmed, but developing ML algorithms for 3D environment mapping and cabin monitoring
 - **Description**: Vienna-based startup that develops software for in-cabin monitoring systems using advanced computer vision and sensor fusion for automotive applications. Strong match for sensor fusion expertise.
 
+### The MoonVision
+- **Relevant AI Domain**: Computer vision technology for AI applications
+- **Funding Info**: Top computer vision company in Austria with strong market presence
+- **Active Jobs**: Not confirmed, but highly regarded in Austrian computer vision space
+
+### IT Sentinel
+- **Relevant AI Domain**: Computer vision and sensor data for security monitoring
+- **Funding Info**: Computer vision company with focus on sensor fusion applications
+- **Active Jobs**: Not confirmed, but relevant to computer vision domains
+
+### XUND
+- **Website**: https://www.xund.ai
+- **Relevant AI Domain**: Digital health startup using AI for healthcare insights
+- **Funding Info**: Emerged as influential Viennese health-tech company with AI medical decision support
+- **Active Jobs**: Not confirmed, but in healthcare AI space
+
+### Icometrix
+- **Website**: https://www.icometrix.com
+- **Relevant AI Domain**: AI for medical imaging analysis on AWS
+- **Funding Info**: Healthcare technology company with medical imaging AI focus
+- **Active Jobs**: Not confirmed, but specialized in medical imaging AI
+
+### Medical University of Vienna
+- **Website**: https://www.meduniwien.ac.at
+- **Relevant AI Domain**: Medical imaging research and AI applications
+- **Funding Info**: Academic institution with computational imaging research lab
+- **Active Jobs**: Not confirmed (but research roles available)
+
 ## Summary
 
 Vienna has a growing AI ecosystem with companies focused on computer vision, healthcare AI, and technology startups. Based on the search results:
