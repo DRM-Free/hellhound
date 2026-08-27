@@ -48,6 +48,17 @@ This document lists free-to-attend local events, meetups, and networking opportu
 - Note: Specialized for AI in lung cancer detection and radiology
 - Tags: Local, Exact Match, Simply AI Related
 
+### Vienna AI Funding Meetup
+- Description: Networking events for AI startups and investors
+- Location: Vienna, Austria
+- Note: Meet investors and founders in the Vienna AI ecosystem
+
+### Vienna AI & Startup Funding Events
+- Description: Regular funding and investment events for AI startups
+- Location: Vienna, Austria
+- Note: Specialized funding events for AI startups and investors
+- Tags: Local, Exact Match, Simply AI Related
+
 ## Software Engineering Events
 
 ### Vienna Software Engineering Meetup

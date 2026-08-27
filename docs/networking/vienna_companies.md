@@ -199,6 +199,22 @@ This document lists companies in Vienna working in machine learning, artificial 
 - Website: https://www.oracomputing.com/
 - Relevant: Model compression, optimization for AI models, edge computing for AI
 
+### Last Loop
+- Description: AI automation startup helping SMEs with autonomous AI agents
+- Location: Vienna, Austria
+- Website: https://lastloop.ai
+- Relevant: AI automation for business processes
+
+### Ljuhar
+- Description: Vienna-based AI startup focusing on medical imaging
+- Location: Vienna, Austria
+- Relevant: Medical imaging AI applications
+
+### Saphenus Medical Technology
+- Description: Medical technology company developing AI applications
+- Location: Vienna, Austria
+- Relevant: AI in medical technology applications
+
 ### Gradient Zero
 - Description: Machine learning solutions across industries
 - Location: Vienna, Austria
