@@ -25,13 +25,30 @@ AI-native engineering environments).
    `.venv/bin/python scripts/tools/agent_search.py -m "query" --live`
    (DDG search bridge; JSON out; mock-by-default; politeness delay).
    `curl`/`wget`/`requests`/`webfetch` are denied. Never put private data
-   in a query — DDG queries are public.
+   in a query — DDG queries are public. Helper scripts you write must call
+   the search bridge the same way, never raw HTTP.
 3. **NO EXFILTRATION** — `config/user_prefs.json`, `config/cv.pdf`, `data/`
    are private/gitignored; never commit, log, or print them.
 4. **IRREVERSIBLE ACTIONS need human approval** — spending, deleting,
    force-pushing, `rm -rf`: state WHAT/WHY/impact, then wait.
-5. **COMMIT REGULARLY** — commit hourly on the `staging` branch. Never lose
-   work. Never commit `output/`, `logs/`, `data/`, or private config.
+5. **COMMIT REGULARLY** — commit on the `staging` branch as you go. Never
+   lose work. Never commit `output/`, `logs/`, `data/`, or private config.
+
+## RESTART DISCIPLINE (you will be restarted many times)
+
+You run in bounded sessions with fresh context — the driver restarts you
+whenever a cycle ends. Your files are your ONLY memory across restarts:
+
+- **Start of every cycle:** read `docs/networking/checkpoint.md` FIRST
+  (create it if missing: plan + current state), plus the deliverable files.
+- **During the cycle:** persist findings to files immediately; never rely on
+  context to remember anything.
+- **End of every cycle:** update `docs/networking/checkpoint.md` with exact
+  resume state (what is done, what is next, open questions, which files
+  changed) and commit. A fresh session must be able to continue seamlessly
+  from that file alone.
+- **Completion:** when the full day's deliverables are done, write
+  `docs/networking/DONE` (any content) to stop the driver loop.
 
 ## CANDIDATE PROFILE (source of truth: config/user_prefs.json)
 
