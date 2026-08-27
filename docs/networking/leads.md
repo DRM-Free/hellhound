@@ -1,9 +1,124 @@
-# Job Leads
+# Job Leads for Machine Learning Engineers in Vienna
 
-This document contains tagged, prioritized job leads identified during the investigation.
+This document tags and prioritizes job leads for French Machine Learning Engineers in Vienna, Austria with focus on computer vision, sensor data, and medical imaging.
 
-## Leads
+## Local (Vienna) Tier 1 Companies
 
-| Company | Role | Location | Tags | Priority | Notes |
-|---------|------|----------|------|----------|-------|
-|         |      |          |      |          |       |
+### Gradient Zero
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Direct ML/AI work with real industry impact
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://gradientzero.ai
+
+### craftworks.ai
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: ML/AI engineering focused
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://craftworks.ai
+
+### paiqo
+- **Position**: AI Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Data-driven AI solutions
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://paiqo.com
+
+### marbl
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Deep learning in energy market domain
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://marbl.com
+
+### Aithyra
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI development focused
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://aithyra.com
+
+### contextflow
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Medical AI applications
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://contextflow.ai
+
+### Knexus
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: AI/ML data science focus
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://knexus.ai
+
+### The Vienna AI Company
+- **Position**: AI Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Automotive AI applications
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://theviennai.company
+
+### fonio.ai
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Conversational AI and call processing
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://fonio.ai
+
+### Tüv Austria
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Direct engineering position with ML focus
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.glassdoor.com/Job/austria-machine-learning-engineer-jobs-SRCH_IL.0,7_IN18_KO8,33.htm
+
+### Fabasoft
+- **Position**: AI Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Dedicated AI engineer role
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.karriere.at/jobs/machine-learning-engineer/wien
+
+### SmartStream Technologies
+- **Position**: Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Direct ML engineer position
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.glassdoor.com/Job/austria-machine-learning-engineer-jobs-SRCH_IL.0,7_IN18_KO8,33.htm
+
+### IBM
+- **Position**: Senior AI Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Senior AI role with deep ML expertise
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://careers.ibm.com/en_US/careers/JobDetail/Senior-AI-Engineer-f-m-x/112546
+
+### SBA Research
+- **Position**: Research Internship in Machine Learning
+- **Location**: Vienna, Austria
+- **Relevance**: Internship opportunity in ML research
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.glassdoor.com/Job/austria-machine-learning-jobs-SRCH_IL.0,7_IN18_KO8,24.htm
+
+### Dedrone
+- **Position**: Machine Learning Internship
+- **Location**: Vienna, Austria
+- **Relevance**: AI internship opportunity
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.linkedin.com/jobs/machine-learning-internships-jobs-vienna-va
+
+### ADmiral Technologies
+- **Position**: Data Scientist
+- **Location**: Vienna, Austria
+- **Relevance**: Data science role with ML focus
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.karriere.at/jobs/data-scientist/wien
+
+## Notes:
+- These companies are in Vienna and have direct machine learning engineering positions
+- Most companies offer roles ranging from internships to senior positions
+- Categories include AI engineering, ML engineering, and data science roles
+- Many positions are in the areas of deep learning, computer vision, sensor data, and medical imaging
+- All listed positions are in English-speaking environments
