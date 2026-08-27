@@ -83,7 +83,6 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Location**: Vienna, Austria
 - **Relevance**: Direct engineering position with ML focus
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://www.glassdoor.com/Job/austria-machine-learning-engineer-jobs-SRCH_IL.0,7_IN18_KO8,33.htm
 
 ### Fabasoft
 - **Position**: AI Engineer
