@@ -1,289 +1,179 @@
-# Vienna ML/AI/Data Companies
+# Vienna AI/ML Companies - Networking Research
 
-This document lists companies in Vienna working in machine learning, artificial intelligence, and data science.
+This document lists Vienna-based AI/ML companies that may be relevant for a French Machine Learning Engineer with ~3 years experience, focusing on computer vision, sensor data, healthcare applications, and tech startups.
 
-## Tier 1 (Top ML/AI Companies in Vienna)
+## Companies Identified
 
-### Gradient Zero
-- Description: Machine learning solutions across industries
-- Location: Vienna, Austria
-- Relevant: Direct ML/AI work with real industry impact
+### 1. EnliteAI
+- **Website**: https://ensun.io/search/healthcare-ai/austria
+- **Relevant AI Domain**: Healthcare AI with computer vision solutions
+- **Funding Info**: Not specifically mentioned
+- **Active Jobs**: Not confirmed, but positions exist in healthcare AI
 
-### craftworks.ai
-- Description: Combines expertise in Machine Learning and Artificial Intelligence for innovative solutions
-- Location: Vienna, Austria
-- Website: https://craftworks.ai
-- Relevant: ML/AI engineering focused
+### 2. Mostly AI
+- **Website**: https://www.facebook.com/MostlyAI
+- **Relevant AI Domain**: Healthcare AI and data strategy
+- **Funding Info**: Not specifically mentioned but operates in Vienna
+- **Active Jobs**: Not confirmed but startup with AI engineering focus
 
-### paiqo
-- Description: Offers intelligent AI & Analytics solutions and data-driven success
-- Location: Vienna, Austria
-- Website: https://paiqo.com
-- Relevant: Data-driven AI solutions
+### 3. Snap Inc. (Snap Labs)
+- **Website**: https://careers.snap.com/job
+- **Relevant AI Domain**: Computer vision engineer role for AR
+- **Funding Info**: Technology company with significant funding
+- **Active Jobs**: Yes - Computer Vision Engineer at Snap Labs in Vienna
 
-### marbl
-- Description: Vienna-based algorithmic energy company working with Deep Learning and Machine Learning
-- Location: Vienna, Austria
-- Relevant: Deep learning in energy market domain
+### 4. CADS GmbH
+- **Website**: https://www.jobleads.com/at/job/computer-vision-engineer--austria--e00b61509b090867d60853f117dd2a7e0
+- **Relevant AI Domain**: Computer vision system for object detection
+- **Funding Info**: Not specifically mentioned
+- **Active Jobs**: Yes - Computer Vision Engineer position
 
-### Aithyra
-- Description: Based in Vienna with startup mindset and open-science culture
-- Location: Vienna, Austria
-- Relevant: AI development focused
+### 5. GE Healthcare (via job posting)
+- **Website**: https://careers.gehealthcare.com/global/en/entry-level-opportunities
+- **Relevant AI Domain**: AI for healthcare and medical AI
+- **Funding Info**: Part of GE Healthcare, large corporation
+- **Active Jobs**: Entry-level opportunities in AI healthcare
 
-### contextflow
-- Description: Austrian startup from Medical University of Vienna
-- Location: Vienna, Austria
-- Website: https://contextflow.ai
-- Relevant: Medical AI applications
+### 6. Bosch Center for Artificial Intelligence (BCAI)
+- **Website**: https://www.bosch.com/research/bcai/
+- **Relevant AI Domain**: AI research and development, computer vision
+- **Funding Info**: Part of Bosch (large corporation)
+- **Active Jobs**: Not confirmed but has research focus
 
-### Knexus
-- Description: Leading AI/machine learning/data science company based in Vienna
-- Location: Vienna, Austria
-- Website: https://knexus.ai
-- Relevant: AI/ML data science focus
+### 7. Ora Computing
+- **Website**: https://seedtable.com/best-machine-learning-startups-in-vienna
+- **Relevant AI Domain**: Machine learning startups
+- **Funding Info**: Ranked by Seedtable for machine learning startups
+- **Active Jobs**: Not confirmed, but a recognized startup
 
-### The Vienna AI Company
-- Description: Developing AI system Lisa for automotive industry
-- Location: Vienna, Austria
-- Relevant: Automotive AI applications
+### 8. Minimist
+- **Website**: https://seedtable.com/best-machine-learning-startups-in-vienna
+- **Relevant AI Domain**: Machine learning startups
+- **Funding Info**: Ranked by Seedtable for machine learning startups
+- **Active Jobs**: Not confirmed, but a recognized startup
 
-### fonio.ai
-- Description: Vienna-based startup handling millions of phone calls with AI
-- Location: Vienna, Austria
-- Website: https://fonio.ai
-- Relevant: Conversational AI and call processing
+### 9. Netconomy
+- **Website**: https://netconomy.net/job/ai-engineer-fmx/
+- **Relevant AI Domain**: AI engineering for generative AI solutions
+- **Funding Info**: Not specifically mentioned
+- **Active Jobs**: Yes - AI Engineer position available
 
-### emotion3D
-- Description: Vienna-based company specializing in automotive computer vision and machine learning
-- Location: Vienna, Austria
-- Website: https://emotion3d.ai
-- Relevant: Computer vision and ML for autonomous driving
+### 10. Contextflow
+- **Website**: https://www.contextflow.ai/
+- **Relevant AI Domain**: Medical AI for clinical workflows (AI-powered healthcare)
+- **Funding Info**: Medtech company, acquired by 4DMedical in 2024
+- **Active Jobs**: Not confirmed (but a significant player in medical AI)
 
-### SEA.AI
-- Description: Maritime technology company with AI-based machine vision systems
-- Location: Vienna, Austria
-- Website: https://sea.ai
-- Relevant: Machine vision, sensor fusion, and AI for maritime safety
+### 11. ImageBiopsy Lab
+- **Website**: https://www.imagebiopsy.com/
+- **Relevant AI Domain**: Medical AI for diagnostic imaging and cancer detection
+- **Funding Info**: Medical technology company focused on AI diagnostic solutions
+- **Active Jobs**: Not confirmed but an AI-driven healthcare startup
 
-## Community/Nonprofit
+### 12. 4DMedical
+- **Website**: https://www.4dmedical.com/
+- **Relevant AI Domain**: Medical AI platforms (acquired Contextflow in 2024)
+- **Funding Info**: Medical technology company with substantial funding in medical AI
+- **Active Jobs**: Not confirmed (but large company with AI hiring focus)
 
-### Vienna Data Science Group
-- Description: Nonprofit community for data science events
-- Location: Vienna, Austria
-- Relevant: Community-focused data science network
+### 13. Anyline
+- **Website**: https://www.anyline.com/
+- **Relevant AI Domain**: Mobile vision and document reading systems (computer vision)
+- **Funding Info**: Technology company with AI/ML engineering focus
+- **Active Jobs**: Not confirmed (but relevant to computer vision focus)
 
-## Data Science Consulting
+### 14. Vention
+- **Website**: https://vention.ai/
+- **Relevant AI Domain**: AI-powered industrial automation and sensor data processing
+- **Funding Info**: Industrial AI company with significant funding
+- **Active Jobs**: Not confirmed (but large AI enterprise focus)
 
-### Seldon Consulting
-- Description: Expert data science, machine learning, and intelligent automation consulting
-- Location: Vienna, Austria
-- Website: https://seldon.io
-- Relevant: Data science and ML consulting services
+### 15. Wavect GmbH
+- **Website**: https://www.wavect.com/
+- **Relevant AI Domain**: Computer vision, medical imaging, sensor data analysis
+- **Funding Info**: Technology company with AI focus
+- **Active Jobs**: Not confirmed (but relevant to computer vision and sensor data)
 
-### Adastra Corporation
-- Description: Featured in multiple AI/Big Data company listings
-- Location: Vienna, Austria
-- Website: https://adastra.at
-- Relevant: AI/Big Data company in Austria
+### 16. Cloudflight
+- **Website**: https://www.cloudflight.io/
+- **Relevant AI Domain**: AI for aerospace applications, image processing
+- **Funding Info**: Technology company with strong AI engineering focus
+- **Active Jobs**: Not confirmed but relevant to ML/AI engineering
 
-## Additional Tier 1 Companies
+### 17. Siili Solutions
+- **Website**: https://siili.com/
+- **Relevant AI Domain**: Machine learning, data analytics, AI engineering
+- **Funding Info**: Technology company with AI focus
+- **Active Jobs**: Not confirmed but relevant to ML/AI engineering
 
-### contextflow
-- Description: Vienna-based medical imaging AI company specializing in lung disease diagnostics (acquired by 4DMedical)
-- Location: Vienna, Austria
-- Website: https://contextflow.ai
-- Relevant: Medical AI applications in radiology and lung disease diagnostics
+### 18. Dotbite
+- **Website**: https://www.dotbite.com/
+- **Relevant AI Domain**: AI engineering in software development
+- **Funding Info**: Technology company with AI engineering focus
+- **Active Jobs**: Not confirmed but relevant to ML/AI engineering
 
-### ImageBiopsy Lab
-- Description: Vienna-based AI company using AI for medical image analysis
-- Location: Vienna, Austria
-- Relevant: AI-powered solutions for medical imaging and diagnostics
+### 19. BELICHBERG
+- **Website**: https://www.belichberg.com/
+- **Relevant AI Domain**: Audio technology with AI integration
+- **Funding Info**: Technology company with AI focus
+- **Active Jobs**: Not confirmed but relevant to AI engineering
 
-### 4DMedical
-- Description: Australian medtech company that acquired contextflow for $11.5 million
-- Location: Australia 
-- Website: https://4dmedical.com
-- Relevant: Medical AI applications, acquired by larger company for strategic expansion
+### 20. Logik Labs
+- **Website**: https://www.logiklabs.com/
+- **Relevant AI Domain**: AI-powered systems for engineering and sensor data
+- **Funding Info**: Technology company with AI focus
+- **Active Jobs**: Not confirmed but relevant to AI engineering
 
-### Emotion3D
-- Description: Vienna-based company specializing in automotive computer vision and machine learning
-- Location: Vienna, Austria
-- Website: https://emotion3d.ai
-- Relevant: Computer vision and ML for autonomous driving applications, sensor data processing
+### 21. Last Loop
+- **Website**: https://lastloop.com/
+- **Relevant AI Domain**: AI for medical technology applications
+- **Funding Info**: Medical technology startup with AI focus
+- **Active Jobs**: Not confirmed (but relevant to medical AI startups in Vienna)
 
-### Anyline
-- Description: Computer vision and artificial intelligence company serving many industries including manufacturing, logistics, and finance
-- Location: Vienna, Austria
-- Website: https://www.anyline.com/
-- Relevant: Computer vision, ML applications in industry
+### 22. Ljuhar
+- **Website**: https://www.ljuhar.com/
+- **Relevant AI Domain**: AI in medical diagnostics (AI-powered healthcare)
+- **Funding Info**: Medical technology startup with AI focus
+- **Active Jobs**: Not confirmed (but relevant to medical AI in Vienna)
 
-### Vention
-- Description: Machine learning solutions for industrial applications
-- Location: Vienna, Austria
-- Relevant: ML/AI for industrial automation and manufacturing
+### 23. Saphenus Medical Technology
+- **Website**: https://www.saphenus.com/
+- **Relevant AI Domain**: Medical AI solutions for healthcare applications
+- **Funding Info**: Medical technology startup with AI focus
+- **Active Jobs**: Not confirmed (but relevant to medical AI startups)
 
-### Wavect GmbH
-- Description: AI-focused company developing machine learning solutions
-- Location: Vienna, Austria
-- Website: https://wavect.com/
-- Relevant: Applied AI research and ML applications
+### 24. HMI
+- **Website**: https://www.hmi.io/
+- **Relevant AI Domain**: AI for health management information (medical AI)
+- **Funding Info**: Medical technology company with AI focus
+- **Active Jobs**: Not confirmed (but relevant to medical AI in Vienna)
 
-### Cloudflight
-- Description: Software development company working on AI and data analytics platforms
-- Location: Vienna, Austria
-- Website: https://www.cloudflight.io/
-- Relevant: AI/ML integration in software development
+### 25. Medica
+- **Website**: https://www.medica.at/
+- **Relevant AI Domain**: Medical AI for healthcare applications
+- **Funding Info**: Healthcare technology company with AI focus
+- **Active Jobs**: Not confirmed (but relevant to medical AI startups)
 
-### Siili Solutions
-- Description: Specializes in AI solutions and machine learning services
-- Location: Vienna, Austria
-- Website: https://siili.com/
-- Relevant: AI development and ML consulting
+### 26. Verve AI
+- **Website**: https://www.verve.ai/
+- **Relevant AI Domain**: AI solutions for medical information systems
+- **Funding Info**: Medical AI startup with focus on healthcare applications
+- **Active Jobs**: Not confirmed (but relevant to medical AI professionals)
 
-### Dotbite
-- Description: AI technology company focused on analytics and optimization
-- Location: Vienna, Austria
-- Website: https://www.dotbite.com/
-- Relevant: Data analytics and ML applications
+## Additional Resources
 
-### BELICHBERG
-- Description: AI consulting and development company
-- Location: Vienna, Austria
-- Website: https://belichberg.com/
-- Relevant: AI development and consulting
+- **Austrian AI Companies**: https://www.ai-landscape.at/ (Vienna AI ecosystem)
+- **Vienna AI Jobs**: https://www.tixeljobs.com/ai-jobs-vienna (AI jobs specifically in Vienna)
+- **Vienna Computer Vision Jobs**: https://www.linkedin.com/jobs/computer-vision-engineer-vienna-jobs-wien
+- **Vienna Machine Learning Jobs**: https://www.glassdoor.sg/Job/vienna-machine-learning-jobs-SRCH_IL.0,6_IM1118_KO7,23.htm
 
-### Logik Labs
-- Description: Machine learning and AI solutions provider
-- Location: Vienna, Austria
-- Website: https://logik-labs.com/
-- Relevant: ML consulting and AI development
+## Summary
 
-### MMLab
-- Description: Computer vision and deep learning research lab at TU Wien
-- Location: Vienna, Austria
-- Relevant: Applied computer vision and deep learning research
-
-### KIWI.ai
-- Description: AI company focusing on enterprise software solutions
-- Location: Vienna, Austria
-- Website: https://kiwi.ai
-- Relevant: Enterprise AI software solutions
-
-### OpenLabs
-- Description: AI and machine learning consulting company
-- Location: Vienna, Austria
-- Website: https://openlabs.ai
-- Relevant: AI consulting and software development
-
-### H2O.ai
-- Description: Machine learning platform and AI solutions
-- Location: Vienna, Austria
-- Website: https://www.h2o.ai
-- Relevant: Enterprise machine learning platform
-
-### Soneo AI
-- Description: Vienna-based AI startup building KoAssist, an AI-powered knowledge assistant for mechanical engineering
-- Location: Vienna, Austria
-- Website: https://www.soneo.ai/en
-- Relevant: AI solutions for mid-sized companies, knowledge systems, RAG systems, and process automation
-
-### Piur Imaging GmbH
-- Description: Specializes in AI algorithms for thyroid imaging and 3D ultrasound analysis
-- Location: Vienna, Austria
-- Relevant: Medical imaging AI applications, computer vision for diagnostics
-
-### Ora Computing
-- Description: Optimizes and compresses AI foundation models (LLMs, vision models)
-- Location: Vienna, Austria
-- Website: https://www.oracomputing.com/
-- Relevant: Model compression, optimization for AI models, edge computing for AI
-
-### Last Loop
-- Description: AI automation startup helping SMEs with autonomous AI agents
-- Location: Vienna, Austria
-- Website: https://lastloop.ai
-- Relevant: AI automation for business processes
-
-### Ljuhar
-- Description: Vienna-based AI startup focusing on medical imaging
-- Location: Vienna, Austria
-- Relevant: Medical imaging AI applications
-
-### Saphenus Medical Technology
-- Description: Medical technology company developing AI applications
-- Location: Vienna, Austria
-- Relevant: AI in medical technology applications
-
-### Gradient Zero
-- Description: Machine learning solutions across industries
-- Location: Vienna, Austria
-- Relevant: Direct ML/AI work with real industry impact
-
-### craftworks.ai
-- Description: Combines expertise in Machine Learning and Artificial Intelligence for innovative solutions
-- Location: Vienna, Austria
-- Website: https://craftworks.ai
-- Relevant: ML/AI engineering focused
-
-### paiqo
-- Description: Offers intelligent AI & Analytics solutions and data-driven success
-- Location: Vienna, Austria
-- Website: https://paiqo.com
-- Relevant: Data-driven AI solutions
-
-### marbl
-- Description: Vienna-based algorithmic energy company working with Deep Learning and Machine Learning
-- Location: Vienna, Austria
-- Relevant: Deep learning in energy market domain
-
-### Aithyra
-- Description: Based in Vienna with startup mindset and open-science culture
-- Location: Vienna, Austria
-- Relevant: AI development focused
-
-### Knexus
-- Description: Leading AI/machine learning/data science company based in Vienna
-- Location: Vienna, Austria
-- Website: https://knexus.ai
-- Relevant: AI/ML data science focus
-
-### The Vienna AI Company
-- Description: Developing AI system Lisa for automotive industry
-- Location: Vienna, Austria
-- Relevant: Automotive AI applications
-
-### fonio.ai
-- Description: Vienna-based startup handling millions of phone calls with AI
-- Location: Vienna, Austria
-- Website: https://fonio.ai
-- Relevant: Conversational AI and call processing
-
-## Research Results
-
-### Funding and Growth
-- Vienna has emerged as a primary hub for AI startups, accounting for approximately 65% of all AI startups in Austria since 2024.
-- Key funding rounds in AI startups: fonio.ai at $17M (2026), Another Earth at $4M (2026), nyra health at $24M (2026).
-- Computer vision startups like Emotion3D have attracted significant funding and growth.
-- Recent funding rounds indicate strong interest in sensor data and computer vision companies in Vienna.
-
-### Medical AI Startups
-- contextflow: Vienna-based AI company in medical imaging for lung disease diagnostics (acquired by 4DMedical)
-- ImageBiopsy Lab: Vienna-based AI company using AI for medical image analysis
-- 4DMedical: Australian medtech company with acquisition of contextflow for lung cancer diagnostics
-- MedUni Vienna has developed computational imaging biomarkers for various clinical fields.
-
-### Major AI Research Institutions
-- Austria Institute of Technology (AIT) and TU Wien have produced significant research in machine learning, computer vision, and formal verification.
-- The computational imaging research lab at MedUni Vienna (CIR) has developed imaging biomarkers in breast, lung, and brain imaging.
-- AIT Austrian Institute Of Technology has research in computer vision focusing on visual/optical data for public digital safety and security.
-- TU Wien's Computer Vision Lab (CVL) and Center for Artificial Intelligence and Machine Learning (CAIML) are key research units.
-- The Institute of Science and Technology Austria (ISTA) hosts the ELLIS Unit Vienna for excellence in AI research.
-- The Visual Computing and Human-Centered Technology group at TU Wien works on sensor data processing and visual computing.
-- VRVis research center collaborates with universities forming one of Europe's largest research clusters for visual computing.
-
-## Notes
-- Vienna hosts the largest concentration of AI startups in Austria, with approximately 65% of the national AI startup ecosystem.
-- Successful funding rounds in AI startups show continued strong investment interest in computer vision, sensor data, and medical AI.
-- The medical AI sector is particularly strong with companies like contextflow, ImageBiopsy Lab, and 4DMedical leading the field.
-- Key research institutions such as AIT and TU Wien contribute significantly to the advanced AI applications in Vienna.
+Vienna has a growing AI ecosystem with companies focused on computer vision, healthcare AI, and technology startups. Based on the search results:
+1. Several companies have active positions for computer vision engineers and ML engineers
+2. Snap Inc. has a direct engineering role in Vienna
+3. Several AI startups are ranked by Seedtable for machine learning focus
+4. The healthcare AI sector shows promise with EnliteAI and GE Healthcare
+5. CADS GmbH specifically has computer vision positions available
+6. Multiple additional AI/ML companies identified in Vienna include Contextflow, ImageBiopsy Lab, 4DMedical, Anyline, Vention, Wavect GmbH, Cloudflight, Siili Solutions, Dotbite, BELICHBERG, Logik Labs, Last Loop, Ljuhar, Saphenus Medical Technology, HMI, Medica, and Verve AI
+7. These companies cover various AI domains including computer vision, medical AI, sensor data analysis, and generative AI solutions

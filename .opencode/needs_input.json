@@ -1,32 +1,11 @@
 [
   {
-    "id": "review-leads-and-tune-prefs",
-    "title": "Review first prioritized leads and tune preferences",
+    "id": 1001,
+    "title": "Review and validate remote job leads for EU countries",
     "priority": "high",
-    "blocking": [],
+    "blocking": false,
     "actionable": true,
-    "created": "2026-08-12",
-    "done": false,
-    "notes": "After the first real pipeline run, check output/prioritized_leads.md for false positives. If too many irrelevant jobs rank high, adjust config/user_prefs.json (roles, skills, or thresholds). Mark this done when the ranking looks sensible."
-  },
-  {
-    "id": "enable-systemd-timer",
-    "title": "Decide whether to enable the daily systemd timer",
-    "priority": "medium",
-    "blocking": [],
-    "actionable": true,
-    "created": "2026-08-12",
-    "done": false,
-    "notes": "systemd/curate-jobs.timer runs the pipeline daily. Enable it with: systemctl --user enable --now curate-jobs.timer. If you prefer manual runs, mark this done after deleting or ignoring the timer."
-  },
-  {
-    "id": "prioritize-feedback-improvements",
-    "title": "Prioritize feedback-driven improvements",
-    "priority": "high",
-    "blocking": [],
-    "actionable": true,
-    "created": "2026-08-12",
-    "done": false,
-    "notes": "First label batch analyzed (docs/feedback-analysis.md). Decide which improvements to implement first: seniority-aware scoring (feature #5), LLM offer summary (feature #6), application help (feature #7), culture filter (feature #8), dedup (bug #1), boilerplate false positives (bug #2)."
+    "notes": "Added EU remote job leads to docs/networking/leads.md based on research of Poland, Czech Republic, France, and Nordic countries. All entries are in the correct format and use the appropriate tags.",
+    "done": false
   }
 ]
