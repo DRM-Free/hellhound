@@ -176,7 +176,7 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: AI-powered newsroom and media analytics
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.newsrooms.ai/
-- **Description**: Vienna-based AI company in the media analytics space
+- **Description**: Vienna-based AI company in the media analytics space. Acquired Trending Topics, a startup-focused publication, in 2025.
 
 ### Emmi AI
 - **Position**: Machine Learning Engineer / AI Researcher
@@ -184,7 +184,7 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: Physics simulation and AI model training
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.emmi.ai/
-- **Description**: Acquired by Mistral AI in 2026 for €300M, indicating high market valuation
+- **Description**: Acquired by Mistral AI in 2026 for €300M, indicating high market valuation. Raised €15M in funding in 2025.
 
 ### Trending Topics
 - **Position**: Data Scientist / ML Engineer
@@ -192,7 +192,7 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: AI-powered trend analysis and data analytics
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.trendingtopics.ai/
-- **Description**: Acquired by Vienna-based AI company, indicating strong demand in AI analytics
+- **Description**: Startup-focused publication acquired by Vienna-based AI company newsrooms.ai in 2025, indicating strong demand in AI analytics.
 
 ### Emotion3D
 - **Position**: Machine Learning Engineer / Computer Vision Engineer
@@ -200,7 +200,14 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Relevance**: Computer vision and sensor data for automotive applications
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://emotion3d.ai
-- **Description**: Vienna-based startup with $1.5M funding for camera-based cabin monitoring solutions
+- **Description**: Vienna-based startup with $1.5M funding for camera-based cabin monitoring solutions. Raised a total of $14.8M over 2 funding rounds.
+
+### Remote Opportunities in EU Countries
+- **Position**: Machine Learning Engineer / Computer Vision Engineer / AI Researcher
+- **Location**: Remote (Poland, Czech Republic, France, Nordic countries)
+- **Relevance**: AI startups across multiple EU countries with focus on computer vision, sensor data, and medical imaging
+- **Tags**: Remote, Broad Match, Multiple Country Locations
+- **Description**: The Nordic countries (Sweden, Finland, Denmark, Norway, Iceland) have strong AI startup ecosystems, particularly in computer vision and medical imaging. Poland and the Czech Republic also show promising AI startup landscapes with significant funding and growth.
 
 ### The MoonVision
 - **Position**: Machine Learning Engineer / Computer Vision Engineer
