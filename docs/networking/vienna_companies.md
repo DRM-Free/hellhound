@@ -220,13 +220,11 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Active Jobs**: Not confirmed, but relevant to computer vision and sensor data analytics
 
 ### 38. IB Lab ZOO
-- **Website**: https://iblabzoo.com
 - **Relevant AI Domain**: AI platform for healthcare diagnostics and physician support
 - **Funding Info**: AI startup for clinical decision support in healthcare
 - **Active Jobs**: Not confirmed, but working in healthcare AI space
 
 ### 39. Ljuhar
-- **Website**: https://www.ljuhar.com
 - **Relevant AI Domain**: AI for medical image analysis and diagnostics
 - **Funding Info**: Viennese startup with focus on AI-based radiology solutions
 - **Active Jobs**: Not confirmed, but relevant to medical imaging AI
@@ -256,13 +254,11 @@ This document lists Vienna-based AI/ML companies that may be relevant for a Fren
 - **Active Jobs**: Not confirmed, but AI-focused healthcare startup with established acquisition interest
 
 ### 44. ELLIS Unit Vienna
-- **Website**: https://www.ellis-unit.at
 - **Relevant AI Domain**: AI research in medical imaging, diagnostics, and personalized medicine
 - **Funding Info**: Research unit at ISTA with EU funding for AI research
 - **Active Jobs**: Not confirmed, but research-focused unit
 
 ### 45. Aithyra
-- **Website**: https://www.aithyra.org
 - **Relevant AI Domain**: Interdisciplinary research lab combining machine learning and medical imaging
 - **Funding Info**: Research lab at Medical University of Vienna
 - **Active Jobs**: Not confirmed, but research-focused lab
