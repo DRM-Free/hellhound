@@ -251,13 +251,21 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Source**: Devjobsscanner, LinkedIn, Working Nomads
 - **Description**: The Nordic countries (Sweden, Norway, Denmark, Finland) are leading AI development with many remote opportunities in AI engineering
 
-### Tech Startups in Poland, Czech Republic, France, Nordic Countries
-- **Position**: AI/ML Engineering Roles, Data Science Roles
-- **Location**: Remote EU
-- **Relevance**: European tech startups hiring remote ML engineers with AI-native environments
+### Remote ML/AI Engineering Companies in Eastern Europe
+- **Position**: Machine Learning Engineer, AI Engineer, Data Scientist
+- **Location**: Remote Eastern Europe (Poland, Czech Republic, Slovakia, Hungary)
+- **Relevance**: Competitive salaries and deep tech expertise with remote work
 - **Tags**: Remote, Exact Match, Simply AI Related
-- **Source**: EUACC.AI, Vestbee, ProjectStartups, Europe Startup Guide
-- **Description**: Various European startups across these regions offer AI/ML engineering opportunities with remote options and AI-native/agentic engineering environments
+- **Source**: CEEhire, Corvi Careers, Neura Market
+- **Description**: Established remote work culture in Eastern European markets with direct hiring from reputable tech firms
+
+### Remote AI/ML Engineering Companies in the UK
+- **Position**: Machine Learning Engineer, Data Scientist, AI Research Engineer
+- **Location**: Remote UK
+- **Relevance**: UK tech firms offering competitive remote ML/AI positions
+- **Tags**: Remote, Exact Match, Simply AI Related
+- **Source**: Wellfound, Remotely AI, Working Nomads
+- **Description**: Top UK technology companies actively hiring remote ML engineers with competitive compensation
 
 ### European AI/ML Engineering Companies
 - **Position**: Machine Learning Engineer, AI Engineer, Deep Learning Engineer

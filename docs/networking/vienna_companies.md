@@ -196,3 +196,32 @@ Vienna has a growing AI ecosystem with companies focused on computer vision, hea
 5. CADS GmbH specifically has computer vision positions available
 6. Multiple additional AI/ML companies identified in Vienna include Contextflow, ImageBiopsy Lab, 4DMedical, Anyline, Vention, Wavect GmbH, Cloudflight, Siili Solutions, Dotbite, BELICHBERG, Logik Labs, Last Loop, Ljuhar, Saphenus Medical Technology, HMI, Medica, and Verve AI
 7. These companies cover various AI domains including computer vision, medical AI, sensor data analysis, and generative AI solutions
+
+### 34. H2O.ai
+- **Website**: https://www.h2o.ai/
+- **Relevant AI Domain**: Enterprise machine learning platform with Austria presence
+- **Funding Info**: Global AI company operating in Austria with AI-focused engineering roles
+- **Active Jobs**: Not confirmed (but an established enterprise AI platform with engineering positions)
+
+### 35. HIRO Group
+- **Relevant AI Domain**: Sensor fusion, computer vision, and spatial AI for industrial applications
+- **Funding Info**: Technology company providing sensor fusion and spatial AI services
+- **Active Jobs**: Not confirmed (but specialized in AI applications for sensor data)
+
+## Additional Resources
+
+- **Austrian AI Companies**: https://www.ai-landscape.at/ (Vienna AI ecosystem)
+- **Vienna AI Jobs**: https://www.tixeljobs.com/ai-jobs-vienna (AI jobs specifically in Vienna)
+- **Vienna Computer Vision Jobs**: https://www.linkedin.com/jobs/computer-vision-engineer-vienna-jobs-wien
+- **Vienna Machine Learning Jobs**: https://www.glassdoor.sg/Job/vienna-machine-learning-jobs-SRCH_IL.0,6_IM1118_KO7,23.htm
+
+## Summary
+
+Vienna has a growing AI ecosystem with companies focused on computer vision, healthcare AI, and technology startups. Based on the search results:
+1. Several companies have active positions for computer vision engineers and ML engineers
+2. Snap Inc. has a direct engineering role in Vienna
+3. Several AI startups are ranked by Seedtable for machine learning focus
+4. The healthcare AI sector shows promise with EnliteAI and GE Healthcare
+5. CADS GmbH specifically has computer vision positions available
+6. Multiple additional AI/ML companies identified in Vienna include Contextflow, ImageBiopsy Lab, 4DMedical, Anyline, Vention, Wavect GmbH, Cloudflight, Siili Solutions, Dotbite, BELICHBERG, Logik Labs, Last Loop, Ljuhar, Saphenus Medical Technology, HMI, Medica, and Verve AI
+7. These companies cover various AI domains including computer vision, medical AI, sensor data analysis, and generative AI solutions
