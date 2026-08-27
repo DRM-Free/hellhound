@@ -26,8 +26,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
+from pathlib import Path
 from typing import Any
 
 try:
@@ -36,8 +38,15 @@ except ImportError:
     try:
         from duckduckgo_search import DDGS
     except ImportError:
+        # Self-heal: re-exec with the project tools venv if it exists, so the
+        # agent never has to remember to prefix .venv/bin/python. Falls back
+        # to a clear error otherwise.
+        _here = Path(__file__).resolve().parent
+        _venv_python = _here.parent.parent / ".venv" / "bin" / "python"
+        if _venv_python.exists():
+            os.execv(str(_venv_python), [str(_venv_python), str(Path(__file__).resolve()), *sys.argv[1:]])
         print(
-            "ERROR: ddgs not installed. Create the tools venv:\n"
+            "ERROR: ddgs not installed and no .venv found. Create the tools venv:\n"
             "  python3 -m venv .venv && .venv/bin/pip install ddgs",
             file=sys.stderr,
         )
