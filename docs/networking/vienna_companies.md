@@ -92,6 +92,60 @@ This document lists companies in Vienna working in machine learning, artificial 
 - Website: https://adastra.at
 - Relevant: AI/Big Data company in Austria
 
+## Additional Tier 1 Companies
+
+### Soneo AI
+- Description: Vienna-based AI startup building KoAssist, an AI-powered knowledge assistant for mechanical engineering
+- Location: Vienna, Austria
+- Website: https://www.soneo.ai/en
+- Relevant: AI solutions for mid-sized companies, knowledge systems, RAG systems, and process automation
+
+### Piur Imaging GmbH
+- Description: Specializes in AI algorithms for thyroid imaging and 3D ultrasound analysis
+- Location: Vienna, Austria
+- Website: https://www.crunchbase.com/organization/piur-imaging
+- Relevant: Medical imaging AI applications, computer vision for diagnostics
+
+### Ora Computing
+- Description: Optimizes and compresses AI foundation models (LLMs, vision models)
+- Location: Vienna, Austria
+- Website: https://www.oracomputing.com/
+- Relevant: Model compression, optimization for AI models, edge computing for AI
+
 ## Vienna AI Ecosystem Note
 
 Vienna has a strong AI startup ecosystem, with over 65% of all AI startups in Austria. The city is particularly strong in ML/AI applications focused on real-world impact.
+
+## Research Institutions
+
+### Austrian Research Institute for Artificial Intelligence (OFAI)
+- Description: Basic and applied research in several areas of AI including machine learning, language technology, and neural computation
+- Location: Vienna, Austria
+- Website: https://www.ofai.at/
+- Relevant: Academic research in AI and machine learning
+
+### Center for Artificial Intelligence and Machine Learning (CAIML)
+- Description: Bundles research activities in AI and ML at TU Wien
+- Location: Vienna, Austria
+- Website: https://caiml.org/
+- Relevant: Academic research and education in AI/ML
+
+### Institute of Artificial Intelligence | MedUni Vienna 
+- Description: Research focused on machine learning in medicine
+- Location: Vienna, Austria
+- Website: https://data-science.meduniwien.ac.at/en/institutes/artificial-intelligence/
+- Relevant: Medical AI applications and research
+
+### AIT Austrian Institute Of Technology
+- Description: Research in AI and machine learning with emphasis on practical applications
+- Location: Vienna, Austria
+- Website: https://www.ait.ac.at/en/research-topics/ai-machine-learning
+- Relevant: Applied AI research
+
+## Startup Ecosystem
+
+### AI Factory Austria (AI:AT)
+- Description: Austria's national initiative for artificial intelligence infrastructure and adoption
+- Location: Vienna, Austria
+- Website: https://ai-at.eu/
+- Relevant: Ecosystem support and networking for AI startups

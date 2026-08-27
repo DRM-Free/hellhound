@@ -123,12 +123,33 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - **Tags**: Local, Exact Match, Simply AI Related
 - **Source**: https://www.linkedin.com/jobs/machine-learning-internships-jobs-vienna-va
 
-### ADmiral Technologies
-- **Position**: Data Scientist
+### Ora Computing
+- **Position**: Applied Research Scientist / Machine Learning Engineer
 - **Location**: Vienna, Austria
-- **Relevance**: Data science role with ML focus
+- **Relevance**: Model compression and optimization for AI foundation models
 - **Tags**: Local, Exact Match, Simply AI Related
-- **Source**: https://www.karriere.at/jobs/data-scientist/wien
+- **Source**: https://www.oracomputing.com/
+
+### Soneo AI
+- **Position**: AI Engineer / Machine Learning Engineer
+- **Location**: Vienna, Austria
+- **Relevance**: Custom AI solutions for mid-sized enterprises, knowledge systems
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.soneo.ai/en
+
+### Piur Imaging GmbH
+- **Position**: Machine Learning Engineer / AI Developer
+- **Location**: Vienna, Austria
+- **Relevance**: AI algorithms for thyroid imaging and 3D ultrasound analysis
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.crunchbase.com/organization/piur-imaging
+
+### Vienna AI & Data Science Community
+- **Position**: Various roles in AI/Data Science
+- **Location**: Vienna, Austria
+- **Relevance**: Regular community events and networking for AI professionals
+- **Tags**: Local, Exact Match, Simply AI Related
+- **Source**: https://www.meetup.com/Vienna-AI-Data-Science-Community
 
 ## Notes:
 - These companies are in Vienna and have direct machine learning engineering positions
@@ -136,3 +157,4 @@ This document tags and prioritizes job leads for French Machine Learning Enginee
 - Categories include AI engineering, ML engineering, and data science roles
 - Many positions are in the areas of deep learning, computer vision, sensor data, and medical imaging
 - All listed positions are in English-speaking environments
+- Additional opportunities available through research institutions and startup ecosystems
