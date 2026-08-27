@@ -45,7 +45,7 @@ while true; do
   log "cycle ${cycle} start (elapsed=${elapsed}s)"
 
   timeout "$CYCLE_TIMEOUT_S" opencode run --model "$MODEL" --format json \
-    "You are resuming a day-long job-search investigation in this staging worktree (branch: staging). Start by reading docs/agent-mission.md and docs/networking/checkpoint.md — create checkpoint.md with your plan and current state if it does not exist. Continue the mission: research via the DDG search bridge, write findings to docs/networking/, append telemetry to logs/hourly_audit.log, and commit to the staging branch. Before ending this cycle you MUST update checkpoint.md with your exact resume state (what is done, what is next) so a fresh session can continue seamlessly. End your response by stating what you completed this cycle." \
+    "You are resuming a day-long job-search investigation in this staging worktree (branch: staging). Start by reading docs/agent-mission.md and docs/networking/checkpoint.md — create checkpoint.md with your plan and current state if it does not exist. Then WORK CONTINUOUSLY for a long stretch: research many companies via the DDG search bridge (.venv/bin/python scripts/tools/agent_search.py -m \"query\" --live), write findings to docs/networking/ immediately, append telemetry to logs/hourly_audit.log, and commit to the staging branch as you go. Do NOT stop after one or two tasks — keep going through your research backlog for a sustained session. Only when you have made substantial progress (or the session genuinely cannot continue) update checkpoint.md with your exact resume state and finish." \
     --file "$MISSION" >> "$RUN_LOG" 2>&1
   rc=$?
   log "cycle ${cycle} end rc=${rc}"
